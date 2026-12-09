@@ -8,6 +8,7 @@
 import { randomBytes } from "node:crypto";
 import { sha256 } from "@nextanalytica/auth";
 import { can } from "@nextanalytica/core/policy";
+import { CLOUD_CONNECTOR_ROWS, IN_CLOUD_HOW } from "@nextanalytica/core/cloud";
 import { catalogueWith, connectorById, keptTools, NO_CONNECTOR_EXTRAS, type CatalogConnector, type ConnectorExtras } from "@nextanalytica/core/connectors";
 import { uuidv7 } from "@nextanalytica/db/ids";
 import { asMember, type Db } from "@nextanalytica/db/scope";
@@ -31,7 +32,13 @@ export class Connectors {
   readonly http: typeof fetch;
   /** The open catalogue with the build's rows. */
   private readonly catalogue: CatalogConnector[];
-  constructor(readonly projects: Projects, readonly o: ConnectorOptions) { this.http = publicFetch({ loopback: o.loopback }); this.catalogue = catalogueWith((o.extras ?? NO_CONNECTOR_EXTRAS).rows); }
+  /** The cloud's connectors this build has no row for, by name and description: listed as the cloud's, never connected. */
+  private readonly cloud: Pick<CatalogConnector, "id" | "name" | "site" | "category" | "description">[];
+  constructor(readonly projects: Projects, readonly o: ConnectorOptions) {
+    this.http = publicFetch({ loopback: o.loopback });
+    this.catalogue = catalogueWith((o.extras ?? NO_CONNECTOR_EXTRAS).rows);
+    this.cloud = CLOUD_CONNECTOR_ROWS.filter(p => !connectorById(p.row.id, this.catalogue)).map(({ row: { id, name, site, category, description } }) => ({ id, name, site, category, description }));
+  }
 
   private get redirectUri() { return new URL("/api/connectors/callback", this.projects.o.publicUrl).href; }
   /** Every region host's callback, so one registration at a tool's sign-in server serves them all. */
@@ -61,6 +68,7 @@ export class Connectors {
     const who = await this.names([...new Set([...rows.map(r => r.connected_by), ...activity.map(x => x.member_id)])]);
     return {
       catalogue: this.catalogue.map(c => ({ ...c, connected: rows.some(r => r.kind === c.id && r.status !== "disconnected") })),
+      ...(this.cloud.length ? { cloud: this.cloud } : {}),
       connected: rows.map(r => ({
         id: r.id, kind: r.kind, name: r.name ?? connectorById(r.kind, this.catalogue)?.name ?? r.kind, url: r.url, auth: r.auth, status: r.status, blocked: r.blocked, error: r.error,
         connectedBy: who.get(r.connected_by) ?? "a former member", connectedAt: r.connected_at.toISOString(), tools: (r.tools ?? []).map(t => ({ name: t.name, description: t.description })),
@@ -76,7 +84,7 @@ export class Connectors {
    */
   async add(memberId: string, projectId: string, input: { catalogId?: unknown; name?: unknown; url?: unknown; auth?: unknown; apiKey?: unknown }) {
     const { db } = await this.at(memberId, projectId, true);
-    const cat = typeof input.catalogId === "string" ? connectorById(input.catalogId, this.catalogue) ?? no(400, "No such connector in the catalogue.") : null;
+    const cat = typeof input.catalogId === "string" ? connectorById(input.catalogId, this.catalogue) ?? (this.cloud.some(c => c.id === input.catalogId) ? no(409, IN_CLOUD_HOW) : no(400, "No such connector in the catalogue.")) : null;
     const name = cat?.name ?? String(input.name ?? "").trim().slice(0, 60);
     if (!name) no(400, "Give the connector a name.");
     const url = serverUrl(cat?.url ?? input.url, { loopback: this.o.loopback }) ?? no(400, cat ? `${name} has no server address yet. Add it by its address.` : "Paste the server's address. It starts with https://");

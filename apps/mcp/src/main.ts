@@ -19,6 +19,7 @@ import { internalApi } from "./internal-api.ts";
 import { captureError, flushErrors, initErrors } from "@nextanalytica/platform/errors";
 import { checkEnv, describeEnv } from "@nextanalytica/platform/config";
 import { scrubText } from "@nextanalytica/platform/logger";
+import { analyticsFrom } from "./mcp-analytics.ts";
 
 // the error tracker (E2.8): SENTRY_DSN set, unexpected errors go there scrubbed; unset, nothing is sent
 initErrors("mcp");
@@ -57,5 +58,5 @@ if (production && devTokens.size) throw new Error("production allows no dev toke
 // the App API's internal routes, for the setup tools (task: agent setup); without both settings those tools say they are unavailable
 const api = process.env.API_INTERNAL_URL && process.env.MCP_SERVICE_TOKEN ? internalApi(process.env.API_INTERNAL_URL, process.env.MCP_SERVICE_TOKEN) : undefined;
 const install = installHosts(process.env);
-const { app, mcpUrl } = createApp({ entitlements: ee.entitlements(global, { enforce: billingEnforced(process.env) }), ee, store, ch, chRead, global, publicUrl, mailer: mailerFromEnv(), signupEmails: signupEmails(process.env), devTokens, cookieDomain: process.env.COOKIE_DOMAIN, install, tagPackage: process.env.TAG_PACKAGE_PUBLISHED === "1", rnPackage: process.env.RN_PACKAGE_PUBLISHED === "1", wizard: process.env.TAG_WIZARD_PUBLISHED === "1", metricsToken: process.env.METRICS_TOKEN, master: masterKey(), api });
+const { app, mcpUrl } = createApp({ mcpAnalytics: analyticsFrom(process.env), entitlements: ee.entitlements(global, { enforce: billingEnforced(process.env) }), ee, store, ch, chRead, global, publicUrl, mailer: mailerFromEnv(), signupEmails: signupEmails(process.env), devTokens, cookieDomain: process.env.COOKIE_DOMAIN, install, tagPackage: process.env.TAG_PACKAGE_PUBLISHED === "1", rnPackage: process.env.RN_PACKAGE_PUBLISHED === "1", wizard: process.env.TAG_WIZARD_PUBLISHED === "1", metricsToken: process.env.METRICS_TOKEN, master: masterKey(), api });
 app.listen(port, () => console.log(`nextanalytica MCP: ${mcpUrl.href}`));

@@ -199,7 +199,8 @@ describe("an agent connected to nextanalytica", () => {
     const { call } = await agent(MEMBER);
     const ctx = (await call("get_context", { project: "northwind.io" })).data;
     expect(ctx.cloud_only["The post-conversion survey"]).toBe("Available in nextanalytica Cloud.");
-    expect(Object.keys(ctx).filter(k => k !== "ideas").at(-1)).toBe("cloud_only"); // right after what buildContext gives, before the ideas note
+    expect(ctx.cloud_how).toBe("To get it, sign up at https://dash.nextanalytica.app and add the site there; history collected on a self-host isn't carried over.");
+    expect(Object.keys(ctx).filter(k => k !== "ideas").slice(-2)).toEqual(["cloud_only", "cloud_how"]); // right after what buildContext gives, before the ideas note
   });
 
   it("get_context lists the delivering Meta ads without our URL parameter, from each account's latest sync", async () => {

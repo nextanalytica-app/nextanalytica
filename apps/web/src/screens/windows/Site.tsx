@@ -14,6 +14,7 @@ import { useConfig, useProjectChange } from "../../lib/queries.ts";
 import { domainValue, keysValue, siteCanEdit, siteState, subdomain, tagsValue } from "../../lib/site-window.ts";
 import { REGIONS, tzList, tzName, tzOffset } from "../../lib/zones.ts";
 import { toast } from "../../ui/kit.tsx";
+import { CloudOnly } from "../../ui/cloud.tsx";
 import { CodeBox, Danger, Fold, IconBtn, Line, Note, Pill, Section, Select, State, Win, WinHead } from "../../ui/win.tsx";
 import { copyText } from "./site/clip.ts";
 import { DeleteProject } from "./site/Delete.tsx";
@@ -101,7 +102,8 @@ function Main({ p, go, visitsToday, onCheck, checking }: SiteProps) {
       {Survey ? <Survey p={p} can={can.tags} /> : <Line title={<>Ask how they heard about you<small>A short question right after a conversion</small></>} value={IN_CLOUD} />}
     </Section>
 
-    {Plan && <Plan p={p} />}
+    {/* without the Plan section this is a build without the cloud's parts: it lists them, and the way to them */}
+    {Plan ? <Plan p={p} /> : <CloudOnly />}
 
     <Fold title={<><span className="w-fi"><Icon n="code" /></span>For developers</>}>
       <div className="w-rows">

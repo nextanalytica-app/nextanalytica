@@ -15,6 +15,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { STACK, dropDatabase } from "../../../vitest.shared.ts";
 import { DevMailer } from "@nextanalytica/auth";
+import { IN_CLOUD_HOW } from "@nextanalytica/core/cloud";
 import type { ConnectorExtras } from "@nextanalytica/core/connectors";
 import { migrate } from "@nextanalytica/db";
 import { masterKey, openSecret, putSecret } from "@nextanalytica/db/secrets";
@@ -115,7 +116,13 @@ describe("connectors (E11)", () => {
     expect(ids).toHaveLength(24);
     expect(ids).not.toContain("klaviyo");
     expect(ids).not.toContain("gorgias");
-    expect(await call("POST", `/api/projects/${P}/connectors`, owner, { catalogId: "klaviyo" })).toMatchObject({ status: 400, body: { error: "No such connector in the catalogue." } });
+    // they are listed apart, as the cloud's, by name and description only; connecting one says where it is and how to get it
+    expect(l.cloud).toEqual([
+      { id: "gorgias", name: "Gorgias", site: "gorgias.com", category: "biz", description: "Read Gorgias tickets, customers, satisfaction scores, and support stats." },
+      { id: "klaviyo", name: "Klaviyo", site: "klaviyo.com", category: "biz", description: "Read Klaviyo campaign and flow performance, segments, and profiles." },
+    ]);
+    expect(await call("POST", `/api/projects/${P}/connectors`, owner, { catalogId: "klaviyo" })).toMatchObject({ status: 409, body: { error: IN_CLOUD_HOW } });
+    expect(await call("POST", `/api/projects/${P}/connectors`, owner, { catalogId: "nothing" })).toMatchObject({ status: 400, body: { error: "No such connector in the catalogue." } });
   });
 
   it("by API key: the server's tools are listed at once, the key is only ever sealed", async () => {

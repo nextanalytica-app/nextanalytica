@@ -541,6 +541,7 @@ func (s *Seen) add(k uint64) {
 // Inserter is where the rows go: ClickHouse, or a fake in tests.
 type Inserter interface {
 	Insert(context.Context, []Row, string) error
+	InsertMcp(context.Context, []Row, string) error
 }
 
 // Process handles one batch: parse, drop rows already inserted (in this batch or recently, `seen`), give each consented
@@ -548,6 +549,30 @@ type Inserter interface {
 // the bad ones for the dead-letter topic. Fingerprints are remembered only once ClickHouse has the rows, so a retry
 // after a failed insert sends exactly the same rows under the same token.
 func Process(ctx context.Context, ch Inserter, people *People, batch []Record, seen *Seen) (good, dupes int, bad []Record, err error) {
+	// MCP calls first, in their own insert (under Token(batch)+"#mcp"): a failure of either insert fails the batch, and
+	// the retry writes the MCP rows again; reads use FINAL, so each call counts once (mcp.go).
+	var mcpRecs, rest []Record
+	for _, r := range batch {
+		if isMcp(r) {
+			mcpRecs = append(mcpRecs, r)
+		} else {
+			rest = append(rest, r)
+		}
+	}
+	mcpGood, mcpBad, err := processMcp(ctx, ch, mcpRecs, Token(batch)+"#mcp")
+	if err != nil {
+		return 0, 0, nil, err
+	}
+	g, d, b, err := processEvents(ctx, ch, people, batch, rest, seen)
+	if err != nil {
+		return 0, 0, nil, err
+	}
+	return g + mcpGood, d, append(mcpBad, b...), nil
+}
+
+// processEvents is Process for the records that aren't MCP calls; the token still names the whole batch.
+func processEvents(ctx context.Context, ch Inserter, people *People, whole, batch []Record, seen *Seen) (good, dupes int, bad []Record, err error) {
+	token := Token(whole)
 	rows := make([]Row, 0, len(batch))
 	kept := make([]Record, 0, len(batch))
 	fps := make([]uint64, 0, len(batch))
@@ -601,7 +626,7 @@ func Process(ctx context.Context, ch Inserter, people *People, batch []Record, s
 			seen.add(fps[i])
 		}
 	}
-	if err := ch.Insert(ctx, rows, Token(batch)); err != nil {
+	if err := ch.Insert(ctx, rows, token); err != nil {
 		if !isDataError(err) {
 			return 0, 0, nil, err
 		}
@@ -610,7 +635,7 @@ func Process(ctx context.Context, ch Inserter, people *People, batch []Record, s
 		// before.
 		good := 0
 		for i, row := range rows {
-			if e := ch.Insert(ctx, []Row{row}, fmt.Sprintf("%s#%s/%d:%d", Token(batch), kept[i].Topic, kept[i].Partition, kept[i].Offset)); e != nil {
+			if e := ch.Insert(ctx, []Row{row}, fmt.Sprintf("%s#%s/%d:%d", token, kept[i].Topic, kept[i].Partition, kept[i].Offset)); e != nil {
 				if !isDataError(e) {
 					return 0, 0, nil, e
 				}

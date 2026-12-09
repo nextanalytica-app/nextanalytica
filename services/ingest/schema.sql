@@ -606,3 +606,33 @@ ORDER BY (project_id, kind, subject)
 TTL toDateTime(updated) + INTERVAL 45 DAY
 SETTINGS replicated_deduplication_window = 0
 ;
+-- MCP tool calls (MCP server analytics, phase 1): one row per tools/call a customer's MCP server answered, sent by
+-- @nextanalytica/mcp-analytics through the edge's /m and the events topic. No argument values, no result content.
+-- An SDK retry or a replayed batch writes a row again: the key is the SDK's own id, so reads use FINAL.
+CREATE TABLE IF NOT EXISTS mcp_tool_calls ON CLUSTER na (
+  project_id LowCardinality(String),
+  day Date,
+  event_id UUID,
+  ts DateTime64(3, 'UTC') CODEC(Delta(8), ZSTD(1)),
+  received_at DateTime64(3, 'UTC') CODEC(Delta(8), ZSTD(1)),
+  server LowCardinality(String),
+  server_version LowCardinality(String),
+  tool LowCardinality(String),
+  ok UInt8,
+  error_kind LowCardinality(String),                  -- tool_error, protocol_error, exception; empty when ok
+  duration_ms UInt32,
+  client LowCardinality(String),
+  client_version LowCardinality(String),
+  client_source LowCardinality(String),               -- initialize, meta, none
+  session_id String,
+  session_source LowCardinality(String),              -- transport, traceparent, idle
+  args_keys Array(LowCardinality(String)),
+  result_size UInt32,
+  sdk LowCardinality(String),
+  retention_days UInt16 DEFAULT 400
+) ENGINE = ReplicatedReplacingMergeTree(received_at)
+PARTITION BY toYYYYMM(day)
+ORDER BY (project_id, day, event_id)
+TTL day + toIntervalDay(retention_days)
+SETTINGS replicated_deduplication_window = 0
+;

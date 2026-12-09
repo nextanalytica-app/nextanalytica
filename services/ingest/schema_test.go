@@ -197,3 +197,33 @@ func TestRollupKeysEndWithBuildAndAreGuarded(t *testing.T) {
 		t.Error("no r_builds")
 	}
 }
+
+// The table of MCP tool calls: one row per call, no column for an end user's id, one row per call id once merged.
+func TestMcpToolCallsTable(t *testing.T) {
+	var cols []string
+	for _, d := range declaredColumns(schemaSQL) {
+		if d.name == "mcp_tool_calls" {
+			cols = d.columns
+		}
+	}
+	if cols == nil {
+		t.Fatal("no table mcp_tool_calls")
+	}
+	want := []string{"project_id", "day", "event_id", "ts", "received_at", "server", "server_version", "tool", "ok", "error_kind", "duration_ms",
+		"client", "client_version", "client_source", "session_id", "session_source", "args_keys", "result_size", "sdk", "retention_days"}
+	if !slices.Equal(cols, want) {
+		t.Errorf("columns %v, want %v", cols, want)
+	}
+	var create string
+	for _, st := range statements(schemaSQL) {
+		if strings.HasPrefix(st, "CREATE TABLE IF NOT EXISTS mcp_tool_calls ") {
+			create = st
+		}
+	}
+	for _, part := range []string{"ON CLUSTER na", "ENGINE = ReplicatedReplacingMergeTree(received_at)", "ORDER BY (project_id, day, event_id)",
+		"TTL day + toIntervalDay(retention_days)", "replicated_deduplication_window = 0"} {
+		if !strings.Contains(create, part) {
+			t.Errorf("the CREATE lacks %q", part)
+		}
+	}
+}

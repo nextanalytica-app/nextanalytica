@@ -57,6 +57,14 @@ describe("the reader's project scope", () => {
     expect(await asReader(count)).toEqual({ ok: true, text: "0" });
   });
 
+  it("the reader sees only its own project's MCP calls, with no filter of its own", async () => {
+    for (const [p, id] of [[A, "00000000-0000-7000-8000-00000000a001"], [B, "00000000-0000-7000-8000-00000000b001"]])
+      await owner(`INSERT INTO mcp_tool_calls (project_id, day, event_id, ts, received_at, server, tool, ok, duration_ms, client_source, session_source) VALUES ('${p}', today(), '${id}', now64(), now64(), 's', 't', 1, 1, 'none', 'idle')`);
+    expect(await asReader("SELECT toString(event_id) FROM mcp_tool_calls", A)).toEqual({ ok: true, text: "00000000-0000-7000-8000-00000000a001" });
+    expect(await asReader(`SELECT count() FROM mcp_tool_calls WHERE project_id = '${B}'`, A)).toEqual({ ok: true, text: "0" });
+    expect(await asReader("SELECT count() FROM mcp_tool_calls")).toEqual({ ok: true, text: "0" });
+  });
+
   it("can't be changed by the query's own SETTINGS clause, or by the old setting sent with the request", async () => {
     expect((await asReader(`${count} SETTINGS SQL_na_project = '${B}'`, A)).text).toBe("2");
     expect((await asReader(`${count} SETTINGS SQL_na_project = '${B}'`)).text).toBe("0");

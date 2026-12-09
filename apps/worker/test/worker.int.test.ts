@@ -707,7 +707,7 @@ describe("the region's lifecycle jobs", () => {
     const rows = async (table: string, project: string) => ((await (await ch.query({ query: `SELECT DISTINCT retention_days AS d FROM ${table} WHERE project_id = {p:String}`, query_params: { p: project }, format: "JSONEachRow" })).json()) as { d: number }[]).map(r => Number(r.d));
     expect(await rows("sessions FINAL", p)).toEqual([30]); // sessions_mv filled it from the events
     const h = handlers({ scheduler, retention, global: db, master: Buffer.alloc(32), mailer: new DevMailer(true), appUrl: "http://localhost:5173" }, ch, q);
-    expect(await h.set_retention({ projectId: p, days: 400 })).toMatchObject({ tables: 21, days: 400 });
+    expect(await h.set_retention({ projectId: p, days: 400 })).toMatchObject({ tables: 22, days: 400 });
     await settled();
     expect(await rows("events", p)).toEqual([400]);
     expect(await rows("src_search_daily", p)).toEqual([400]);
@@ -715,7 +715,7 @@ describe("the region's lifecycle jobs", () => {
     expect(await rows("sessions FINAL", p)).toEqual([400]);
     expect(await rows("events", other)).toEqual([30]);
     expect(await rows("sessions FINAL", other)).toEqual([30]);
-    expect(await h.set_retention({ projectId: p, days: 400 })).toMatchObject({ tables: 21, days: 400 });
+    expect(await h.set_retention({ projectId: p, days: 400 })).toMatchObject({ tables: 22, days: 400 });
     await settled();
     expect(await rows("events", p)).toEqual([400]);
     // the payload is a hint: the project row says 1000, so the rows end at 1000

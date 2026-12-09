@@ -34,6 +34,9 @@ describe("the survey line", () => {
     expect(site).toContain("{Survey ? <Survey p={p} can={can.tags} /> : <Line title={<>Ask how they heard about you<small>A short question right after a conversion</small></>} value={IN_CLOUD} />}");
     for (const gone of ["After each conversion", "Your site no longer asks", "/survey`"]) expect(site, gone).not.toContain(gone);
   });
+  it("where the Plan section would be, the window without it lists what the cloud has", () => {
+    expect(site).toContain("{Plan ? <Plan p={p} /> : <CloudOnly />}");
+  });
 });
 
 describe("tagsValue", () => {

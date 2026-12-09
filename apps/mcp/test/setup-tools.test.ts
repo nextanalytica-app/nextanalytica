@@ -14,11 +14,13 @@ import { AccessError, Store, type Role } from "../src/store.ts";
 import { internalApi, type InternalApi, type Project } from "../src/internal-api.ts";
 import { buildServer } from "../src/tools.ts";
 import { crawlSenders } from "@nextanalytica/data/crawls";
+import { mcpServers } from "@nextanalytica/data/mcp";
 import { releasesSeen, releaseStats, type ReleaseSeen, type ReleaseStats } from "@nextanalytica/data/releases";
 
 vi.mock("@nextanalytica/data/releases", async orig => ({ ...(await orig<typeof import("@nextanalytica/data/releases")>()), releasesSeen: vi.fn(async () => []), releaseStats: vi.fn(async () => []) }));
 
 vi.mock("@nextanalytica/data/crawls", () => ({ crawlSenders: vi.fn(async () => []) }));
+vi.mock("@nextanalytica/data/mcp", () => ({ mcpServers: vi.fn(async () => []) }));
 
 const M = "11111111-1111-4111-8111-111111111111", P = "22222222-2222-4222-8222-222222222222";
 const proj = (o: Partial<Project> = {}): Project => ({ id: P, name: "my-app", domain: null, live: false, token: "na_abc12345", ...o });
@@ -278,6 +280,20 @@ describe("check_setup", () => {
     const senders = [{ sender: "cloudflare", hits_7d: 12, last_at: "2026-11-19T10:00:00.000Z" }];
     vi.mocked(crawlSenders).mockResolvedValueOnce(senders);
     expect((await next({})).crawlers).toEqual({ senders });
+  });
+  it("check_setup shows MCP calls when there are some", async () => {
+    const servers = [{ server: "acme", versions: ["1.4.0", "1.5.0"], calls_7d: 4, failed_7d: 1, last_at: "2026-12-08T09:00:00.000Z" }];
+    vi.mocked(mcpServers).mockResolvedValueOnce(servers);
+    const r = await next({});
+    expect(r.mcp).toEqual({ servers });
+    expect(r.mcp.servers[0].server).toBe("acme");
+    expect((await next({})).mcp).toBeUndefined();
+  });
+  it("says so when the MCP calls can't be read, and the rest of the answer stays", async () => {
+    vi.mocked(mcpServers).mockRejectedValueOnce(new Error("ClickHouse is down"));
+    const r = await next({});
+    expect(r.mcp).toEqual({ servers: [], note: "MCP calls couldn't be read right now; call check_setup again later." });
+    expect(r.crawlers).toBeDefined();
   });
   it("still answers when the crawler senders can't be read, and says so", async () => {
     vi.mocked(crawlSenders).mockRejectedValueOnce(new Error("ClickHouse is down"));

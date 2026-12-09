@@ -3868,3 +3868,974 @@ body.landing .entering .tour.enter{animation-delay:.7s}
   body.landing .card .run-cloud{margin:0 calc(var(--gut) * -1);padding-left:var(--gut);padding-right:var(--gut);scroll-padding:0 var(--gut)}
   body.landing .card .run-cloud .rc-plan{flex-basis:calc(100vw - var(--gut) * 2 - 44px)}
 }
+
+/* Claude Code as it is in a terminal: each tool call on its own line, the edit as numbered diff rows, the choices as a numbered
+   list, and the prompt between two rules with its hint under it. */
+.aw-calls{display:none}
+.aw.cc .aw-calls{display:flex;flex-direction:column}
+.aw.cc .aw-calls span{color:#e6e6e6}
+.aw.cc .aw-calls span::before{content:"\23FA";margin-right:1ch;color:#4eba65}
+.aw.cc .aw-calls i,.aw.cc .aw-calls b{font:inherit;color:inherit}
+.aw.cc .aw-calls i,.aw.cc .aw-calls b{font-weight:600}
+.aw.cc .aw-calls b::after{font-weight:400}
+.aw.cc .aw-calls i::after{content:" - "}
+.aw.cc .aw-calls b::after{content:" (MCP)"}
+.aw.cc .aw-calls + .aw-tools{display:none}
+.aw.cc .aw-chat{gap:1.55em;font-size:12.5px}
+.aw.cc .aw-chat p,.aw.cc .aw-a{color:#e6e6e6}
+.aw.cc .aw-chat .aw-tools{font-size:12.5px !important;line-height:1.55 !important;color:#e6e6e6}
+.aw.cc .aw-tools::before{margin-right:1ch;color:#4eba65}
+.aw.cc .aw-q{margin:0 -1ch;padding:0 1ch;background:rgba(255,255,255,.1);color:#fff}
+.aw.cc .aw-q::before{color:#9a9a9a}
+.aw.cc .aw-diff{counter-reset:none;border-radius:0;box-shadow:none;font-size:12.5px !important;line-height:1.55 !important;padding-left:2ch}
+.aw.cc .aw-diff s,.aw.cc .aw-diff i{padding:0 1ch 0 6ch;text-indent:-5ch;color:#fff}
+.aw.cc .aw-diff s{background:#5c2a33}
+.aw.cc .aw-diff i{background:#22492c}
+.aw.cc .aw-diff s::before,.aw.cc .aw-diff i::before{content:"12 ";color:rgba(255,255,255,.55)}
+.aw.cc .aw-act{flex-direction:column;flex-wrap:nowrap;gap:0;padding-left:2ch;counter-reset:opt}
+.aw.cc .aw-act span,.aw.cc .aw-act span:first-child{height:auto;padding:0;border-radius:0;background:none;box-shadow:none;font-size:12.5px !important;font-weight:400;line-height:1.55;color:#e6e6e6;counter-increment:opt}
+.aw.cc .aw-act span,.aw.cc .aw-act span:first-child{position:relative;padding-left:2ch}
+.aw.cc .aw-act span::before{content:counter(opt) ". "}
+.aw.cc .aw-act span:first-child{color:#b1b9f9}
+.aw.cc .aw-act span:first-child::after{content:"\276F";position:absolute;left:0}
+.aw.cc .aw-in{height:auto;padding:.35em 0;justify-content:flex-start;border-radius:0;border-top:1px solid #6b6b6b;border-bottom:1px solid #6b6b6b;box-shadow:none;line-height:1.55;color:#8a8a8a}
+.aw.cc .aw-in::before{content:">";margin-right:1ch;color:#e6e6e6}
+.aw.cc .aw-in .aw-ph::before,.aw.cc .aw-in .aw-paste::before{content:none}
+.aw.cc .aw-in .aw-ph::first-letter{background:#e6e6e6;color:#111}
+.aw.cc .aw-paste{color:#e6e6e6}
+.tour.pasted .aw.cc .aw-in{box-shadow:none;border-color:#d77757}
+.aw.cc .aw-new{margin:0 0 auto !important;text-align:left;font-size:0 !important}
+.aw.cc .aw-new::before{content:"\273B";margin-right:1ch;font-size:12.5px;color:#d77757}
+.aw.cc .aw-new::after{content:"Welcome to Claude Code";font-size:12.5px;color:#e6e6e6}
+@media (min-width:761px){
+  .aw.cc .aw-chat::after{content:"? for shortcuts";margin-top:-1.2em;padding-left:2ch;color:#8a8a8a}
+}
+@media (max-width:760px){
+  body.landing .card .aw .aw-calls{display:none} /* as the other tool lines: the chart is the point on a phone */
+}
+
+/* Claude Code names the file it would change, as its edit lines do. */
+.aw.cc .aw-diff::before{content:"\23FA  Update(" attr(data-file) ")";margin-left:-2ch;color:#e6e6e6}
+
+/* The chat apps: the row of small marks under an answer, the code block for the change, and each app's own composer. */
+.aw-msg{display:none}
+.aw.chat .aw-msg{display:flex;gap:14px;margin-top:-4px !important;color:#73726c}
+.aw.chat .aw-msg svg{width:15px;height:15px}
+@media (prefers-reduced-motion:no-preference){
+  .aw.chat .aw-msg{animation:ask-in .4s cubic-bezier(.2,.8,.3,1) 3.4s both}
+}
+/* Claude */
+.aw.chat .aw-chat p{color:#141413}
+.aw.chat .aw-q{padding:10px 16px;border-radius:12px;background:#f0eee6;font-size:15px}
+.aw.chat .aw-chat .aw-tools{align-self:flex-start;padding:6px 10px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(31,30,29,.15)}
+.aw.chat .aw-tools svg{color:#73726c}
+.aw.chat .aw-diff{border-radius:8px;box-shadow:inset 0 0 0 1px rgba(31,30,29,.15);background:#fff}
+.aw.chat .aw-diff::before{content:"diff";padding:6px 10px 0;font:12px/1.5 var(--font) !important;color:#73726c}
+.aw.chat .aw-diff s,.aw.chat .aw-diff i{background:none}
+.aw.chat .aw-act span{height:32px;border-radius:8px;line-height:32px;box-shadow:inset 0 0 0 1px rgba(31,30,29,.2)}
+.aw.chat .aw-act span:first-child{background:#141413;color:#fff;box-shadow:none}
+.aw.chat .aw-in{border-radius:20px}
+.aw.chat .aw-in svg{border-radius:8px;background:#c6613f}
+/* ChatGPT */
+.aw.gpt .aw-chat p{color:#0d0d0d}
+.aw.gpt .aw-q{padding:10px 16px;border-radius:22px;background:#f4f4f4}
+.aw.gpt .aw-chat .aw-tools{padding:0;border-radius:0;box-shadow:none;font-size:14px !important;color:#8f8f8f}
+.aw.gpt .aw-tools svg{display:none}
+.aw.gpt .aw-diff{border-radius:14px;box-shadow:none;background:#f9f9f9}
+.aw.gpt .aw-diff::before{padding:8px 14px 0;color:#5d5d5d}
+.aw.gpt .aw-diff s,.aw.gpt .aw-diff i{padding:4px 14px}
+.aw.gpt .aw-diff i{padding-bottom:10px}
+.aw.gpt .aw-act span{height:34px;border-radius:999px;line-height:34px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.aw.gpt .aw-act span:first-child{background:#0d0d0d}
+.aw.gpt .aw-msg{color:#5d5d5d}
+.aw.gpt .aw-in{border-radius:28px}
+.aw.gpt .aw-in svg{border-radius:50%;background:#0d0d0d}
+.aw.gpt .aw-in::after{content:"";width:18px;height:18px;margin-right:10px;background:#5d5d5d;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2M12 19v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2M12 19v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.aw.gpt .aw-in svg{order:2}
+.aw.gpt .aw-in .aw-ph,.aw.gpt .aw-in .aw-paste{flex:1}
+/* Cursor: the change as a file card, small square buttons */
+.aw.ide .aw-chat p{font-size:13px;line-height:1.55;color:#d6d6dd}
+.aw.ide .aw-q{padding:8px 10px;color:#e4e4e4}
+.aw.ide .aw-diff{border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);background:#1e1e1e}
+.aw.ide .aw-diff::before{content:attr(data-file);padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.08);font:12px/1.5 var(--font) !important;color:#b4b4b4}
+.aw.ide .aw-diff s,.aw.ide .aw-diff i{padding:4px 10px}
+.aw.ide .aw-act span{height:26px;padding:0 10px;border-radius:6px;font-size:12px !important;line-height:26px}
+
+/* The other terminals, each as its own source draws it. What they share: every call on its own line, the change as numbered
+   rows under a header, the choices as a numbered list. */
+.aw:is(.cx,.gm,.km,.ms) .aw-calls{display:flex;flex-direction:column}
+.aw:is(.cx,.gm,.km,.ms) .aw-calls + .aw-tools{display:none}
+.aw:is(.cx,.gm,.km,.ms) .aw-calls span{display:flex;white-space:pre;color:#e6e6e6}
+.aw:is(.cx,.gm,.km,.ms) .aw-calls :is(i,b){font:inherit;color:inherit}
+.aw:is(.cx,.gm,.km,.ms) .aw-chat{gap:1.55em;font-size:12.5px}
+.aw:is(.cx,.gm,.km,.ms) .aw-chat p{color:#e6e6e6}
+.aw:is(.cx,.gm,.km,.ms) .aw-chat .aw-tools{font-size:12.5px !important;line-height:1.55 !important;color:#e6e6e6}
+.aw:is(.cx,.gm,.km,.ms) .aw-diff{border-radius:0;box-shadow:none;font-size:12.5px !important;line-height:1.55 !important}
+.aw:is(.cx,.gm,.km,.ms) .aw-diff :is(s,i){padding:0 1ch 0 8ch;text-indent:-5ch;color:#fff}
+.aw:is(.cx,.gm,.km,.ms) .aw-diff :is(s,i)::before{content:"12 ";color:rgba(255,255,255,.5)}
+.aw:is(.cx,.gm,.km,.ms) .aw-act{flex-direction:column;flex-wrap:nowrap;gap:0;counter-reset:opt}
+.aw:is(.cx,.gm,.km,.ms) .aw-act span{position:relative;height:auto;padding:0 0 0 2ch;border-radius:0;background:none;box-shadow:none;font-size:12.5px !important;font-weight:400;line-height:1.55;color:#e6e6e6;counter-increment:opt}
+.aw:is(.cx,.gm,.km,.ms) .aw-act span:first-child{background:none;box-shadow:none}
+.aw:is(.cx,.gm,.km,.ms) .aw-act span::before{content:counter(opt) ". "}
+.aw:is(.cx,.gm,.km,.ms) .aw-act span:first-child::after{position:absolute;left:0}
+.aw:is(.cx,.gm,.km,.ms) .aw-in{height:auto;justify-content:flex-start;line-height:1.55;color:#8a8a8a}
+.aw:is(.cx,.gm,.km) .aw-in .aw-ph::before,.aw:is(.cx,.gm,.km) .aw-in .aw-paste::before{content:none}
+.aw:is(.cx,.gm,.km) .aw-paste{color:#e6e6e6}
+.tour.pasted .aw:is(.cx,.gm,.km) .aw-in{box-shadow:none}
+
+/* Codex */
+.aw.cx .aw-q{margin:0 -1ch;padding:.55em 1ch;border-radius:0;background:rgba(255,255,255,.12);font-weight:400;color:#fff}
+.aw.cx .aw-q::before{content:"\203A";margin-right:1ch;font-weight:700;color:#9a9a9a}
+.aw.cx .aw-calls span{flex-wrap:wrap}
+.aw.cx .aw-calls span::before{content:"\2022";margin-right:1ch;font-weight:700;color:#5fd97c}
+.aw.cx .aw-calls i{color:#63a8f8}
+.aw.cx .aw-calls i::before{content:"Called ";font-weight:700;color:#e6e6e6}
+.aw.cx .aw-calls i::after{content:".";color:#e6e6e6}
+.aw.cx .aw-calls b{font-weight:400;color:#63a8f8}
+.aw.cx .aw-calls b::after{content:"(\2026)";color:#8a8a8a}
+.aw.cx .aw-a::before{color:#8a8a8a}
+.aw.cx .aw-diff::before{content:"\2022  Edited " attr(data-file) " (+1 -1)";color:#e6e6e6}
+.aw.cx .aw-diff s{background:#4a221d}
+.aw.cx .aw-diff i{background:#213a2b}
+.aw.cx .aw-act{padding-left:2ch}
+.aw.cx .aw-act span:first-child::after{content:"\203A"}
+.aw.cx .aw-in{margin-inline:-1ch;padding:.55em 1ch;border-radius:0;background:rgba(255,255,255,.12)}
+.aw.cx .aw-in::before{content:"\203A";margin-right:1ch;font-weight:700;color:#e6e6e6}
+
+/* Gemini CLI */
+.aw.gm .aw-q{margin:0 -1ch;padding:.3em 1ch;border-radius:0;background:rgba(255,255,255,.14);color:#fff}
+.aw.gm .aw-q::before{content:"> ";color:#d7afff}
+.aw.gm .aw-calls{padding:.35em 1ch;border:1px solid #878787;border-radius:6px}
+.aw.gm .aw-calls span{flex-wrap:wrap}
+.aw.gm .aw-calls span::before{content:"\2713  ";color:#d7ffd7}
+.aw.gm .aw-calls b{order:1;font-weight:700}
+.aw.gm .aw-calls i{order:2;color:#afafaf}
+.aw.gm .aw-calls i::before{content:" ("}
+.aw.gm .aw-calls i::after{content:" MCP Server)"}
+.aw.gm .aw-a::before{color:#d7afff}
+.aw.gm .aw-diff::before{content:"?  edit  " attr(data-file);color:#e6e6e6}
+.aw.gm .aw-diff s{background:#5f0000}
+.aw.gm .aw-diff i{background:#005f00}
+.aw.gm .aw-act span:first-child{color:#d7ffd7}
+.aw.gm .aw-act span:first-child::after{content:"\25CF"}
+.aw.gm .aw-in{margin-inline:-1ch;padding:.55em 1ch;border-radius:0;background:rgba(255,255,255,.14);box-shadow:none}
+.aw.gm .aw-in::before{content:">";margin-right:1ch;color:#d7afff}
+
+/* Kimi Code */
+.aw.km .aw-q{font-weight:700;color:#ffcb6b}
+.aw.km .aw-q::before{content:"\276F";margin-right:1ch;color:#ffcb6b}
+.aw.km .aw-calls span::before{content:"\25CF";margin-right:1ch;color:#4ec87e}
+.aw.km .aw-calls b{order:1;font-weight:700;color:#4fa8ff}
+.aw.km .aw-calls b::before{content:"Used ";font-weight:400;color:#e0e0e0}
+.aw.km .aw-calls i{order:2;color:#8a8a8a}
+.aw.km .aw-calls i::before{content:" \00B7  MCP/"}
+.aw.km .aw-a::before{font-size:inherit;color:#e0e0e0}
+.aw.km .aw-diff::before{content:"+1 -1 " attr(data-file);color:#e0e0e0}
+.aw.km .aw-diff s,.aw.km .aw-diff i{background:none}
+.aw.km .aw-diff s{color:#e85454}
+.aw.km .aw-diff i{color:#4ec87e}
+.aw.km .aw-diff :is(s,i)::before{color:#6b6b6b}
+.aw.km .aw-act span:first-child{font-weight:700;color:#5bc0be}
+.aw.km .aw-act span:first-child::after{content:"\25B6"}
+.aw.km .aw-in{padding:.45em 1ch;border-radius:8px;box-shadow:inset 0 0 0 1px #5a5a5a}
+.aw.km .aw-in::before{content:">";margin-right:1ch;color:#e0e0e0}
+.tour.pasted .aw.km .aw-in{box-shadow:inset 0 0 0 1px #4fa8ff}
+
+/* Muse Code: its terminal look is not published, so only what its docs say: a change is one line, choices are numbered */
+.aw.ms .aw-diff::before{content:"Edit " attr(data-file);color:#e6e6e6}
+.aw.ms .aw-diff s{background:rgba(255,90,90,.16)}
+.aw.ms .aw-diff i{background:rgba(52,199,89,.16)}
+.aw.ms .aw-calls span::before{content:"\21B3  ";color:#7f8899}
+.aw.ms .aw-calls i::after{content:" "}
+.aw.ms .aw-act span:first-child{color:#5b9bff}
+.aw.ms .aw-act span:first-child::after{content:"\203A"}
+.aw.ms .aw-in{padding:.5em 16px}
+
+@media (min-width:761px){
+  .aw:is(.cx,.gm,.km) .aw-chat::after{margin-top:-1.2em;color:#8a8a8a;white-space:pre}
+  .aw.cx .aw-chat::after{content:"? for shortcuts";padding-left:1ch}
+  .aw.gm .aw-chat::after{content:"no sandbox   gemini-pro"}
+  .aw.km .aw-chat::after{content:"context: 12%";padding-left:1ch}
+}
+@media (max-width:760px){
+  body.landing .card .aw .aw-msg{display:none}
+}
+
+/* Measured on the apps themselves, 9 Dec 2026. Claude: a white page, the person's words on a 5% black tile with 12px corners,
+   the answer in serif at 15/21, the composer a white box with 14px corners and a wide soft shadow. */
+.aw.chat:not(.gpt) .aw-bar{background:#fff}
+.aw.chat:not(.gpt) .aw-chat{background:#fff}
+body.landing .card .aw.chat:not(.gpt) .aw-bar{background:rgba(255,255,255,.86)}
+.aw.chat:not(.gpt) .aw-chat p{color:rgba(0,0,0,.9)}
+.aw.chat:not(.gpt) .aw-q{padding:12px 16px;border-radius:12px;background:rgba(11,11,11,.05);font-size:15px;line-height:21px}
+.aw.chat:not(.gpt) .aw-a{font-size:15px;line-height:21px}
+.aw.chat:not(.gpt) .aw-msg{gap:8px;color:rgba(0,0,0,.6)}
+.aw.chat:not(.gpt) .aw-msg svg{width:16px;height:16px;margin:4px}
+.aw.chat:not(.gpt) .aw-in{padding:12px 16px;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.075),inset 0 0 0 1px rgba(0,0,0,.08);font-size:15px;color:rgba(0,0,0,.45)}
+/* ChatGPT: an off-white page, 16px type with 26px lines, the person's words on a tile with 22px corners, the composer a 52px pill */
+.aw.gpt .aw-bar,.aw.gpt .aw-chat{background:#fcfcfc}
+.aw.gpt .aw-q{padding:10px 16px;border-radius:22px;font-size:15px;line-height:24px}
+.aw.gpt .aw-a{font-size:15px;line-height:24px}
+.aw.gpt .aw-in{height:52px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04),0 8px 24px -8px rgba(0,0,0,.08);font-size:15px}
+.aw.gpt .aw-msg{gap:4px}
+.aw.gpt .aw-msg svg{width:16px;height:16px;margin:6px}
+/* Cursor: 13px type with tight lines, the person's words in a bordered box with 8px corners, each call as a quiet line */
+.aw.ide .aw-chat{gap:10px}
+.aw.ide .aw-chat p{line-height:1.4}
+.aw.ide .aw-q{padding:6px 8px;border-radius:8px}
+.aw.ide .aw-calls{display:flex;flex-direction:column;gap:2px}
+.aw.ide .aw-calls + .aw-tools{display:none}
+.aw.ide .aw-calls span{font-size:12px;line-height:19.5px;color:#d6d6dd}
+.aw.ide .aw-calls :is(i,b){font:inherit}
+.aw.ide .aw-calls i{color:inherit}
+.aw.ide .aw-calls b{margin-left:.5ch;color:#7d7d7d}
+.aw.ide .aw-diff::before{content:attr(data-file) "  +1 -1";white-space:pre}
+
+/* A new chat in each agent, as it greets. The terminals print their banner and wait right under it. */
+.aw:not(.cc):is(.chat,.ide,.cx,.gm,.km) .aw-new{font-size:0 !important}
+.aw.chat .aw-new::before{font-size:22px;line-height:1.3;color:rgba(0,0,0,.9)}
+.aw.chat:not(.gpt) .aw-new::before{content:"\273B  Coffee and Claude time?";font-family:ui-serif,"New York",Georgia,serif;white-space:pre}
+.aw.chat:not(.gpt) .aw-new::first-letter{color:#d97757}
+.aw.gpt .aw-new::before{content:"Ready when you are.";color:#0d0d0d}
+.aw.chat .aw-new{margin:auto 0 16px !important}
+.aw.chat .aw-body.fresh .aw-in{margin-bottom:auto}
+.aw.ide .aw-new{display:none}
+.aw.ide .aw-body.fresh .aw-in{margin-bottom:auto}
+.aw.term .aw-new{margin:0 !important;text-align:left;white-space:pre-wrap}
+.aw:is(.cx,.gm,.km) .aw-new::before,.aw:is(.cx,.gm,.km) .aw-new::after{display:block;font-size:12.5px;line-height:1.55}
+.aw.cx .aw-new::before{content:">_ OpenAI Codex";font-weight:700;color:#e6e6e6}
+.aw.cx .aw-new::first-letter{color:#63a8f8}
+.aw.cx .aw-new::after{content:"\A To get started, describe a task or try one of these commands:\A\A /init - create an AGENTS.md file with instructions for Codex\A /status - show current session configuration\A /model - choose what model and reasoning effort to use";color:#8a8a8a}
+.aw.gm .aw-new::before{content:" \259D\259C\2584      \2597\2588\2580\2580\259C\2599\259D\2588\259B\2580\2580\258C\259C\2588\2588\2596\259F\2588\2588\2598\259C\2588\2598\259C\2588\2588\2596\259D\2588\259B\259D\2588\259B\A    \259D\259C\2584    \2588\258C     \2588\2599\259F  \2590\2588\259D\2588\259B\2590\2588 \2590\2588 \2590\2588\259D\2588\2596\2588\258C \2588\258C\A   \2597\259F\2580     \259C\2599 \259D\2588\259B \2588\258C\259D \2596\2590\2588   \2590\2588 \2590\2588 \2590\2588 \259D\2588\2588\258C \2588\258C\A  \259D\2580        \2580\2580\2580\2580\2598\259D\2580\2580\2580\2580\2598\2580\2580\2598  \2580\2580\2598\2580\2580\2598\2580\2580\2598 \259D\2580\2580\259D\2580\2580";white-space:pre;font-size:8.5px !important;line-height:1.15 !important;background:linear-gradient(90deg,#4796e4,#847ace,#c3677f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aw.gm .aw-new::after{content:"\A Tips for getting started:\A 1. Create GEMINI.md files to customize your interactions\A 2. /help for more information\A 3. Ask coding questions, edit code or run commands\A 4. Be specific for the best results";color:#e6e6e6}
+.aw.km .aw-new{padding:.6em 1ch;border:1px solid #4fa8ff;border-radius:8px}
+.aw.km .aw-new::before{content:"\2590\2588\259B\2588\259B\2588\258C  Welcome to Kimi Code!\A\2590\2588\2588\2588\2588\2588\258C  Send /help for help information.";white-space:pre;font-weight:700;color:#4fa8ff}
+
+/* Muse Code, from the one official recording of it (the launch post's demo, version 0.1.7): a slate terminal, the person's
+   words on a lighter band with no mark, a filled diamond before every answer and step, the prompt under a thin rule, and the
+   model on the line below. How it shows an MCP call and a removed line is not in that recording: those two are ours. */
+.aw.ms .aw-bar,.aw.ms .aw-chat{background:#20262e}
+body.landing .card .aw.ms .aw-chat{background:rgba(32,38,46,.92)}
+.aw.ms .aw-q{margin:0 -1ch;padding:.3em 1ch;border-radius:0;background:rgba(255,255,255,.08);box-shadow:none;color:#fff}
+.aw.ms .aw-q::before{content:none}
+.aw.ms .aw-a::before{content:"\25C6";margin-right:1ch;font-size:inherit;color:#e6e6e6}
+.aw.ms .aw-calls span::before{content:"\25C6";margin-right:1ch;color:#e6e6e6}
+.aw.ms .aw-calls i{font-weight:700}
+.aw.ms .aw-calls b{font-weight:400;color:#8a94a3}
+.aw.ms .aw-tools::before{content:"\25C6";color:#e6e6e6}
+.aw.ms .aw-diff::before{content:"\25C6  Edited " attr(data-file)}
+.aw.ms .aw-diff s{background:rgba(255,90,90,.16)}
+.aw.ms .aw-diff i{background:#1f3a2a}
+.aw.ms .aw-act{padding-left:2ch}
+.aw.ms .aw-act span:first-child{color:#6ea8ff}
+.aw.ms .aw-act span:first-child::after{content:"\276F"}
+.aw.ms .aw-in{padding:.5em 0 0;border-radius:0;border-top:1px solid #4a5361;background:none;box-shadow:none}
+.aw.ms .aw-in::before{content:"\276F";margin-right:1ch;color:#e6e6e6}
+.aw.ms .aw-in .aw-ph::before,.aw.ms .aw-in .aw-paste::before{content:none}
+.aw.ms .aw-in .aw-ph::first-letter{background:#e6e6e6;color:#20262e}
+.aw.ms .aw-paste{color:#e6e6e6}
+.tour.pasted .aw.ms .aw-in{box-shadow:none;border-top-color:#6ea8ff}
+.aw.ms .aw-new{font-size:0 !important}
+.aw.ms .aw-new::before{content:"Muse Code";font-size:12.5px;font-weight:700;color:#fff}
+@media (min-width:761px){
+  .aw.ms .aw-chat::after{content:"muse-spark-1.2";margin-top:-1.2em;color:#6ea8ff}
+}
+
+/* On a phone the list of what the agent reads is as wide as the text inside the self-host window under it. */
+@media (max-width:760px){
+  body.landing .card section.feat > :is(h2,ul,ol,div){padding-left:33px;padding-right:33px}
+}
+
+/* On a phone the dots sit under the middle of the slide, as its window and caption do, and the plans start on the same
+   narrower edge as the list of what the agent reads. */
+@media (max-width:760px){
+  body.landing .card .tour-dots{padding-right:28px}
+  body.landing .card .run-cloud{padding-left:calc(var(--gut) + 33px);padding-right:calc(var(--gut) + 33px);scroll-padding:0 calc(var(--gut) + 33px)}
+  body.landing .card .run-cloud .rc-plan{flex-basis:calc(100vw - var(--gut) * 2 - 44px)}
+}
+
+/* On a phone every block of text under the first screen is one width: that of the text inside the self-host window.
+   Headings, slide captions, the plans and the stack card's lists all keep to it. */
+@media (max-width:760px){
+  body.landing .card h2:not(.vh){padding-left:33px;padding-right:33px}
+  body.landing .card .tour-slide > h3,body.landing .card .tour-slide > p{max-width:calc(100vw - var(--gut) * 2 - 66px);margin-left:auto;margin-right:auto}
+  body.landing .card .run-cloud .rc-plan{flex-basis:calc(100vw - var(--gut) * 2 - 66px)}
+  body.landing .card .run-cloud .run-bill{font-size:11.8px}
+  body.landing .card section.stack .stack-g,body.landing .card section.stack .start > div{padding-left:33px;padding-right:33px}
+}
+
+/* On a phone a terminal's new chat keeps its banner short: no list of commands or tips under it, and the welcome box
+   in type small enough to stay inside the column. */
+@media (max-width:760px){
+  body.landing .card .aw:is(.cx,.gm) .aw-new::after{content:none}
+  body.landing .card .aw.km .aw-new::before{font-size:10px}
+}
+
+/* How an answer arrives in the window. The cards come one after another, and each draws itself in its own order: the
+   line from left to right, columns up from the floor, bars out from the left with their numbers behind them, a table
+   row by row. Picking another agent plays it again in that agent's window. After the first touch a card redraws
+   quickly and with no wait, so changing the chart, the period or the comparison is answered at once. */
+@keyframes card-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .aw-rep > .mw{--c:0s;animation:card-in .55s cubic-bezier(.2,.8,.3,1) calc(.12s + var(--c)) both}
+  .aw-rep > .mw:nth-child(2){--c:.22s}
+  .aw-rep > .mw:nth-child(3){--c:.44s}
+  .aw-rep > .mw:nth-child(n+4){--c:.6s}
+  .mw .mw-h,.mw .mw-f{animation:fade-in .4s ease calc(.3s + var(--c,0s)) both}
+  .mw .mw-key,.mw .aw-axis,.mw .mw-note{animation:fade-in .4s ease calc(.55s + var(--c,0s)) both}
+  .mw .aw-plot .g{animation:fade-in .5s ease calc(.3s + var(--c,0s)) both}
+  .mw .aw-plot .drawn{animation-delay:calc(.45s + var(--c,0s))}
+  .mw .mw-pt{animation:dot-in .3s cubic-bezier(.2,.9,.3,1.4) calc(1.45s + var(--c,0s)) both}
+  .mw .aw-plot .cols rect{transform-box:fill-box;transform-origin:bottom;animation:bar-up .5s cubic-bezier(.2,.8,.3,1) calc(.4s + var(--c,0s) + var(--k,0) * .045s) both}
+  .mw .mw-bars em{animation:fade-in .35s ease calc(.4s + var(--c,0s) + var(--k,0) * .09s) both}
+  .mw .mw-bars span i{animation-delay:calc(.5s + var(--c,0s) + var(--k,0) * .09s)}
+  .mw .mw-bars u{animation:fade-in .35s ease calc(.95s + var(--c,0s) + var(--k,0) * .09s) both}
+  .mw .mw-fun span i{transform-origin:bottom;animation:bar-up .6s cubic-bezier(.2,.8,.3,1) calc(.45s + var(--c,0s) + var(--k,0) * .12s) both}
+  .mw .mw-fun em,.mw .mw-fun b,.mw .mw-fun u{animation:fade-in .35s ease calc(.8s + var(--c,0s) + var(--k,0) * .12s) both}
+  .mw .mw-table thead{animation:fade-in .3s ease calc(.35s + var(--c,0s)) both}
+  .mw .mw-table tbody tr{animation:ask-in .3s ease calc(.45s + var(--c,0s) + var(--k,0) * .06s) both}
+  .mw.live{--c:-.3s}
+  .aw-rep > .mw.live{animation-delay:.12s}
+  .mw.live .mw-h,.mw.live .mw-f{animation:none}
+  .mw.live .aw-plot .drawn{animation:plot-in .6s cubic-bezier(.5,0,.2,1) .05s both}
+  .mw.live .mw-pt{animation:dot-in .25s cubic-bezier(.2,.9,.3,1.4) .55s both}
+  .mw.live .mw-bars span i{animation:mw-grow .45s cubic-bezier(.2,.8,.3,1) calc(.05s + var(--k,0) * .05s) both}
+  .mw.live .mw-bars em{animation-delay:0s}
+  .mw.live .mw-bars u{animation-delay:calc(.3s + var(--k,0) * .05s)}
+}
+
+/* The pane holds the whole dashboard for the week, not only the two cards an answer needs: it scrolls, each card keeps
+   its own height (a table shows all its rows, heading included), and the first card is the week's totals. On a phone
+   the window still shows one card, the chart. */
+@media (min-width:761px){
+  .aw-rep{overflow:hidden auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:rgba(11,11,11,.18) transparent}
+  .aw-rep > .mw:not(.full){flex:none}
+  .aw-rep > .mw:not(.full) .mw-scroll{flex:none;overflow:visible}
+}
+
+/* The pane's cards are not one list: a wide card, then two side by side, and so on down. A card of a pair has no room
+   for its period, which the cards around it say. */
+@media (min-width:761px){
+  .aw-rep:not(:has(.mw.full)){flex-flow:row wrap;align-content:flex-start}
+  .aw-rep:not(:has(.mw.full)) > *{flex:0 0 100%;min-width:0}
+  .aw-rep:not(:has(.mw.full)) > .half{flex-basis:calc(50% - 6px)}
+  .aw-rep > .half:not(.full) .mw-h > b + span{display:none}
+  .aw-rep > .half .mw-f{margin-top:auto}
+}
+
+/* The week in review under the dashboard: the week in a line, then what works and next week's goals side by side. */
+
+
+/* Compare says what changed, not only what was: the difference and its share, green for more and red for less, in a
+   table's last column, after a bar's number and in the chart's note for a day. */
+.mw-table td.up,.mw-tip .up u,.mw-bars u small.up{color:#1a7f3c}
+.mw-table td.down,.mw-tip .down u,.mw-bars u small.down{color:#c22a2a}
+.mw-bars u small{display:inline-block;min-width:4.2ch;margin-left:6px;font-size:11.5px;text-align:right}
+
+/* The dashboard's first card carries the week's totals over its chart: each is a button that puts its own days on the
+   chart. The line is a soft curve with a fade under it. The cards with tabs list names on their own bars: the bar lies
+   under the name, the number and its change against the week before stand at the right. */
+.mw-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:-4px -6px 12px;padding-bottom:10px;border-bottom:1px solid #e7e6e2}
+.mw-nums button{display:grid;gap:1px;justify-items:start;min-width:0;padding:6px 8px;border:0;border-radius:8px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mw-nums button:hover{background:rgba(11,11,11,.035)}
+.mw-nums button[aria-selected=true]{background:rgba(36,88,240,.08)}
+.mw-nums span{font-size:12px;color:#52514e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mw-nums b{font-size:20px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.mw-nums button[aria-selected=true] b{color:#2458f0}
+.mw-nums u{text-decoration:none;font-size:12px;font-variant-numeric:tabular-nums}
+.mw-nums u.up{color:#1a7f3c}
+.mw-nums u.down{color:#c22a2a}
+.aw-plot .area{fill:url(#aw-fade);stroke:none}
+.mw-tabbed .mw-h{align-items:center}
+.mw-tabbed .mw-h em{margin-left:auto;font-style:normal;font-size:12px;color:#52514e}
+.mw-tabs{display:flex;gap:2px;padding:2px;border-radius:8px;background:rgba(11,11,11,.05)}
+.mw-tabs button{padding:3px 9px;border:0;border-radius:6px;background:none;font:inherit;font-size:12.5px;color:#52514e;cursor:pointer}
+.mw-tabs button[aria-selected=true]{background:#fff;color:#0b0b0b;font-weight:500;box-shadow:0 1px 2px rgba(11,11,11,.12)}
+.mw-rows{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.mw-rows li{position:relative;display:flex;align-items:center;gap:8px;min-height:28px;padding:0 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.mw-rows li i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:rgba(36,88,240,.11)}
+.mw-rows li:hover i{background:rgba(36,88,240,.18)}
+.mw-rows li span{position:relative;min-width:0;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mw-rows li small{position:relative;font-size:11.5px}
+.mw-rows li small.up{color:#1a7f3c}
+.mw-rows li small.down{color:#c22a2a}
+.mw-rows li b{position:relative;min-width:3.2ch;font-weight:600;text-align:right}
+@media (max-width:760px){ body.landing .card .aw .mw-nums{display:none} }
+@media (prefers-reduced-motion:no-preference){
+  .mw-nums button{animation:ask-in .4s ease calc(.25s + var(--c,0s)) both}
+  .mw-nums button:nth-child(2){animation-delay:.33s}
+  .mw-nums button:nth-child(3){animation-delay:.41s}
+  .mw-nums button:nth-child(4){animation-delay:.49s}
+  .mw.live .mw-nums button{animation:none}
+  .mw-rows li i{transform-origin:left;animation:mw-grow .55s cubic-bezier(.2,.8,.3,1) calc(.1s + var(--k,0) * .06s) both}
+  .mw-rows li span,.mw-rows li small,.mw-rows li b{animation:fade-in .35s ease calc(.15s + var(--k,0) * .06s) both}
+}
+
+/* AI crawlers: a line for each bot beside the list of them, the tabs say what they came for. */
+.mw-bots .mw-h{gap:10px;flex-wrap:wrap}
+.mw-tabs button i{margin-left:5px;font-style:normal;font-size:11.5px;color:#8a8984;font-variant-numeric:tabular-nums}
+.mw-split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.mw-split > div > svg{display:block;width:100%;height:130px;overflow:visible}
+.mw-split > div > svg line{stroke:#e7e6e2;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.mw-split > div > svg path{fill:none;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mw-split p{display:flex;justify-content:space-between;margin:6px 0 0;font-size:11.5px;color:#52514e}
+.mw-rows li em{position:relative;flex:none;width:7px;height:7px;border-radius:50%}
+@media (max-width:760px){ .mw-split{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:no-preference){
+  .mw-split > div > svg path{animation:fade-in .5s ease calc(.1s + var(--k,0) * .12s) both}
+}
+
+/* One click on a row filters the whole dashboard by it: the row stays lit, its neighbours fade, every other card
+   recounts, and a chip over the cards names the filter and clears it. */
+.mw-rows li > button{position:absolute;inset:0;border:0;border-radius:6px;background:none;cursor:pointer}
+.mw-rows li > button:focus-visible{outline:2px solid #2458f0;outline-offset:1px}
+.mw-rows li.on i{background:rgba(36,88,240,.26)}
+.mw-rows li.on span{font-weight:600}
+.mw-rows li.off{opacity:.45}
+.mw-chip{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;align-self:flex-start;flex:none!important;margin:0 auto -2px;padding:4px 6px 4px 12px;border:1px solid #d4d3ce;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(11,11,11,.1);font-size:12.5px;color:#52514e}
+.mw-chip b{color:#0b0b0b;font-weight:600}
+.mw-chip button{width:20px;height:20px;border:0;border-radius:50%;background:rgba(11,11,11,.06);font:inherit;line-height:1;cursor:pointer}
+.mw-chip button:hover{background:rgba(11,11,11,.12)}
+@media (max-width:760px){ body.landing .card .aw .mw-chip{display:none} }
+@media (prefers-reduced-motion:no-preference){ .mw-chip{animation:ask-in .3s ease both} }
+
+/* People: one row a person, by id; a click opens that person's path, event by event, down to the sign-up. */
+.mw-people .mw-h em{margin-left:auto;font-style:normal;font-size:12px;color:#52514e}
+.mw-people ul,.mw-people ol{margin:0;padding:0;list-style:none}
+.mw-people ul > li{border-top:1px solid #e7e6e2}
+.mw-people ul > li:first-child{border-top:0}
+.mw-people ul > li > button{display:grid;grid-template-columns:8ch minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.15fr) auto;gap:10px;align-items:center;width:100%;padding:8px 6px;border:0;border-radius:6px;background:none;font:inherit;color:#52514e;text-align:left;cursor:pointer}
+.mw-people ul > li > button:hover,.mw-people ul > li.on > button{background:rgba(36,88,240,.06)}
+.mw-people ul > li > button > *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mw-people code{font-size:12px;color:#0b0b0b}
+.mw-people button time{font-variant-numeric:tabular-nums}
+.mw-people ol{margin:2px 0 10px 13px;padding-left:16px;border-left:1.5px solid #d9dffa}
+.mw-people ol li{position:relative;display:grid;grid-template-columns:15ch minmax(0,1fr);gap:10px;padding:3px 0;font-size:12.5px}
+.mw-people ol li::before{content:"";position:absolute;left:-21px;top:9px;width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid #2458f0}
+.mw-people ol time{color:#8a8984;font-variant-numeric:tabular-nums}
+.mw-people ol li.goal span{font-weight:600;color:#1a7f3c}
+.mw-people ol li.goal::before{background:#1a7f3c;border-color:#1a7f3c}
+@media (prefers-reduced-motion:no-preference){
+  .mw-people ul > li > button{animation:fade-in .35s ease calc(.15s + var(--k,0) * .07s) both}
+  .mw-people ol li{animation:ask-in .3s ease calc(var(--k,0) * .06s) both}
+}
+
+/* The cards with tabs, with room: the bar stops short of the numbers, the list stands clear of the footer. */
+.mw-tabbed .mw-h{margin-bottom:10px}
+.mw-tabbed .mw-rows{gap:4px;margin-bottom:12px}
+.mw-rows li{min-height:30px}
+.mw-rows li i{min-width:6px}
+.mw-rows li small{min-width:4.6ch;text-align:right}
+
+/* AI crawlers, tidied: a faint wash under each line so the chart stands on its floor, the list level with the chart's
+   top, and a click on a tab leaves no ring (the keyboard's focus still shows one). */
+.mw-split{align-items:stretch;margin-top:4px}
+.mw-split > div > svg{height:138px}
+.mw-split > div > svg path.fill{stroke:none;fill-opacity:.07}
+.mw-split .mw-rows{align-content:start;gap:4px}
+.mw-tabs button:focus,.mw-nums button:focus{outline:none}
+[data-kbd] .mw-tabs button:focus-visible,[data-kbd] .mw-nums button:focus-visible{outline:2px solid #2458f0;outline-offset:1px}
+
+/* A small mark before a row's name: a flag, a drawn sign, or a letter on its own tint. */
+.mk{position:relative;flex:none;width:16px;height:16px}
+.mk.emoji{font-size:13.5px;line-height:16px;text-align:center}
+.mk.emoji.wide{transform:rotate(-90deg)}
+.mk.mono{border-radius:4px;font-size:10px;font-weight:700;line-height:16px;text-align:center}
+.mw-rows li .mk + span{margin-left:-1px}
+.mw-chip .mk{margin:0 -1px}
+@media (prefers-reduced-motion:no-preference){ .mw-rows li .mk{animation:fade-in .35s ease calc(.15s + var(--k,0) * .06s) both} }
+
+/* The week in review leads the dashboard: it is what the numbers are for. One sentence, what works as three numbers,
+   then what to do next: each step with the number behind it and what it should bring. A blue wash sets it apart. */
+.mw.mw-wk{border-color:rgba(36,88,240,.28);background:linear-gradient(180deg,rgba(36,88,240,.07),rgba(36,88,240,.02) 60%),#fcfcfb}
+.mw-wk .mw-h svg{flex:none;width:16px;height:16px;fill:#2458f0;stroke:none}
+.mw-wk h3{margin:2px 0 14px;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.mw-wk h4{margin:0 0 6px;font-size:12px;font-weight:500;color:#52514e}
+.mw-wk ul,.mw-wk ol{margin:0;padding:0;list-style:none}
+.mw-wk ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.mw-wk ul li{display:grid;gap:1px;padding:9px 11px;border:1px solid #e7e6e2;border-radius:9px;background:#fff}
+.mw-wk ul span{font-size:12px;color:#52514e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-wk ul b{font-size:20px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.mw-wk ul em{display:flex;justify-content:space-between;gap:6px;font-style:normal;font-size:12px;color:#52514e}
+.mw-wk ul u{text-decoration:none;font-weight:600;color:#1a7f3c}
+.mw-wk ol{display:grid;gap:6px;margin-bottom:12px}
+.mw-wk ol li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 11px;border:1px solid #e7e6e2;border-radius:9px;background:#fff}
+.mw-wk ol i{width:20px;height:20px;border-radius:50%;background:#2458f0;color:#fff;font-style:normal;font-size:11.5px;font-weight:600;line-height:20px;text-align:center}
+.mw-wk ol div{display:grid;gap:1px;min-width:0}
+.mw-wk ol b{font-weight:600}
+.mw-wk ol span{font-size:12.5px;color:#52514e}
+.mw-wk ol em{padding:3px 9px;border-radius:999px;background:rgba(26,127,60,.1);color:#1a7f3c;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}
+.mw-rows li span.mk{margin-right:0;overflow:visible}
+@media (max-width:760px){
+  body.landing .card .aw .aw-rep > .mw-wk{display:none}
+  body.landing .card .aw .aw-rep > .mw-wk + *{display:flex}
+}
+@media (prefers-reduced-motion:no-preference){
+  .mw-wk h3{animation:fade-in .4s ease .3s both}
+  .mw-wk li{animation:ask-in .35s ease calc(.4s + var(--k,0) * .08s) both}
+}
+
+/* A company's own mark sits a touch smaller than its box, so round and square marks weigh the same. */
+svg.mk{padding:1px;box-sizing:border-box}
+
+/* A bar's name carries the same mark as the lists do, where it has one. */
+.mw-bars em:has(.mk){display:flex;align-items:center;gap:6px}
+
+/* Over a row, the filter shows itself: a dark button at the row's end and a note above it that names the filter. */
+.mw-rows li > button{display:flex;align-items:center;justify-content:flex-end;padding:0 2px}
+.mw-rows li > button svg{width:24px;height:24px;padding:5px;box-sizing:border-box;border-radius:6px;background:#1b1b1a;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.85);transition:opacity .12s,transform .12s}
+.mw-rows li > button::after{content:attr(aria-label);position:absolute;right:0;bottom:calc(100% + 4px);z-index:4;padding:4px 9px;border-radius:7px;background:#1b1b1a;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s}
+.mw-rows li > button:hover svg,[data-kbd] .mw-rows li > button:focus-visible svg{opacity:1;transform:none}
+.mw-rows li > button:hover::after,[data-kbd] .mw-rows li > button:focus-visible::after{opacity:1;transform:none}
+.mw-rows li:has(> button:hover) b{visibility:hidden}
+.mw-rows li.off:has(> button:hover){opacity:1}
+@media (hover:none){ .mw-rows li > button svg,.mw-rows li > button::after{display:none} }
+
+/* Bars filter too. A bar's row is three cells of the card's grid; the button covers the row from the value's cell. */
+.mw-bars .row{display:contents}
+.mw-bars u{position:relative}
+.mw-bars u > button{position:absolute;top:50%;right:-4px;display:flex;align-items:center;justify-content:flex-end;width:100vw;height:24px;margin-top:-12px;padding:0;border:0;background:none;cursor:pointer}
+.mw-bars{overflow:hidden;overflow:clip;overflow-clip-margin:40px}
+.mw-bars u > button svg{width:24px;height:24px;padding:5px;box-sizing:border-box;border-radius:6px;background:#1b1b1a;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.85);transition:opacity .12s,transform .12s}
+.mw-bars u > button::after{content:attr(aria-label);position:absolute;right:0;bottom:calc(100% + 4px);z-index:4;padding:4px 9px;border-radius:7px;background:#1b1b1a;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.mw-bars u > button:hover svg,.mw-bars u > button:hover::after,[data-kbd] .mw-bars u > button:focus-visible svg,[data-kbd] .mw-bars u > button:focus-visible::after{opacity:1;transform:none}
+.mw-bars u:has(> button:hover){color:transparent}
+.mw-bars u:has(> button:hover) small{visibility:hidden}
+.mw-bars .row.on span i{box-shadow:0 0 0 2px rgba(36,88,240,.3)}
+.mw-bars .row.on em{font-weight:600}
+.mw-bars .row.off > *{opacity:.45}
+@media (hover:none){ .mw-bars u > button svg,.mw-bars u > button::after{display:none} }
+/* The note stands clear of the row above: a little higher, with a tail pointing at the button. */
+.mw-rows li > button::after,.mw-bars u > button::after{bottom:calc(100% + 7px);box-shadow:0 6px 16px rgba(11,11,11,.18)}
+.mw-rows li > button::before,.mw-bars u > button::before{content:"";position:absolute;right:8px;bottom:calc(100% + 3px);z-index:4;width:8px;height:8px;background:#1b1b1a;transform:rotate(45deg);opacity:0;transition:opacity .12s;pointer-events:none}
+.mw-rows li > button:hover::before,.mw-bars u > button:hover::before{opacity:1}
+
+/* On a phone the slide in view stands in the middle of the screen, the first and the last one too: its neighbours
+   show the same sliver on both sides. */
+@media (max-width:760px){
+  body.landing .card .tour-swipe{padding-left:calc(var(--gut) + 14px);padding-right:calc(var(--gut) + 14px);scroll-padding:0}
+  body.landing .card .tour-slide,body.landing .card .tour-slide:last-child{scroll-snap-align:center}
+}
+
+/* Cards on a phone. The name keeps one line beside smaller controls; each skill keeps one line; a table's cells stay on one line and its numbers line up. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .mw-h{align-items:center;column-gap:4px}
+  body.landing .card .tour-slide .mw-h b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.landing .card .tour-slide .mw-c{gap:4px}
+  body.landing .card .tour-slide .mw-pw > button{padding:2px 6px;gap:3px;font-size:12px}
+  body.landing .card .tour-slide .mw-sk li{gap:8px;padding:9px 0}
+  body.landing .card .tour-slide .mw-sk b,body.landing .card .tour-slide .mw-sk li > span{font-size:12.5px;white-space:nowrap}
+  body.landing .card .tour-slide .mw-sk li > span{font-size:12px}
+  body.landing .card .tour-slide .mw-table th,body.landing .card .tour-slide .mw-table td{white-space:nowrap;font-variant-numeric:tabular-nums}
+  body.landing .card .tour-slide .mw-table td:first-child,body.landing .card .tour-slide .mw-table th:first-child{padding-left:0}
+  body.landing .card .tour-slide .mw-table td:last-child,body.landing .card .tour-slide .mw-table th:last-child{padding-right:0}
+}
+
+/* The chat on a phone. The answer ends on a whole line that fades out, never on half of one. Beside the short skills
+   card the finding is read in full: it is what the check sent. A card's own lines keep the card's size, not the
+   slide caption's. A chat app's question stays on one line. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw .aw-a{max-height:4lh;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.7lh),transparent);mask-image:linear-gradient(#000 calc(100% - 1.7lh),transparent)}
+  body.landing .card .tour-slide .aw-body:has(.mw-sk) .aw-a{max-height:none;-webkit-mask-image:none;mask-image:none}
+  body.landing .card .tour-slide .aw-body:has(.mw-sk) .aw-chat{padding-bottom:var(--l-4)}
+  body.landing .card .tour-slide .mw p{font-size:13px;line-height:1.4}
+  body.landing .card .tour-slide .mw .mw-key{margin:0 0 8px;font-size:12.5px;color:#52514e}
+  body.landing .card .tour-slide .aw.chat .aw-q{max-width:none;font-size:14px;white-space:nowrap}
+  body.landing .card .tour-slide .aw.chat .aw-a{font-size:14px;line-height:1.55}
+}
+
+/* On a phone the two plans stand further apart, so the next one's edge doesn't read as part of this one's rows. */
+@media (max-width:760px){ body.landing .card .run-cloud{gap:32px} }
+
+/* On a phone the title bar names the agent with its mark, as the dock under the window does. */
+@media (max-width:760px){
+  .aw-bar .aw-name{display:flex;align-items:center;gap:8px}
+  .aw-bar .aw-name > span{display:flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;margin:0;border-radius:6px;box-shadow:0 0 0 1px rgba(16,24,40,.14)}
+  .aw.dark .aw-bar .aw-name > span{box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+  .aw-bar .aw-name svg{width:13px;height:13px}
+}
+
+/* A source in a table carries its mark, as the lists do. */
+.mw-src{display:inline-flex;align-items:center;gap:7px}
+.mw-f i{font-style:normal}
+
+/* Quieter cards on a phone, after the table's: the chart is one thin line with a single dot on today, under a faint
+   wash; the skills card sits at the foot of its pane with small switches and a one-line footer. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .mw .aw-plot .now{stroke-width:1.5}
+  body.landing .card .tour-slide .mw .aw-plot .was{stroke-width:1;opacity:.35}
+  body.landing .card .tour-slide .mw .aw-plot .area{opacity:.55}
+  body.landing .card .tour-slide .mw-pt:not(.on):has(~ .mw-pt){display:none}
+  body.landing .card .tour-slide .mw-pt{width:6px;height:6px;margin:-3px 0 0 -3px}
+  body.landing .card .tour-slide .mw .mw-key{gap:12px;font-size:12px}
+  body.landing .card .tour-slide .mw .mw-key span::before{width:6px;height:6px}
+  body.landing .card .tour-slide .aw-body:has(.mw-sk) .aw-rep{justify-content:flex-end}
+  body.landing .card .tour-slide .mw-sk button{width:26px;height:16px;border-radius:8px}
+  body.landing .card .tour-slide .mw-sk button::after{width:12px;height:12px;transform:translateX(10px)}
+  body.landing .card .tour-slide .mw-sk button[aria-checked=false]::after{transform:none}
+  body.landing .card .tour-slide .mw-sk li{padding:8px 0}
+  body.landing .card .tour-slide .mw-sk li > span{font-variant-numeric:tabular-nums}
+  body.landing .card .tour-slide .mw-f i{display:none}
+  body.landing .card .tour-slide .mw-src{gap:6px}
+  body.landing .card .tour-slide .mw-src .mk{width:14px;height:14px}
+}
+
+/* On a phone the window keeps one height whichever agent is picked, so the page under it doesn't move; a tap on the
+   dock leaves no ring, the keyboard still gets one. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw{min-height:560px}
+  .aw-bar .aw-uis button:focus{outline:none}
+  [data-kbd] .aw-bar .aw-uis button:focus-visible{outline:2px solid #2458f0;outline-offset:2px;border-radius:9px}
+}
+
+/* On a phone the chart's card keeps the week's totals over it, small: the number, and its change beside it. */
+@media (max-width:760px){
+  body.landing .card .aw .tour-slide .mw-nums,body.landing .card .tour-slide .aw .mw-nums{display:grid;gap:0;margin:-2px -4px 10px;padding-bottom:8px}
+  body.landing .card .tour-slide .mw-nums button{padding:4px 3px}
+  body.landing .card .tour-slide .mw-nums span{font-size:10px;letter-spacing:-.01em}
+  body.landing .card .tour-slide .mw:has(.mw-nums) .aw-plot{min-height:72px}
+  body.landing .card .tour-slide .mw-nums b{font-size:14.5px}
+  body.landing .card .tour-slide .mw-nums u{font-size:10.5px}
+}
+
+/* What the visits brought, as columns under their line: the two rise and fall together, or they don't. */
+.aw-plot rect.under{fill:#12a06a;opacity:.26}
+.aw-plot rect.under.on{opacity:.5}
+.mw-key span.under::before,.mw-key span.under:last-child::before{border:0;border-radius:2px;background:#12a06a;opacity:.45}
+.mw-tip span i.under{border-radius:2px;background:#12a06a;opacity:.6}
+@media (prefers-reduced-motion:no-preference){
+  .mw .aw-plot rect.under{transform-box:fill-box;transform-origin:bottom;animation:bar-up .5s cubic-bezier(.2,.8,.3,1) calc(.5s + var(--c,0s) + var(--k,0) * .045s) both}
+  .mw.live .aw-plot rect.under{animation:none}
+}
+
+@media (max-width:760px){
+  body.landing .card .tour-slide .mw .mw-key{gap:9px;font-size:11px;white-space:nowrap}
+  body.landing .card .tour-slide .mw .mw-key span{gap:4px}
+}
+
+/* On a phone only the chart's slide cuts the answer: beside a table or the skills there is room to read it whole,
+   and the card sits at the foot of the pane. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw-body:not(:has(.mw-nums)) .aw-a{max-height:none;-webkit-mask-image:none;mask-image:none}
+  body.landing .card .tour-slide .aw-body:not(:has(.mw-nums)) .aw-chat{padding-bottom:var(--l-4)}
+  body.landing .card .tour-slide .aw-body:not(:has(.mw-nums)) .aw-rep{justify-content:flex-end}
+}
+/* The room left over belongs to the chat, as in a real window: the card's pane is only as tall as the card. */
+@media (max-width:760px){ body.landing .card .tour-slide .aw .aw-body:not(:has(.mw-nums)){grid-template-rows:1fr auto} }
+
+/* Two things in one chart, told apart at a glance: visits a blue line, what they brought solid green columns. */
+.aw-plot rect.under{fill:#12a06a;opacity:.8}
+.aw-plot rect.under.on{opacity:1}
+.mw:has(rect.under) .aw-plot .now{stroke-width:2.25}
+.mw-key span.under::before,.mw-key span.under:last-child::before{opacity:.8}
+.mw-tip span i.under{opacity:.8}
+@media (max-width:760px){
+  body.landing .card .tour-slide .mw:has(rect.under) .aw-plot .now{stroke-width:2}
+}
+
+/* A day something happened: a hairline down the chart with its name on top, so a turn in the line has a reason. */
+.mw-ev{position:absolute;top:-4px;bottom:0;width:0;border-left:1px dashed #8a8984;pointer-events:none}
+.mw-ev b{position:absolute;top:-7px;left:0;transform:translateX(-50%);padding:1px 7px;border:1px solid #d4d3ce;border-radius:999px;background:#fcfcfb;font-size:10.5px;font-weight:500;line-height:1.4;color:#52514e;white-space:nowrap}
+.mw:has(.mw-ev) .mw-key{margin-bottom:14px}
+@media (prefers-reduced-motion:no-preference){
+  .mw .mw-ev{animation:fade-in .4s ease calc(1s + var(--c,0s)) both}
+  .mw.live .mw-ev{animation:none}
+}
+@media (max-width:760px){ body.landing .card .tour-slide .mw:has(.mw-ev) .mw-key{margin-bottom:14px} }
+.mw-ev b{font-style:normal}
+
+/* The scheduled check's slide on a phone tells one thing in order: which check ran, what it found, and the proof.
+   The switches stay on the wider screen, where there is room for both cards. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw .aw-rep > .mw:has(.mw-sk){display:none}
+  body.landing .card .tour-slide .aw .aw-rep > .mw:has(.mw-sk) + .mw{display:flex}
+  body.landing .card .tour-slide .aw-body:has(.mw-posts) .aw-tools{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:12px;opacity:.75}
+  body.landing .card .tour-slide .aw-body:has(.mw-posts) .aw-tools svg{width:13px;height:13px;flex:none}
+}
+
+/* Posts that name the product, one small card each: who and where with the network's mark, the words with the name marked, then how the post did there and what it sent here. */
+.mw-posts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mw-posts li{padding:12px 14px;border:1px solid #e7e6e2;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(11,11,11,.04)}
+.mw-posts p{margin:0;font-size:13.5px;line-height:1.45;color:#0b0b0b}
+.mw-posts .by{display:flex;align-items:center;gap:8px}
+.mw-posts .by i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-style:normal;font-size:12px;font-weight:600;opacity:.9}
+.mw-posts .by b{font-weight:600}
+.mw-posts .by span{flex:1;min-width:0;font-size:12px;color:#8a8984;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-posts .by em{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px}
+.mw-posts .by em svg{width:13px;height:13px;fill:#fff}
+.mw-posts .said{margin:8px 0 10px}
+.mw-posts mark{padding:1px 5px;border-radius:5px;background:rgba(36,88,240,.1);color:#2458f0;font-weight:600}
+.mw-posts .did{display:flex;align-items:center;gap:14px;font-size:12px;color:#8a8984;font-variant-numeric:tabular-nums}
+.mw-posts .did span{display:inline-flex;align-items:center;gap:4px}
+.mw-posts .did svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.mw-posts .did u{text-decoration:none;padding:2px 9px;border-radius:999px;background:rgba(18,160,106,.12);color:#0d7a50;font-weight:600;white-space:nowrap}
+.mw-posts .did u:first-of-type{margin-left:auto}
+.mw-posts .did u.todo{background:#fdf0d5;color:#8a5a00}
+.mw-posts .did u.todo + u{margin-left:-8px}
+@media (prefers-reduced-motion:no-preference){ .mw-posts li{animation:ask-in .35s ease both} .mw-posts li:nth-child(2){animation-delay:.12s} .mw-posts li:nth-child(3){animation-delay:.24s} }
+@media (max-width:760px){
+  body.landing .card .tour-slide .mw-posts{gap:6px}
+  body.landing .card .tour-slide .mw-posts li{padding:9px 11px;border-radius:12px}
+  body.landing .card .tour-slide .mw-posts p{font-size:12.5px;line-height:1.4;color:#0b0b0b}
+  body.landing .card .tour-slide .mw-posts .by i{width:22px;height:22px;font-size:11px}
+  body.landing .card .tour-slide .mw-posts .by em{width:20px;height:20px;border-radius:6px}
+  body.landing .card .tour-slide .mw-posts .by span,body.landing .card .tour-slide .mw-posts .did{font-size:11px}
+  body.landing .card .tour-slide .mw-posts .said{margin:5px 0 7px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  body.landing .card .tour-slide .mw:has(.mw-posts) .mw-f{display:none}
+}
+/* A longer caption under one slide must not stretch the other slides' windows: each window keeps its own height. */
+@media (max-width:760px){
+  body.landing .card .tour-swipe{align-items:flex-start}
+  body.landing .card .tour-slide .aw{min-height:626px}
+}
+
+/* A Reddit post leads with its title; the body under it is quieter. */
+.mw-posts .head{margin:8px 0 -4px;font-weight:600;font-size:14px;line-height:1.35}
+.mw-posts .head mark{font-weight:700}
+.mw-posts .head + .said{color:#52514e}
+.mw-posts .did svg{stroke-linecap:round}
+@media (max-width:760px){
+  body.landing .card .tour-slide .mw-posts .head{margin:5px 0 7px;font-size:12.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  body.landing .card .tour-slide .mw-posts .head + .said{display:none}
+}
+/* Claude Code before the first message, as it opens in a project: its mark in blocks, then the name, the model and the folder. */
+.aw.cc .aw-new{display:flex;gap:2ch;align-items:flex-start;margin:0 0 auto !important}
+.aw.cc .aw-new::before{content:" \2590\259B\2588\2588\2588\259C\258C\A\259D\259C\2588\2588\2588\2588\2588\259B\2598\A  \2598\2598 \259D\259D";margin:0;white-space:pre;font-size:12.5px;line-height:1.2;color:#d77757}
+.aw.cc .aw-new::after{content:"Claude Code\A Sonnet 5.5, Claude Pro\A ~/projects/my-website";white-space:pre;font-size:12.5px;line-height:1.2;color:#9a9a9a}
+
+/* The week in review, made plain: a larger headline, what went well as one quiet line, the leak as two bars and the one step under them. */
+.mw-wk h3{margin:4px 0 10px;font-size:22px;line-height:1.2}
+.mw-wk .wk-good{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 16px;font-size:12.5px;color:#52514e}
+.mw-wk .wk-good u{margin-left:5px;text-decoration:none;font-weight:600;color:#1a7f3c}
+.mw-wk .wk-leak{margin-bottom:10px;padding:14px 16px 12px;border:1px solid #e7e6e2;border-radius:12px;background:#fff}
+.mw-wk .wk-leak h4{margin-bottom:10px}
+.mw-wk .wk-leak p{display:grid;grid-template-columns:64px minmax(0,1fr) 52px;gap:12px;align-items:center;margin:0 0 8px;font-size:13px;color:#0b0b0b}
+.mw-wk .wk-leak p > i{display:block;height:26px;border-radius:7px;background:#f1f0ec;overflow:hidden}
+.mw-wk .wk-leak p > i > i{display:block;height:100%;border-radius:7px;background:#2458f0}
+.mw-wk .wk-leak p.low > i > i{background:#e5533d}
+.mw-wk .wk-leak b{font-size:20px;font-weight:600;letter-spacing:-.015em;text-align:right;font-variant-numeric:tabular-nums}
+.mw-wk .wk-leak p.low b{color:#c93a26}
+.mw-wk ol li{grid-template-columns:minmax(0,1fr) auto;padding:12px 16px;border-radius:12px}
+.mw-wk ol b{font-size:14.5px}
+@media (prefers-reduced-motion:no-preference){
+  .mw-wk .wk-good,.mw-wk .wk-leak{animation:fade-in .4s ease .4s both}
+  .mw-wk .wk-leak p > i > i{animation:wk-grow .8s cubic-bezier(.2,.8,.3,1) .6s both}
+  .mw-wk .wk-leak p.low > i > i{animation-delay:.8s}
+  .mw-wk ol li{animation-delay:1.1s}
+}
+@keyframes wk-grow{from{width:0}}
+
+/* Before there is a report the agent's window is the whole window; the report's half opens beside it when the report is made. */
+.aw-body.solo{grid-template-columns:minmax(0,1fr)}
+.aw-body.solo .aw-chat{border-right:0}
+.aw:is(.chat,.ide) .aw-body.solo .aw-chat{padding-inline:max(22px,calc(50% - 340px))}
+.aw.term .aw-body.fresh .aw-new{margin-bottom:auto !important}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .aw-body.split{animation:aw-split .8s cubic-bezier(.2,.8,.3,1) both}
+  .aw-body.split .aw-rep{animation:fade-in .5s ease .3s both}
+}
+@keyframes aw-split{from{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}}
+/* The setup's two added lines stand on their own lines of the layout file: 1 and 8. */
+.aw.term .aw-diff[data-file="app/layout.tsx"] i::before{content:" 1 "}
+.aw.term .aw-diff[data-file="app/layout.tsx"] i + i::before{content:" 8 "}
+
+/* The setup plays fast: its change shows soon after the tools line. */
+.aw .aw-diff[data-file="app/layout.tsx"]{animation-delay:.7s}
+
+/* What the mentions run found, in four numbers over the posts. */
+.mw-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+.mw-tot span{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:#f4f3ef;font-size:12px;color:#52514e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-tot b{font-size:20px;font-weight:600;letter-spacing:-.015em;color:#0b0b0b;font-variant-numeric:tabular-nums}
+.mw-tot span:last-child{background:#fdf0d5;color:#8a5a00}
+.mw-tot span:last-child b{color:#8a5a00}
+@media (max-width:760px){ body.landing .card .tour-slide .mw-tot{display:none} }
+
+/* The report is a page the agent opened beside the chat: one slim row over it with back, forward, reload and the address. */
+.aw-pane{order:-1;flex:none;display:flex;align-items:center;gap:9px;margin:-8px 0 0;color:#8a8984}
+.aw-pane svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.aw-pane > svg:nth-of-type(2){opacity:.45}
+.aw-pane b{flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:24px;margin-left:3px;padding:0 10px;border-radius:7px;background:rgba(11,11,11,.05);font:400 11.5px/24px var(--mono);color:#52514e;white-space:nowrap;overflow:hidden}
+.aw-pane b svg{stroke:#0b0b0b;stroke-width:1.8}
+@media (max-width:760px){ body.landing .card .aw .aw-pane{display:none} }
+
+/* A question typed and not yet sent: it stands in the input, at the foot of the chat, with the caret after it. */
+.aw-in.typing{margin-top:auto}
+.aw-in.typing .aw-paste{display:block}
+.aw-in.typing .aw-paste::after{content:"";display:inline-block;width:1.5px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:currentColor}
+@media (prefers-reduced-motion:no-preference){ .aw-in.typing .aw-paste{animation:aw-type .7s steps(22,end) both} .aw-in.typing .aw-paste::after{animation:aw-caret 1.1s steps(1) infinite} }
+@keyframes aw-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* In a chat app the page has a title, not an address. */
+.aw.chat .aw-pane b{margin-left:0;background:none;padding:0;font:500 12.5px/24px inherit;color:#0b0b0b}
+/* An editor's agent panel before the first message: the input waits at the foot, where it stays once the chat fills. */
+.aw.ide .aw-body.fresh .aw-in{margin-top:auto;margin-bottom:0}
+
+/* The week in review as a page of a report, not a stack of tiles: the same plain card as the others, no tint or mark, hairlines between its parts, thin bars and plain numbers. */
+.mw.mw-wk{border-color:#e7e6e2;background:#fcfcfb}
+.mw-wk .mw-h svg{display:none}
+.mw-wk h3{margin:8px 0 6px;font-size:20px}
+.mw-wk .wk-good{margin-bottom:14px}
+.mw-wk .wk-leak{margin:0;padding:13px 0 7px;border:0;border-top:1px solid #e7e6e2;border-radius:0;background:none}
+.mw-wk .wk-leak h4{margin-bottom:9px}
+.mw-wk .wk-leak p{grid-template-columns:62px minmax(0,1fr) 40px;gap:12px;margin-bottom:7px}
+.mw-wk .wk-leak p > i{height:6px;border-radius:3px;background:#ecebe7}
+.mw-wk .wk-leak p > i > i{border-radius:3px;background:#3a3936}
+.mw-wk .wk-leak p.low > i > i{background:#d9483b}
+.mw-wk .wk-leak b{font-size:14px;letter-spacing:0}
+.mw-wk ol{margin-bottom:10px}
+.mw-wk ol li{padding:12px 0 2px;border:0;border-top:1px solid #e7e6e2;border-radius:0;background:none}
+.mw-wk ol b{font-size:14px}
+.mw-wk ol em{padding:0;background:none;font-size:13px}
+
+/* On a phone a slide shows one card, and the third slide's is the ads: the heading promises each ad's return, and the five-column table of sources has no room. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw .aw-rep > .mw:has(th:nth-child(5)){display:none}
+  body.landing .card .tour-slide .aw .aw-rep > .mw:has(th:nth-child(5)) + .mw{display:flex}
+}
+
+/* What a call brought back, on a line of its own under the call, as agents print a tool's result. */
+.aw-calls u{display:block;flex:none;order:9;width:100%;padding-left:2ch;text-decoration:none;font-weight:400;white-space:normal;color:#8a8a8a}
+.aw-calls u::before{content:"\23BF  "}
+.aw:is(.cx,.gm,.km,.ms) .aw-calls span{flex-wrap:wrap}
+.aw.ide .aw-calls u{padding-left:0;color:#7d7d7d}
+.aw.ide .aw-calls u::before{content:none}
+/* On a phone an ad's long name gives way to its numbers. */
+@media (max-width:760px){ body.landing .card .tour-slide .mw-table .mw-src{display:block;max-width:118px;overflow:hidden;text-overflow:ellipsis} }
+
+/* Who it's for: a role and what that person asks, one to a line, with a hairline between lines and no box around them. */
+body.landing .card .feat.for dl{margin:0}
+body.landing .card .feat.for dl > div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding:22px 0;border-top:1px solid rgba(11,11,11,.09)}
+body.landing .card .feat.for dl > div:last-child{border-bottom:1px solid rgba(11,11,11,.09)}
+body.landing .card .feat.for dt{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--l-ink)}
+body.landing .card .feat.for dd{margin:0;font-size:17px;line-height:1.45;color:var(--l-sub)}
+@media (max-width:760px){
+  body.landing .card .feat.for dl > div{grid-template-columns:1fr;gap:4px;padding:16px 0}
+  body.landing .card .feat.for dt{font-size:17px}
+  body.landing .card .feat.for dd{font-size:16px}
+}
+
+/* Findings: what the scheduled skills posted, one to a line: a dot for good news or a problem, the title, one line of why, and the skill at the right. */
+.mw-finds{list-style:none;margin:2px 0 0;padding:0}
+.mw-finds li{position:relative;padding:11px 130px 11px 18px;border-top:1px solid #e7e6e2}
+.mw-finds li::before{content:"";position:absolute;left:0;top:17px;width:7px;height:7px;border-radius:50%;background:#d9483b}
+.mw-finds li.good::before{background:#12a06a}
+.mw-finds h4{margin:0 0 2px;font-size:14.5px;line-height:1.3;font-weight:600;letter-spacing:-.005em;color:#0b0b0b}
+.mw-finds p{margin:0;font-size:13px;line-height:1.4;color:#52514e}
+.mw-finds .from{position:absolute;top:12px;right:0;font-size:11.5px;color:#8a8984;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){ .mw-finds li{animation:ask-in .35s ease both} .mw-finds li:nth-child(2){animation-delay:.12s} .mw-finds li:nth-child(3){animation-delay:.24s} }
+
+/* Phone: the roles line up with the grid above them, and a slide's chat keeps its own height while the report under it waits for the answer. */
+@media (max-width:760px){
+  body.landing .card .feat.for dl{padding:0 33px}
+  body.landing .card .tour-slide .aw .aw-body:not(.solo):not(:has(.aw-rep .mw)){grid-template-rows:auto minmax(0,1fr)}
+}
+
+/* The findings open the first window's report. On a phone that slide keeps its one card, the week's numbers. */
+@media (max-width:760px){ body.landing .card .tour-slide .aw .aw-rep > .mw-fd{display:none} }
+
+/* Phone: with the findings hidden on the first slide, the card after them is the one it shows. */
+@media (max-width:760px){ body.landing .card .tour-slide .aw .aw-rep > .mw-fd + *{display:flex} }
+
+/* The report comes in soon after the answer's last word: a shorter rise, the cards close behind one another. */
+@media (prefers-reduced-motion:no-preference){
+  .aw-rep > .mw{animation-duration:.32s;animation-delay:calc(.02s + var(--c))}
+  .aw-rep > .mw:nth-child(2){--c:.07s}
+  .aw-rep > .mw:nth-child(3){--c:.14s}
+  .aw-rep > .mw:nth-child(n+4){--c:.2s}
+  .aw-rep > .mw.live{animation-delay:.02s}
+}
+/* Phone: what the agent did stays in the chat. The setup shows its tool line and the two lines it added; the first slide shows the line it changed, and its card gives up its footer for it. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw .aw-body.solo .aw-tools{display:flex;margin:0 0 10px}
+  body.landing .card .tour-slide .aw .aw-chat .aw-diff{display:flex;margin-top:10px}
+  body.landing .card .tour-slide .aw .aw-body:not(.solo) .aw-chat{padding-bottom:var(--l-4)}
+  body.landing .card .tour-slide .aw .mw:has(.mw-nums) .mw-f{display:none}
+}
+/* A card's parts follow it in at once: the wait before the chart drew read as a stall. */
+@media (prefers-reduced-motion:no-preference){
+  .mw .mw-h,.mw .mw-f{animation-delay:calc(.08s + var(--c,0s))}
+  .mw .mw-key,.mw .aw-axis,.mw .mw-note{animation-delay:calc(.15s + var(--c,0s))}
+  .mw .aw-plot .g{animation-delay:calc(.08s + var(--c,0s))}
+  .mw .aw-plot .drawn{animation-delay:calc(.12s + var(--c,0s))}
+  .mw .mw-pt{animation-delay:calc(.8s + var(--c,0s))}
+  .mw .aw-plot .cols rect{animation-delay:calc(.1s + var(--c,0s) + var(--k,0) * .03s)}
+  .mw .mw-table thead{animation-delay:calc(.08s + var(--c,0s))}
+  .mw .mw-table tbody tr{animation-delay:calc(.12s + var(--c,0s) + var(--k,0) * .04s)}
+}
+/* Phone: the empty chat keeps its input under the banner, inside the first screen, so the pointer that pastes the message lands where it can be seen. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw .aw-body.fresh .aw-new{margin-bottom:14px !important}
+  body.landing .card .tour-slide .aw .aw-body.fresh .aw-in{margin-top:0;margin-bottom:auto}
+}
+/* Phone: until the report has a card the chat is the whole window, and the question being typed shows in its input, so the window is never an empty sheet between two answers. */
+@media (max-width:760px){
+  body.landing .card .tour-slide .aw .aw-body:not(.solo):not(:has(.aw-rep .mw)){grid-template-rows:minmax(0,1fr)}
+  body.landing .card .tour-slide .aw .aw-body:not(.solo):not(:has(.aw-rep .mw)) .aw-rep{display:none}
+  body.landing .card .tour-slide .aw .aw-in.typing{display:flex}
+}
+/* Report cards: one set of tokens for space and type, so every card keeps the same rhythm.
+   Space: --mw-pad inside a card, --mw-gap between cards, --mw-in between a card's parts.
+   Type: 1 a card's title, 2 a strong line, 3 body, 4 small print, n a big number. */
+.aw-rep{
+  --mw-pad:16px;--mw-gap:12px;--mw-in:12px;
+  --mw-fs-1:15px;--mw-lh-1:20px;
+  --mw-fs-2:14px;--mw-lh-2:20px;
+  --mw-fs-3:13px;--mw-lh-3:18px;
+  --mw-fs-4:12px;--mw-lh-4:16px;
+  --mw-fs-n:20px;--mw-lh-n:26px;
+  gap:var(--mw-gap);
+}
+.aw-rep > .mw{padding:var(--mw-pad) var(--mw-pad) 12px;font-size:var(--mw-fs-3);line-height:var(--mw-lh-3)}
+.aw-rep > .mw-fd{padding-bottom:6px}
+.aw-rep .mw-h{margin-bottom:var(--mw-in)}
+.aw-rep .mw-h b{font-size:var(--mw-fs-1);line-height:var(--mw-lh-1)}
+.aw-rep .mw-h span{font-size:var(--mw-fs-3);line-height:var(--mw-lh-3)}
+.aw-rep .mw-key{margin-bottom:var(--mw-in)}
+.aw-rep .mw-nums button span{font-size:var(--mw-fs-4);line-height:var(--mw-lh-4)}
+.aw-rep .mw-nums button b{font-size:var(--mw-fs-n);line-height:var(--mw-lh-n)}
+.aw-rep .mw-finds{margin:0}
+.aw-rep .mw-finds li{padding:10px 130px 10px 18px}
+.aw-rep .mw-finds li::before{top:16px}
+.aw-rep .mw-finds h4{margin:0 0 2px;font-size:var(--mw-fs-2);line-height:var(--mw-lh-2)}
+.aw-rep .mw-finds p{font-size:var(--mw-fs-3);line-height:var(--mw-lh-3)}
+.aw-rep .mw-finds .from{top:12px;font-size:var(--mw-fs-4);line-height:var(--mw-lh-4)}
+.aw-rep .mw-bars span{font-size:var(--mw-fs-3)}
+.aw-rep .mw-tabs button{font-size:var(--mw-fs-4);line-height:var(--mw-lh-4)}
+.aw-rep .mw-f{padding-top:8px;font-size:var(--mw-fs-4);line-height:var(--mw-lh-4)}
+.aw-rep > .mw:not(.half) > .mw-f{margin-top:var(--mw-in)}
+/* Phone: the same tokens a step tighter; the change sits right under the answer, and the ads table gives the name less room so the return fits. */
+@media (max-width:760px){
+  .aw-rep{--mw-pad:14px;--mw-in:10px;--mw-fs-1:14px;--mw-fs-n:15px;--mw-lh-n:20px}
+  .aw-rep > .mw{padding-bottom:10px}
+  body.landing .card .tour-slide .aw .aw-chat .aw-diff{margin-top:0}
+  body.landing .card .tour-slide .aw .mw-table .mw-src{max-width:88px}
+  body.landing .card .tour-slide .aw .mw-table :is(th,td){padding-right:0;padding-left:8px}
+  body.landing .card .tour-slide .aw .mw-table :is(th,td):first-child{padding-left:0}
+}
+/* Claude's chat: the send button is a square that stays upright (only its arrow turns), and the chat is a little tighter so a wrapped line doesn't push the input past the window. */
+.aw.chat:not(.gpt) .aw-in svg{transform:none}
+.aw.chat:not(.gpt) .aw-in svg path{transform:rotate(-45deg);transform-box:view-box;transform-origin:center}
+.aw.chat:not(.gpt) .aw-chat{gap:12px}
+.aw.chat:not(.gpt) .aw-in{height:68px}
+.aw.chat:not(.gpt) .aw-diff i{padding-top:0}
+
+/* The plan's price: the figure large, its period beside it in the small print's size. */
+.run-bill .sum dd small{margin-left:4px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--mut2)}
+/* A bill row's value stays on one line; on a narrow card it is the label that wraps. */
+.run-bill dd{white-space:nowrap}
+
+/* The window's bar: the note at its end stays on one line. */
+.aw-bar > em{white-space:nowrap}
+/* A bill row's label on a phone drops the words the free card already says, so the row stays one line. */
+.run-bill dt i{font-style:normal}
+@media (max-width:760px){ .run-bill dt i{display:none} }
+/* Phone: the report comes in over the chat rather than switching on. */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){ body.landing .card .tour-slide .aw .aw-rep{animation:fade-in .35s ease both} }
+/* Between the phone and the wide layout the window is still the one drawing, 960 wide, shown smaller: laid out at its real width the chat column would be too narrow for what it holds. */
+@media (min-width:761px) and (max-width:1009px){
+  .tour .aw{width:960px;max-width:none;zoom:.74}
+}
+@media (min-width:820px) and (max-width:1009px){ .tour .aw{zoom:.8} }
+@media (min-width:880px) and (max-width:1009px){ .tour .aw{zoom:.86} }
+@media (min-width:940px) and (max-width:1009px){ .tour .aw{zoom:.92} }

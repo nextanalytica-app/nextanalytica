@@ -186,9 +186,28 @@ type fakeCH struct {
 	token    string
 	fail     bool
 	inserted []Row
+	// MCP rows: what InsertMcp accepted, the token of every call, and an optional refusal by rows
+	mcp       []Row
+	mcpTokens []string
+	mcpErr    func([]Row) error
+	// calls records the order of the two inserts: "mcp" and "events"
+	calls []string
+}
+
+func (f *fakeCH) InsertMcp(_ context.Context, rows []Row, token string) error {
+	f.calls = append(f.calls, "mcp")
+	f.mcpTokens = append(f.mcpTokens, token)
+	if f.mcpErr != nil {
+		if err := f.mcpErr(rows); err != nil {
+			return err
+		}
+	}
+	f.mcp = append(f.mcp, rows...)
+	return nil
 }
 
 func (f *fakeCH) Insert(_ context.Context, rows []Row, token string) error {
+	f.calls = append(f.calls, "events")
 	if f.fail {
 		return errors.New("down")
 	}

@@ -9,7 +9,7 @@ const TABLE_NAMES: Record<TableKey, string> = {
   sessions: "Visitors and visits", pages: "Pages", acquisition: "Acquisition", conversions: "Conversions", forms: "Forms",
   events: "Events", vitals: "Page speed (Web Vitals)", errors: "JavaScript errors", ads: "Ad accounts", search: "Google Search Console",
   bing: "Bing Webmaster Tools", analytics: "Google Analytics 4", analytics_pages: "Google Analytics 4 pages",
-  analytics_geo: "Google Analytics 4 by country and device", revenue: "Revenue and CRM", places: "Region and city", crawls: "AI crawlers",
+  analytics_geo: "Google Analytics 4 by country and device", revenue: "Revenue and CRM", places: "Region and city", crawls: "AI crawlers", mcp: "MCP server tool calls",
 };
 const BETTER = { up: "Higher", down: "Lower", none: "Neither" } as const;
 const cell = (s: string) => s.replace(/\|/g, "\\|");

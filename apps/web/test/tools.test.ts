@@ -44,6 +44,19 @@ describe("mergeTools", () => {
     expect(t[3]!.source).toBeUndefined();
   });
 
+  it("the cloud's, in a build without it: a source carries its line, and the connectors the list names apart are tools that connect nothing", () => {
+    const cloud = [{ id: "klaviyo", name: "Klaviyo", site: "klaviyo.com", category: "biz" as const, description: "Read Klaviyo campaigns." }];
+    const t = mergeTools(sources([src("gsc", "Google Search Console", { cat: "search" }), src("gads", "Google Ads", { cat: "ads", available: false, cloud: true })]), { ...connectors(), cloud });
+    expect(t.find(x => x.id === "gsc")).not.toHaveProperty("cloud");
+    expect(t.find(x => x.id === "gads")).toMatchObject({ status: "off", cloud: "Google Ads numbers." });
+    expect(t.at(-1)).toEqual({ id: "klaviyo", name: "Klaviyo", kind: "biz", site: "klaviyo.com", status: "off", cloud: "Read Klaviyo campaigns." });
+    // a row stored by a build that had it still shows as its own tool, once
+    const kept = mergeTools(sources([]), { ...connectors([row("klaviyo", { name: "Klaviyo" })]), cloud });
+    expect(kept.filter(x => x.id === "klaviyo")).toEqual([expect.objectContaining({ connector: "klaviyo", status: "connected" })]);
+    // the cloud's own list names none apart, and no tool there is marked
+    expect(mergeTools(sources([src("gads", "Google Ads", { cat: "ads" })]), connectors()).some(x => "cloud" in x)).toBe(false);
+  });
+
   it("HubSpot CRM, the source, and HubSpot, the connector, are one tool", () => {
     const t = mergeTools(sources([src("hubspot-crm", "HubSpot CRM")]), connectors());
     expect(t.filter(x => /hubspot/i.test(x.name))).toEqual([expect.objectContaining({ id: "hubspot", name: "HubSpot", source: "hubspot-crm", connector: "hubspot" })]);
@@ -121,6 +134,10 @@ describe("toolValue", () => {
     expect(toolValue(t("syncing"), true)).toEqual({ text: "Syncing" });
     expect(toolValue(t("choose"), true)).toEqual({ text: "Choose one", tone: "stop" });
     expect(toolValue(t("off"), false)).toEqual({ text: "" });
+  });
+  it("the cloud's, in a build without it: Cloud until something is connected", () => {
+    expect(toolValue({ ...t("off"), cloud: "Reads tickets." }, false)).toEqual({ text: "Cloud" });
+    expect(toolValue({ ...t("connected"), cloud: "Reads tickets." }, false)).toEqual({ text: "Connected" });
   });
 });
 

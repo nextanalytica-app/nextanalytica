@@ -11,7 +11,7 @@
 import { randomBytes } from "node:crypto";
 import { sha256 } from "@nextanalytica/auth";
 import { can } from "@nextanalytica/core/policy";
-import { IN_CLOUD } from "@nextanalytica/core/features";
+import { IN_CLOUD_HOW } from "@nextanalytica/core/cloud";
 import { CLOUD_SOURCES, SOURCE_CATEGORIES, SOURCE_RECOMMENDED, SOURCES, sourceByKind, sourceReads, type CatalogSource } from "@nextanalytica/core/sources";
 import { uuidv7 } from "@nextanalytica/db/ids";
 import { asMember } from "@nextanalytica/db/scope";
@@ -126,7 +126,7 @@ export class Sources {
   async connect(memberId: string, projectId: string, kind: string) {
     const { db } = await this.at(memberId, projectId, true);
     const x = sourceByKind(kind) ?? no(404, "No such source.");
-    const p = (this.open(x) && this.providers[x.signIn]) || no(409, this.implemented(x) ? `Connecting ${x.name} isn't open yet.` : IN_CLOUD);
+    const p = (this.open(x) && this.providers[x.signIn]) || no(409, this.implemented(x) ? `Connecting ${x.name} isn't open yet.` : IN_CLOUD_HOW);
     await this.kinds.before(db, projectId, x); // ad and revenue sources are Business (billing design 2026-11-30)
     const state = randomBytes(24).toString("base64url");
     const g = asMember(this.projects.o.global, memberId); // the member's own sign-in (global 0027)
@@ -143,7 +143,7 @@ export class Sources {
     const { db } = await this.at(memberId, projectId, true);
     const x = sourceByKind(kind) ?? no(404, "No such source.");
     const check = x.signIn === "key" && this.implemented(x) ? this.keyChecks[kind] : undefined;
-    if (!check) no(409, this.implemented(x) ? `${x.name} doesn't connect with a key.` : IN_CLOUD);
+    if (!check) no(409, this.implemented(x) ? `${x.name} doesn't connect with a key.` : IN_CLOUD_HOW);
     await this.kinds.before(db, projectId, x, "key");
     const k = String(key ?? "").trim();
     const bad = this.kinds.keyShape?.[kind] ? this.kinds.keyShape[kind]!(k) : /^[A-Za-z0-9_-]{16,256}$/.test(k) ? null : "That doesn't look like an API key. Copy it again.";
@@ -209,7 +209,7 @@ export class Sources {
     const s = (await db.query<{ kind: string; status: string; candidates: Candidate[] | null }>("SELECT kind, status, candidates FROM source WHERE project_id = $1 AND id = $2 AND status <> 'disconnected'", [projectId, sourceId])).rows[0] ?? no(404, "No such source.");
     // a kind this build doesn't implement (connected under one that did) is refused as connecting it is: no sync to queue
     const x = sourceByKind(s.kind);
-    if (x && !this.implemented(x)) no(409, IN_CLOUD);
+    if (x && !this.implemented(x)) no(409, IN_CLOUD_HOW);
     const pickId = String(id ?? ""), c = (s.candidates ?? []).find(x => x.id === pickId) ?? no(400, "That isn't one this sign-in can read. Pick one from the list.");
     // a source waiting here (or errored) isn't counted: choosing makes it a connected one, as new as a connection
     await this.kinds.beforeChoose(db, projectId, s);
@@ -233,7 +233,7 @@ export class Sources {
     const s = (await db.query<{ kind: string }>("SELECT kind FROM source WHERE project_id = $1 AND id = $2 AND status <> 'disconnected'", [projectId, sourceId])).rows[0] ?? no(404, "No such source.");
     // a kind this build doesn't implement (connected under one that did) is refused as connecting it is: no sync to queue
     const x = sourceByKind(s.kind);
-    if (x && !this.implemented(x)) no(409, IN_CLOUD);
+    if (x && !this.implemented(x)) no(409, IN_CLOUD_HOW);
     await db.query("INSERT INTO job (id, kind, payload, dedupe) VALUES ($1, 'source_sync', $2, $3) ON CONFLICT DO NOTHING", [uuidv7(), JSON.stringify({ projectId, sourceId }), `source_sync:${sourceId}`]);
     return { queued: true };
   }

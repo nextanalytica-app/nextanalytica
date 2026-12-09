@@ -50,6 +50,7 @@ function aggExpr([fn, rawArg]: Agg, cond: string, fx = false): string {
   if (fn === "sumIfRefund") return `sumIf(abs(${arg}), ${cond} AND kind = 'refund')`;
   if (fn.startsWith("sumIfDeal:")) return `sumIf(${arg}, ${cond} AND kind = 'deal' AND status = '${fn.slice(10).replace(/[^a-z_]/g, "")}')`;
   if (fn.startsWith("sumIfKind:")) return `sumIf(${arg}, ${cond} AND kind = '${fn.slice(10).replace(/[^a-z_]/g, "")}')`;
+  if (fn === "quantile75Raw") return `quantileIf(0.75)(${arg}, ${cond})`;
   if (fn === "quantile75") return `arrayElement(quantilesTDigestMergeIf(0.5, 0.75, 0.9, 0.95, 0.99)(${arg}, ${cond}), 2)`;
   throw new Error(`unknown aggregate ${fn}`);
 }

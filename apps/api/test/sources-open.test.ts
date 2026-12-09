@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { IN_CLOUD, OPEN } from "@nextanalytica/core/features";
+import { IN_CLOUD_HOW } from "@nextanalytica/core/cloud";
+import { OPEN } from "@nextanalytica/core/features";
 import { CLOUD_SOURCES } from "@nextanalytica/core/sources";
 import { NO_SOURCE_KINDS } from "../src/ee.ts";
 import type { Projects } from "../src/projects.ts";
@@ -24,14 +25,15 @@ describe("the cloud's sources in a build without ee/", () => {
     expect(l.sources.find(x => x.kind === "li")).toMatchObject({ available: false }); // nobody implements it: not open yet, as in the cloud
     expect(l.sources.find(x => x.kind === "li")).not.toHaveProperty("cloud");
   });
-  it("connecting one answers the sentence, and nothing is sent to a vendor", async () => {
-    expect(await refusal(() => open.connect("m1", "p1", "gads"))).toEqual({ status: 409, message: IN_CLOUD });
-    expect(await refusal(() => open.connect("m1", "p1", "meta"))).toEqual({ status: 409, message: IN_CLOUD });
-    expect(await refusal(() => open.connectKey("m1", "p1", "chatgpt-ads", "oaiGOODkey1234567890abcdef"))).toEqual({ status: 409, message: IN_CLOUD });
-    expect(await refusal(() => open.connectKey("m1", "p1", "stripe", "k".repeat(24)))).toEqual({ status: 409, message: IN_CLOUD });
-    expect(await refusal(() => open.connectKey("m1", "p1", "odoo", "odooGOODkey1234567890abcdef", { url: "https://erp.shop.io" }))).toEqual({ status: 409, message: IN_CLOUD });
-    expect(await refusal(() => open.connectKey("m1", "p1", "shopify", "g".repeat(32), { shop: "good.myshopify.com", client_id: "a".repeat(32) }))).toEqual({ status: 409, message: IN_CLOUD });
-    expect(await refusal(() => open.connect("m1", "p1", "stripe"))).toEqual({ status: 409, message: IN_CLOUD });
+  it("connecting one answers the sentence and how to get it, and nothing is sent to a vendor", async () => {
+    expect(IN_CLOUD_HOW).toBe("Available in nextanalytica Cloud. To get it, sign up at https://dash.nextanalytica.app and add the site there; history collected on a self-host isn't carried over.");
+    expect(await refusal(() => open.connect("m1", "p1", "gads"))).toEqual({ status: 409, message: IN_CLOUD_HOW });
+    expect(await refusal(() => open.connect("m1", "p1", "meta"))).toEqual({ status: 409, message: IN_CLOUD_HOW });
+    expect(await refusal(() => open.connectKey("m1", "p1", "chatgpt-ads", "oaiGOODkey1234567890abcdef"))).toEqual({ status: 409, message: IN_CLOUD_HOW });
+    expect(await refusal(() => open.connectKey("m1", "p1", "stripe", "k".repeat(24)))).toEqual({ status: 409, message: IN_CLOUD_HOW });
+    expect(await refusal(() => open.connectKey("m1", "p1", "odoo", "odooGOODkey1234567890abcdef", { url: "https://erp.shop.io" }))).toEqual({ status: 409, message: IN_CLOUD_HOW });
+    expect(await refusal(() => open.connectKey("m1", "p1", "shopify", "g".repeat(32), { shop: "good.myshopify.com", client_id: "a".repeat(32) }))).toEqual({ status: 409, message: IN_CLOUD_HOW });
+    expect(await refusal(() => open.connect("m1", "p1", "stripe"))).toEqual({ status: 409, message: IN_CLOUD_HOW });
     expect(called).toEqual([]);
   });
   it("a key not of the common shape is refused before any vendor is asked", async () => {
@@ -86,7 +88,7 @@ describe("a cloud source left from a build that implemented it", () => {
       tx: async (fn: (t: unknown) => Promise<unknown>) => fn(db) };
     const p = { ...projects, db: () => db } as unknown as Projects;
     const s = new Sources(p, { master: Buffer.alloc(32), providers: { facebook: vendor("facebook") }, http });
-    expect(await refusal(() => s.choose("m1", "p1", S, "act_1"))).toEqual({ status: 409, message: IN_CLOUD });
+    expect(await refusal(() => s.choose("m1", "p1", S, "act_1"))).toEqual({ status: 409, message: IN_CLOUD_HOW });
     expect(queries.filter(q => !q.startsWith("SELECT"))).toEqual([]);
     await s.disconnect("m1", "p1", S);
     expect(queries.filter(q => !q.startsWith("SELECT")).map(q => q.split(" ").slice(0, 3).join(" "))).toEqual(["UPDATE source SET", "INSERT INTO job"]);
@@ -96,7 +98,7 @@ describe("a cloud source left from a build that implemented it", () => {
     const db = { query: async (text: string) => { queries.push(text); return /^SELECT kind FROM source/.test(text) ? { rows: [{ kind: "meta" }], rowCount: 1 } : { rows: [], rowCount: 0 }; } };
     const p = { ...projects, db: () => db } as unknown as Projects;
     const s = new Sources(p, { master: Buffer.alloc(32), providers: { facebook: vendor("facebook") }, http });
-    expect(await refusal(() => s.recheck("m1", "p1", S))).toEqual({ status: 409, message: IN_CLOUD });
+    expect(await refusal(() => s.recheck("m1", "p1", S))).toEqual({ status: 409, message: IN_CLOUD_HOW });
     expect(queries.filter(q => !q.startsWith("SELECT"))).toEqual([]);
   });
 });

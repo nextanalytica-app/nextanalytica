@@ -5,6 +5,7 @@ import { z } from "zod";
 import { adsMissingParameter, historyLine } from "@nextanalytica/data";
 import { scrubText } from "@nextanalytica/platform/logger";
 import { checkAgentIdea, IDEA_KINDS, IDEA_LIMITS, THUMBS } from "@nextanalytica/core/ideas";
+import { CLOUD_HOW } from "@nextanalytica/core/cloud";
 import { FEATURE_NAMES, IN_CLOUD } from "@nextanalytica/core/features";
 import { buildContext } from "../context.ts";
 import { cloudOnly, mcpFeatures } from "../ee.ts";
@@ -16,9 +17,9 @@ export function registerContextTools(k: Kit) {
   const { s, d, run, now, tellIdeas } = k;
   // what a feature (in ee/) adds to each skill: the first feature's that has any
   const more = mcpFeatures(d.ee).find(f => f.skills)?.skills;
-  // the money features this build has no part for, and where they are
+  // the money features this build has no part for: where they are and how the person gets them, so the agent can say so (none, nothing said)
   const missing = cloudOnly(d.ee);
-  const cloud = missing.length ? { cloud_only: Object.fromEntries(missing.map(f => [FEATURE_NAMES[f], IN_CLOUD])) } : {};
+  const cloud = missing.length ? { cloud_only: Object.fromEntries(missing.map(f => [FEATURE_NAMES[f], IN_CLOUD])), cloud_how: CLOUD_HOW } : {};
   s.registerTool("get_context", {
     title: "Get project context",
     description: "A project's context: its facts (region, time zone, currency, kept days, tag status), its goal (null when none is set), the layers in the order they win (our base rules, the team's instructions, your skills, your own instructions), the team's memory as information with who wrote each note, conversions, cohorts, source freshness, Meta ads that lack our URL parameter and new insights for you.",
@@ -43,12 +44,9 @@ export function registerContextTools(k: Kit) {
       skills: (await d.store.skills(p.id, d.memberId)).yours.filter(x => x.on).map(x => ({ skill: x.slug, description: x.description, ...more?.inContext(x) })),
       connectors: (await d.store.connectors(p.id)).map(c => ({ connector: c.kind, name: c.name, actions: c.tools.length })),
     });
-    // the money features this build has no part for: where they are, so the agent can say so (none, nothing said)
-    const missing = cloudOnly(d.ee);
-    const ctx = missing.length ? { ...built, cloud_only: Object.fromEntries(missing.map(f => [FEATURE_NAMES[f], IN_CLOUD])) } : built;
     // once per connection: the agent may leave ideas for this person's project page (A38)
-    if (tellIdeas()) return { ...ctx, ...cloud, ideas: IDEAS_NOTE };
-    return { ...ctx, ...cloud };
+    if (tellIdeas()) return { ...built, ...cloud, ideas: IDEAS_NOTE };
+    return { ...built, ...cloud };
   }));
 }
 

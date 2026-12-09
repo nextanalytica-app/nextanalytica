@@ -8,6 +8,7 @@ export * from "./changes.ts";
 export * from "./describe.ts";
 export * from "./dashboard.ts";
 export * from "./crawls.ts";
+export * from "./mcp.ts";
 export * from "./chain.ts";
 export * from "./persons.ts";
 export * from "./pulse.ts";

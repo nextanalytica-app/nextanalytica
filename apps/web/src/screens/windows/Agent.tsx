@@ -6,12 +6,13 @@
  * schedules, a page that comes from ee/ and is absent without it. Replaces the Skills, Runner and Project knowledge
  * windows.
  */
-import { IN_CLOUD } from "@nextanalytica/core/features";
+import { cloudGives } from "@nextanalytica/core/cloud";
 import { label, type Project, type SkillBase } from "../../lib/api.ts";
 import { catalog, jobs, knowsValues, suggestions, weeklyEmailWords } from "../../lib/agent-window.ts";
 import { eeAgent } from "../../lib/ee-agent.ts";
 import { useKnowledge, useSkillChange, useSkills, useWeeklyEmail, useWeeklyEmailChange } from "../../lib/queries.ts";
 import { toast } from "../../ui/kit.tsx";
+import { CloudNote } from "../../ui/cloud.tsx";
 import { Card, Line, Note, Pill, Section, State, Win, WinHead } from "../../ui/win.tsx";
 import { About, Answers, Memory } from "./agent/Knows.tsx";
 import { AddOwn, AllSkills, ConnectClaude, WriteSkill } from "./agent/Pages.tsx";
@@ -85,7 +86,7 @@ function Main({ p, go }: { p: Project; go: Go }) {
 
 /** The Allow schedules page's address without schedules: where they are. */
 function NoSchedules({ p }: { p: Project }) {
-  return <><WinHead title="Schedules" project={label(p)} back={BACK} /><Note>{IN_CLOUD}</Note></>;
+  return <><WinHead title="Schedules" project={label(p)} back={BACK} /><CloudNote gives={cloudGives("scheduled_skills")} /></>;
 }
 
 /** The weekly email: last week's numbers by email each Monday, for whoever on the team doesn't ask an agent. Yours only. */

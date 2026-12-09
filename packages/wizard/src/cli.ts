@@ -8,6 +8,8 @@
  *   --no-install   change the file only
  *   --dir <path>   the app's folder (default: here)
  *   --mcp <url>    another MCP server to sign in to (a self-host's), with no token
+ * `mcp-analytics` is for an MCP server: installs @nextanalytica/mcp-analytics and prints the lines to add; it never edits
+ * your source files (--dir, --yes and --no-install work as above).
  * `check na_…` only asks nextanalytica whether it knows the key (no folder, no change); --api-host <url> overrides the host.
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -17,6 +19,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { agentsFound, BY_HAND, cursorConfig, cursorHas, FIRST_ASK } from "./agents.js";
 import { check } from "./check.js";
+import { MCP_PACKAGE, VERSION_NOTE, mcpAnalyticsPlan, snippet } from "./mcp-analytics.js";
 import { diff, installCommand, packageManager, plan, validKey, type App } from "./plan.js";
 import { listProjects, MCP_URL, signIn, tagKey, type Session } from "./signin.js";
 
@@ -37,6 +40,7 @@ async function main() {
     say(r.message);
     return r.code;
   }
+  if (args[0] === "mcp-analytics") return mcpAnalytics();
   const pkgPath = join(dir, "package.json");
   if (!existsSync(pkgPath)) { say(`No package.json in ${dir}. Run this in your app's folder, or add the script line to your pages by hand.`); return 1; }
   // the token: the first word that isn't a flag or a flag's value
@@ -56,6 +60,27 @@ async function main() {
   const code = await addTag(pkg, signedKey, `npx -y @nextanalytica/wizard@latest ${signedKey} --yes`);
   await connectAgents(mcpUrl);
   return code;
+}
+
+/** The MCP server's analytics: installs the package on a yes, then prints the lines to add. Source files are never changed. */
+async function mcpAnalytics() {
+  const pkgPath = join(dir, "package.json");
+  if (!existsSync(pkgPath)) { say(`No package.json in ${dir}. Run this in your MCP server's folder.`); return 1; }
+  const p = mcpAnalyticsPlan(JSON.parse(readFileSync(pkgPath, "utf8")) as App["pkg"]);
+  if (p.sdk === null) { say(p.message); return 1; }
+  const pm = packageManager({ has: f => existsSync(join(dir, f)) }), [cmd, cmdArgs] = installCommand(pm, MCP_PACKAGE);
+  if (!flag("--no-install")) {
+    if (!flag("--yes") && !(process.stdin.isTTY && /^y(es)?$/i.test(await ask(`Install ${MCP_PACKAGE}? It runs: ${cmd} ${cmdArgs.join(" ")} [y/N] `)))) {
+      say(`Nothing installed. To install it, run: ${cmd} ${cmdArgs.join(" ")}`);
+    } else {
+      const r = spawnSync(cmd, cmdArgs, { cwd: dir, stdio: "inherit", shell: process.platform === "win32" });
+      if (r.status !== 0) { say(`\nThe install didn't finish. Run it yourself: ${cmd} ${cmdArgs.join(" ")}`); return 1; }
+    }
+  }
+  say(`\nAdd these lines to your server:\n\n${snippet(p.sdk)}\n`);
+  say(VERSION_NOTE);
+  say("Add NEXTANALYTICA_SERVER_KEY=nask_… to your server's settings: your agent makes one with make_server_key.");
+  return 0;
 }
 
 function openBrowser(url: string) {

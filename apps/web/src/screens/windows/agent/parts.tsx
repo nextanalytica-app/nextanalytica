@@ -3,12 +3,14 @@
  * schedule row, and whether this build has schedules at all (the Allow schedules page and the runner come from ee/).
  */
 import { useState } from "react";
+import { cloudGives } from "@nextanalytica/core/cloud";
 import { IN_CLOUD } from "@nextanalytica/core/features";
 import { nextRun } from "@nextanalytica/core/skills";
 import { api, type Project, type RunnerState, type SkillBase, type SkillPage } from "../../../lib/api.ts";
 import { BACK, cronError, cronFromPick, DAYS, HOURS, nextOn, PICKS, picksOf, type SchedulePick } from "../../../lib/agent-window.ts";
 import { eeAgent } from "../../../lib/ee-agent.ts";
 import { useSources } from "../../../lib/queries.ts";
+import { CloudNote } from "../../../ui/cloud.tsx";
 import { Line, Note, Pill, Select } from "../../../ui/win.tsx";
 
 export type Go = (w?: string) => void;
@@ -18,8 +20,8 @@ export { BACK };
 export const scheduled = !!eeAgent.Schedules;
 /** This member's runner, undefined while it loads or where there are no schedules; chosen once, so the hooks' order never changes. */
 export const useMyRunner: (projectId: string) => RunnerState | undefined = eeAgent.useRunner ?? (() => undefined);
-/** Where a schedule row would be, without schedules. */
-export const NoSchedule = () => <Line title="Schedule" value={IN_CLOUD} />;
+/** Where a schedule row would be, without schedules: where they are, what they give and the way there. */
+export const NoSchedule = () => <><Line title="Schedule" value={IN_CLOUD} /><CloudNote gives={cloudGives("scheduled_skills")} /></>;
 
 /** The tools a skill may need, as source kinds that are connected; undefined until the list loads (or if it can't). */
 export function useConnectedKinds(p: Project): string[] | undefined {

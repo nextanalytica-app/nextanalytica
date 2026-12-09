@@ -61,6 +61,6 @@ export const ownClasses = (f?: McpFeatures): Record<string, ToolClass> =>
 export const wordsAt = (f: McpFeatures | undefined, place: WordPlace): string => mcpFeatures(f).map(x => x.words?.[place] ?? "").join("");
 /** A feature this build has no part for: the open default, or one that adds nothing. */
 const missing = (x: McpFeature) => x === NO_FEATURE || (!x.tools && !x.words && !x.skills);
-/** The money features this build's server has no part for, by name: get_context says IN_CLOUD for each. */
+/** The money features this build's server has no part for, by name: get_context says IN_CLOUD for each, and how to get them. */
 export const cloudOnly = (f: McpFeatures = OPEN_MCP): Feature[] =>
   [...(missing(f.scheduledSkills) ? ["scheduled_skills" as const] : []), ...(missing(f.conversionSurvey) ? ["conversion_survey" as const] : [])];

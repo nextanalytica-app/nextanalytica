@@ -9,7 +9,7 @@
  */
 
 export type Unit = "count" | "money" | "ratio" | "duration" | "score" | "ms";
-export type TableKey = "pages" | "acquisition" | "conversions" | "forms" | "vitals" | "errors" | "events" | "sessions" | "ads" | "search" | "bing" | "revenue" | "analytics" | "analytics_pages" | "analytics_geo" | "places" | "crawls";
+export type TableKey = "pages" | "acquisition" | "conversions" | "forms" | "vitals" | "errors" | "events" | "sessions" | "ads" | "search" | "bing" | "revenue" | "analytics" | "analytics_pages" | "analytics_geo" | "places" | "crawls" | "mcp";
 
 export interface Table {
   key: TableKey;
@@ -64,6 +64,7 @@ export const DIMENSION_KEYS = [
   "ad_source", "campaign", "ad_group", "keyword", "search_query", "search_page", "revenue_kind", "currency",
   "in_cohort", "source_medium", "ga4_page", "visit", "attributed_channel", "ad_campaign", "ad_account", "ad_set", "ad",
   "bot_name", "bot_owner", "bot_purpose", "bot_verified", "bot_sender", "status_class",
+  "mcp_tool", "mcp_client", "mcp_server", "mcp_error_kind", "mcp_release",
 ] as const;
 export type DimKey = (typeof DIMENSION_KEYS)[number];
 
@@ -122,6 +123,11 @@ export const DIMENSIONS: Record<DimKey, { label: string; definition: string }> =
   bot_verified: { label: "Crawler verified", definition: "verified: the address is in the owner's published ranges; unverified: it is not, so the name may be borrowed; unknown: the owner publishes no ranges." },
   bot_sender: { label: "Crawler sender", definition: "What sent the hit to us: cloudflare, wordpress, next or other." },
   status_class: { label: "Response class", definition: "How the site answered the crawler: 2xx, 3xx, 4xx, 5xx, or unknown when the sender didn't say." },
+  mcp_tool: { label: "Tool", definition: "The MCP tool that was called, by its name on your server." },
+  mcp_client: { label: "MCP client", definition: "The app that called, as it named itself (claude-ai, cursor, ...); (unknown) when it didn't say." },
+  mcp_server: { label: "MCP server", definition: "Which of your MCP servers answered, by the name given to the SDK." },
+  mcp_error_kind: { label: "Call error", definition: "tool_error (the tool answered with an error, threw or got arguments its schema refused; on 1.x of the MCP SDK an unknown tool too), protocol_error (the call was refused with a JSON-RPC error: an unknown tool on 2.x) or exception (any other failure of the call); empty when the call worked." },
+  mcp_release: { label: "MCP server version", definition: "The server version given to the SDK; empty when none was." },
 };
 
 /** Date dimensions are the same expression on every table that has a `day`. */
@@ -240,6 +246,11 @@ export const TABLES: Record<TableKey, Table> = {
       // with attribution only (spec.ts): the credited visit's, from attributedFrom (attribution.ts)
       attributed_channel: "attributed_channel", ad_source: "ad_source", ad_campaign: "ad_campaign", ad_account: "ad_account" },
     note: "Shopify orders carry the channel Shopify recorded for the buyer's last visit (online-store orders only), and the visit the tag put on the cart (`visit`); Stripe and Odoo rows have neither.",
+  },  mcp: {
+    key: "mcp", from: "mcp_tool_calls FINAL",
+    dims: { ...dateDims, mcp_tool: "tool", mcp_client: "if(client = '', '(unknown)', client)", mcp_server: "server",
+      mcp_error_kind: "error_kind", mcp_release: "server_version" },
+    note: "MCP tool calls, from MCP servers that run @nextanalytica/mcp-analytics. The client is what the client said about itself, (unknown) when it didn't; sessions are approximate.",
   },
 };
 
@@ -305,6 +316,12 @@ export const METRICS: Metric[] = [
   // crawls
   m("crawl_hits", "AI crawler hits", "count", "none", "crawls", { h: ["sum", "hits"] }, "h", "Requests by AI crawlers, from the sites' own servers."),
   m("crawl_routes", "Pages read by AI crawlers", "count", "none", "crawls", { r: ["uniqExact", "route"] }, "r", "Distinct pages AI crawlers read."),
+  // mcp
+  m("mcp_calls", "MCP tool calls", "count", "none", "mcp", { c: ["sum", "1"] }, "c", "Tool calls your MCP server answered, failed ones included."),
+  m("mcp_failed", "Failed MCP calls", "count", "down", "mcp", { f: ["sum", "ok = 0"] }, "f", "Tool calls that failed: the tool answered with an error, the call was refused with a JSON-RPC error, or it failed in any other way."),
+  m("mcp_error_rate", "MCP error rate", "ratio", "down", "mcp", { f: ["sum", "ok = 0"], c: ["sum", "1"] }, "f / nullIf(c, 0)", "Failed tool calls divided by all tool calls."),
+  m("mcp_duration_p75", "MCP call time (p75)", "ms", "down", "mcp", { d: ["quantile75Raw", "duration_ms"] }, "d", "How long a tool call took, at the 75th percentile, measured on your server."),
+  m("mcp_sessions", "MCP sessions", "count", "none", "mcp", { s: ["uniqExact", "nullIf(session_id, '')"] }, "s", "Distinct MCP sessions: the transport's session, else the trace, else calls from one client with less than 30 minutes between them."),
   // events
   m("event_count", "Events", "count", "none", "events", { c: ["sum", "count"] }, "c", "Events of any type (break down by event type or name)."),
 ];

@@ -53,14 +53,14 @@ export function checkServerBatch(body: unknown): ServerEvent[] | null {
 }
 
 /**
- * The door `/s` and `/b` share: the server key as a bearer (its hash names the project's key), the operator's block list,
+ * The door `/s`, `/b` and `/m` share: the server key as a bearer (its hash names the project's key), the operator's block list,
  * the key's own bucket, and the body read under a 65,536-byte cap, parsed as JSON. A refusal is `{ status }`. `bucket`
- * names the bucket's prefix: `srv` for `/s`, `crawl` for `/b`, so a crawl burst never refuses a server-sent order.
+ * names the bucket's prefix: `srv` for `/s`, `crawl` for `/b`, `mcp` for `/m`, so a crawl or tool-call burst never refuses a server-sent order.
  */
 export async function serverDoor(req: Request, d: {
   keyFor: (hash: string) => Promise<string | null>; lookup: (key: string) => Promise<ProjectEntry | null>;
   limit?: Limit; blocked?: (projectKey: string) => boolean;
-}, bucket: "srv" | "crawl" = "srv"): Promise<{ key: string; project: ProjectEntry; body: unknown } | { status: number }> {
+}, bucket: "srv" | "crawl" | "mcp" = "srv"): Promise<{ key: string; project: ProjectEntry; body: unknown } | { status: number }> {
   const bearer = /^Bearer\s+(nask_[A-Za-z0-9_-]{20,64})$/.exec(req.headers.get("authorization") ?? "")?.[1];
   if (!bearer) return { status: 401 };
   const key = await d.keyFor(await sha256hex(bearer));

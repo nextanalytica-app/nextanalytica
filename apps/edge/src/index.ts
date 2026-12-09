@@ -4,6 +4,7 @@ import { cachedLookup, ipKeyOf, keyIn, listOf, readCapped, throttled, type Alarm
 import { consumeQueue, deliver, edgeErrors, REPORT_MS, type Kafkas, type QueueLike } from "./delivery";
 import { serverEvents } from "./server";
 import { cdpEvents } from "./cdp";
+import { mcpCalls } from "./mcp";
 import { crawlHits } from "./crawls";
 import { rangeStore } from "./ranges";
 import { admin } from "./admin";
@@ -212,6 +213,14 @@ export default {
       const r = await crawlHits(req, { keyFor: async h => (await env.KEYS.get<{ key: string }>(`srv:${h}`, "json"))?.key ?? null, lookup, sink: sinkFor(env, ctx), limit: bucket(env.RATE_LIMITER, fallbacks.key), seen: noter(env, ctx),
         blocked: key => blocked(env, null, key), ranges: rangeStore(env.KEYS, fetch, Date.now, p => ctx.waitUntil(p)) });
       return new Response(r.status === 202 ? JSON.stringify({ accepted: r.accepted, skipped: r.skipped }) : null, { status: r.status, headers: r.status === 202 ? { "content-type": "application/json" } : {} });
+    }
+    // tool calls of a customer's MCP server (mcp.ts), with the same server key; no CORS. No per-address bucket, as /b: serverless
+    // hosts send many customers' calls from shared addresses. The key's own mcp share (`mcp:<key>`) is the ceiling.
+    if (url.pathname === "/m" && req.method === "POST") {
+      if (blocked(env, ip)) return new Response(null, { status: 403 });
+      const r = await mcpCalls(req, { keyFor: async h => (await env.KEYS.get<{ key: string }>(`srv:${h}`, "json"))?.key ?? null, lookup, sink: sinkFor(env, ctx), limit: bucket(env.RATE_LIMITER, fallbacks.key), seen: noter(env, ctx),
+        blocked: key => blocked(env, null, key) });
+      return new Response(r.status === 202 ? JSON.stringify({ accepted: r.accepted }) : null, { status: r.status, headers: r.status === 202 ? { "content-type": "application/json" } : {} });
     }
     // the wizard's check (Node, no CORS): is this key one the edge knows? Noted as seen; the address's share applies.
     if (url.pathname === "/check" && req.method === "POST") {

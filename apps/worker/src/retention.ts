@@ -10,7 +10,7 @@ import { HISTORY_TABLES } from "./sources/sync.ts";
 export const RETENTION_TABLES: readonly string[] = [
   "events", "sessions", "r_pages_daily", "r_acquisition_daily", "r_conversions_daily", "r_forms_daily", "r_vitals_daily",
   "r_errors_daily", "r_crawls_daily", "r_events_daily", "r_builds", "src_ads_daily", "src_ads_ad_daily", "src_gclid_ads", "src_gclid_asked", "src_search_daily", "src_bing_daily", "src_revenue", "src_analytics_daily",
-  "src_analytics_pages_daily", "src_analytics_geo_daily",
+  "src_analytics_pages_daily", "src_analytics_geo_daily", "mcp_tool_calls",
 ];
 
 const validDays = (job: string, days: unknown): number => {

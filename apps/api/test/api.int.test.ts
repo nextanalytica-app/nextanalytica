@@ -912,14 +912,14 @@ describe("Sources (E8.1, E8.7)", () => {
     expect(l.sources.find((x: { kind: string }) => x.kind === "sentry")).toMatchObject({ cat: "errors", available: false }); // listed, not open yet
     // the ad sources are the cloud's: listed, never offered here, whatever sign-in app is set
     for (const kind of ["gads", "meta", "chatgpt-ads"]) expect(l.sources.find((x: { kind: string }) => x.kind === kind), kind).toMatchObject({ available: false, cloud: true, connected: null });
-    for (const kind of ["gads", "meta"]) expect(await call("POST", `/api/projects/${euId}/sources/${kind}/connect`, { cookie: bob, body: {} })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud." } });
-    expect(await call("POST", `/api/projects/${euId}/sources/chatgpt-ads/key`, { cookie: bob, body: { key: "oaiGOODkey1234567890abcdef" } })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud." } });
+    for (const kind of ["gads", "meta"]) expect(await call("POST", `/api/projects/${euId}/sources/${kind}/connect`, { cookie: bob, body: {} })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud. To get it, sign up at https://dash.nextanalytica.app and add the site there; history collected on a self-host isn't carried over." } });
+    expect(await call("POST", `/api/projects/${euId}/sources/chatgpt-ads/key`, { cookie: bob, body: { key: "oaiGOODkey1234567890abcdef" } })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud. To get it, sign up at https://dash.nextanalytica.app and add the site there; history collected on a self-host isn't carried over." } });
     // so are the revenue sources: no key of theirs is asked of a vendor here
     for (const kind of ["stripe", "odoo", "shopify"]) {
       expect(l.sources.find((x: { kind: string }) => x.kind === kind), kind).toMatchObject({ available: false, cloud: true, connected: null });
-      expect(await call("POST", `/api/projects/${euId}/sources/${kind}/key`, { cookie: bob, body: { key: "k".repeat(24) } })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud." } });
+      expect(await call("POST", `/api/projects/${euId}/sources/${kind}/key`, { cookie: bob, body: { key: "k".repeat(24) } })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud. To get it, sign up at https://dash.nextanalytica.app and add the site there; history collected on a self-host isn't carried over." } });
     }
-    expect(await call("POST", `/api/projects/${euId}/sources/stripe/connect`, { cookie: bob, body: {} })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud." } });
+    expect(await call("POST", `/api/projects/${euId}/sources/stripe/connect`, { cookie: bob, body: {} })).toMatchObject({ status: 409, body: { error: "Available in nextanalytica Cloud. To get it, sign up at https://dash.nextanalytica.app and add the site there; history collected on a self-host isn't carried over." } });
     expect(l.sources.find((x: { kind: string }) => x.kind === "gsc")).toMatchObject({ available: true, connected: null });
     expect((await call("POST", `/api/projects/${euId}/sources/gsc/connect`, { cookie: erin(), body: {} })).status).toBe(403); // members don't connect
 

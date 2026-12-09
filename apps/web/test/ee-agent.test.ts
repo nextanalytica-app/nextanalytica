@@ -17,7 +17,8 @@ describe("the Agent window's door", () => {
       expect(src(f), f).not.toMatch(/\/runner\b|(?<!eeAgent\.)useRunner\b|agent\/Schedules/);
   });
   it("where a schedule was, the window without ee/ says the cloud's sentence", () => {
-    expect(src("screens/windows/agent/parts.tsx")).toContain('<Line title="Schedule" value={IN_CLOUD} />');
+    expect(src("screens/windows/agent/parts.tsx")).toContain('<Line title="Schedule" value={IN_CLOUD} /><CloudNote gives={cloudGives("scheduled_skills")} />');
+    expect(src("screens/windows/Agent.tsx")).toContain('<WinHead title="Schedules" project={label(p)} back={BACK} /><CloudNote gives={cloudGives("scheduled_skills")} />');
     expect(src("screens/windows/agent/Skill.tsx")).toMatch(/scheduled \? <ScheduleRow[\s\S]*: <NoSchedule \/>/);
     expect(src("screens/windows/agent/Pages.tsx")).toMatch(/scheduled \? <ScheduleRow[\s\S]*: <NoSchedule \/>/);
     expect(src("screens/windows/Agent.tsx")).toMatch(/w === "agent\/schedules" \? \(Schedules \? <Schedules p=\{p\} go=\{go\} \/> : /);

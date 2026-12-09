@@ -5,12 +5,14 @@
  * several properties: the person picks one here. And Disconnect (`…/disconnect`), which asks first.
  */
 import { useState } from "react";
+import { IN_CLOUD } from "@nextanalytica/core/features";
 import { sourceSetup } from "@nextanalytica/core/setup";
 import { label, type Project, type SourceItem, type Sources } from "../../../lib/api.ts";
 import { Icon } from "../../../lib/icons.tsx";
 import { useChooseSource, useConnectKey, useConnectSource, useDisconnectSource, useRecheckSource, useSkills } from "../../../lib/queries.ts";
 import { actsLine, closedNote, closedNoteShown, connectorRow, historyText, memberNotes, readsLine, shortDay, summaryOf, usedBy, type ConnectorsList, type Tool } from "../../../lib/tools.ts";
 import { copy, toast } from "../../../ui/kit.tsx";
+import { CloudNote } from "../../../ui/cloud.tsx";
 import { Confirm, Line, Note, Pill, Section, State, Summary, Switch, WinHead } from "../../../ui/win.tsx";
 import { useConnectorChange, type Go } from "./parts.tsx";
 
@@ -68,6 +70,8 @@ export function ToolPage({ p, t, sources, connectors, go }: PageProps) {
   } else if (t.status !== "off") {
     top = <Summary {...summaryOf(t, sc, row)} right={disconnect} />;
   } else {
+    // the cloud's tool in a build without it (a source, or a connector this build has no row for): its line and the way there
+    const cloud = t.cloud ? { cloud: true } : x;
     // nothing connected yet: the one black button; a source first, since reading is what most tools are for here
     const button = srcOpen && x!.signIn === "key" ? null
       : srcOpen ? <Pill main busy={connectSrc.isPending} onClick={signInSrc}>Connect {t.name}</Pill>
@@ -76,10 +80,10 @@ export function ToolPage({ p, t, sources, connectors, go }: PageProps) {
       {srcOpen && x!.signIn === "key" ? <Section label={x!.keyFields.length ? "Connect" : "API key"}><KeyForm p={p} x={x!} /></Section>
         : button && <div className="w-hero"><div className="w-acts">{button}</div></div>}
       {(srcOpen || button) && <Note>After you sign in, everyone on the project can use it.</Note>}
-      {!canSrc && !canConn && (sources || connectors) && memberNotes(x, k ? !!k.url : !!row).map(n => <Note key={n}>{n}</Note>)}
-      {(canSrc || canConn) && closedNoteShown(srcOpen, !!button, x) && <Note>{k && !k.url
+      {!canSrc && !canConn && (sources || connectors) && memberNotes(cloud, k ? !!k.url : !!row).map(n => n === IN_CLOUD ? <CloudNote key={n} gives={t.cloud} /> : <Note key={n}>{n}</Note>)}
+      {(canSrc || canConn) && closedNoteShown(srcOpen, !!button, cloud) && (t.cloud ? <CloudNote gives={t.cloud} /> : <Note>{k && !k.url
         ? <>No hosted server to connect to yet. <button className="w-inl" type="button" onClick={() => go("site/other-tool")}>Connect it by its address</button>.</>
-        : closedNote(x)}</Note>}
+        : closedNote(x)}</Note>)}
       {setupLine && <Section label="Not set up yet?">{setupLine}</Section>}
     </>;
   }

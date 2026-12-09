@@ -21,6 +21,7 @@
     "@nextanalytica/auth": "workspace:*",
     "@nextanalytica/core": "workspace:*",
     "@nextanalytica/data": "workspace:*",
+    "@nextanalytica/mcp-analytics": "workspace:*",
     "@nextanalytica/db": "workspace:*",
     "@nextanalytica/platform": "workspace:*",
     "@nextanalytica/tracker": "workspace:*",

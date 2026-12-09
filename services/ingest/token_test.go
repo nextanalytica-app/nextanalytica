@@ -37,6 +37,9 @@ func (c *tokenCH) Insert(_ context.Context, rows []Row, token string) error {
 	return nil
 }
 
+// InsertMcp is never reached here: these batches hold no MCP rows.
+func (c *tokenCH) InsertMcp(context.Context, []Row, string) error { return nil }
+
 func (c *tokenCH) paths() string {
 	var p []string
 	for _, r := range c.stored {

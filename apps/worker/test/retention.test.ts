@@ -17,7 +17,7 @@ describe("set_retention", () => {
       const m = /CREATE TABLE IF NOT EXISTS (\w+)/.exec(stmt);
       return m && /TTL day \+ toIntervalDay\(retention_days\)/.test(stmt) ? [m[1]!] : [];
     });
-    expect(withTtl.length).toBe(21);
+    expect(withTtl.length).toBe(22);
     expect([...RETENTION_TABLES].sort()).toEqual([...new Set(withTtl)].sort());
   });
 
@@ -32,7 +32,7 @@ describe("set_retention", () => {
 
   it("submits one mutation a table and doesn't wait for it: ClickHouse applies a table's mutations in order", async () => {
     const { sent, ch } = recorder();
-    expect(await setRetentionRows(ch, "p1", 400)).toEqual({ tables: 21 });
+    expect(await setRetentionRows(ch, "p1", 400)).toEqual({ tables: 22 });
     expect(sent.map(c => /^ALTER TABLE (\w+) UPDATE/.exec(c.query)?.[1])).toEqual([...RETENTION_TABLES]);
     for (const c of sent) {
       // GA4's and Search Console's rows are kept while the project exists: only raised, never brought down to the project's days
@@ -47,7 +47,7 @@ describe("set_retention", () => {
 describe("extend_retention", () => {
   it("raises every row below the days to them, one mutation a table, never lowering one; doesn't wait", async () => {
     const { sent, ch } = recorder();
-    expect(await extendRetentionRows(ch, 400)).toEqual({ tables: 21, days: 400 });
+    expect(await extendRetentionRows(ch, 400)).toEqual({ tables: 22, days: 400 });
     expect(sent.map(c => /^ALTER TABLE (\w+) UPDATE/.exec(c.query)?.[1])).toEqual([...RETENTION_TABLES]);
     for (const c of sent) {
       expect(c.query).toMatch(/UPDATE retention_days = \{d:UInt16\} WHERE retention_days < \{d:UInt16\}$/);
@@ -64,7 +64,7 @@ describe("extend_retention", () => {
   it("is a worker job: its payload's days", async () => {
     const { sent, ch } = recorder();
     const h = handlers({} as never, ch, {} as never);
-    expect(await h.extend_retention({ days: 760 })).toEqual({ tables: 21, days: 760 });
+    expect(await h.extend_retention({ days: 760 })).toEqual({ tables: 22, days: 760 });
     expect(sent[0]!.query_params).toEqual({ d: 760 });
     await expect(h.extend_retention({})).rejects.toThrow(/days/);
   });

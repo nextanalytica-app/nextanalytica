@@ -14,7 +14,10 @@ export interface ConnectedConnector {
 }
 /** GET `/projects/:id/connectors`. */
 export interface ConnectorsList {
-  catalogue: (CatalogConnector & { connected: boolean })[]; connected: ConnectedConnector[]; policy: "allow_all" | "block_all"; canManage: boolean;
+  catalogue: (CatalogConnector & { connected: boolean })[];
+  /** The cloud's connectors, by name and description, in a build that has no row for them: listed, never connected. */
+  cloud?: Pick<CatalogConnector, "id" | "name" | "site" | "category" | "description">[];
+  connected: ConnectedConnector[]; policy: "allow_all" | "block_all"; canManage: boolean;
   activity: { connector: string; who: string; action: string; target: string | null; result: string; at: string }[];
 }
 
@@ -33,6 +36,8 @@ export interface Tool {
   reads?: string;
   /** What your agent can do in it: the connector's description, or the address of one added by hand. */
   acts?: string;
+  /** Only in a build without it: the tool is the cloud's, and this is the line on what it gives. */
+  cloud?: string;
 }
 
 /** The catalogue's real ids (core sources: gads, meta, shopify; core connectors: hubspot). */
@@ -71,6 +76,7 @@ export function mergeTools(sources: Sources | undefined, connectors: ConnectorsL
     return {
       id: k?.id ?? x.kind, name: k?.name ?? x.name, kind: x.cat, site: x.site, source: x.kind, connector: k?.id,
       status: statusOf(x.connected, row), reads: x.available || x.connected ? x.desc : undefined, acts: k?.description,
+      ...(x.cloud ? { cloud: x.desc } : {}),
     };
   });
   for (const k of cat) if (!shared.has(k.id)) out.push({ id: k.id, name: k.name, kind: k.category, site: k.site, connector: k.id, status: statusOf(undefined, rowOf(k.id)), acts: k.description });
@@ -84,18 +90,20 @@ export function mergeTools(sources: Sources | undefined, connectors: ConnectorsL
       t.acts ??= r.url ?? undefined;
     } else out.push({ id: r.kind, name: r.name, kind: "own", connector: r.kind, status: statusOf(undefined, rowOf(r.kind)), acts: r.url ?? undefined });
   }
+  // the cloud's connectors this build has no row for: named last in their kind, unless a stored row already shows the tool
+  for (const c of connectors?.cloud ?? []) if (!out.some(t => t.id === c.id)) out.push({ id: c.id, name: c.name, kind: c.category, site: c.site, status: "off", cloud: c.description });
   return out;
 }
 
 /** A tool by its own id, its source's kind or its connector's id (old `src:<kind>` and `conn:<id>` links land here). */
 export const findTool = (tools: Tool[], id: string) => tools.find(t => t.id === id) ?? tools.find(t => t.source === id || t.connector === id);
 
-/** The value on a tool's row: what needs you in orange; Connected only outside the Connected list, which says it already. */
+/** The value on a tool's row: what needs you in orange; Connected only outside the Connected list, which says it already; Cloud on one this build doesn't connect. */
 export function toolValue(t: Tool, inConnected: boolean): { text: string; tone?: "stop" } {
   if (t.status === "needs-sign-in") return { text: "Needs sign-in", tone: "stop" };
   if (t.status === "choose") return { text: "Choose one", tone: "stop" };
   if (t.status === "syncing") return { text: "Syncing" };
-  return { text: t.status === "connected" && !inConnected ? "Connected" : "" };
+  return { text: t.status === "connected" && !inConnected ? "Connected" : t.status === "off" && t.cloud ? "Cloud" : "" };
 }
 
 /** Search by name; nothing typed finds nothing (the window then shows Connected and Popular). */

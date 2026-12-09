@@ -24,7 +24,7 @@ export function packageManager(app: Pick<App, "has">): PackageManager {
   if (app.has("bun.lockb") || app.has("bun.lock")) return "bun";
   return "npm";
 }
-export const installCommand = (pm: PackageManager): [string, string[]] => pm === "npm" ? ["npm", ["install", PACKAGE]] : [pm, ["add", PACKAGE]];
+export const installCommand = (pm: PackageManager, pkg = PACKAGE): [string, string[]] => pm === "npm" ? ["npm", ["install", pkg]] : [pm, ["add", pkg]];
 
 const first = (app: App, paths: string[]) => paths.find(p => app.has(p));
 

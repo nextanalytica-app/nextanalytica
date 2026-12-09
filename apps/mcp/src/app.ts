@@ -25,6 +25,7 @@ import { buildServer } from "./tools.ts";
 import type { McpFeatures } from "./ee.ts";
 import type { InstallHosts } from "@nextanalytica/core/hosts";
 import { gateToolCalls } from "./gate.ts";
+import type { McpAnalytics } from "@nextanalytica/mcp-analytics";
 import type { InternalApi } from "./internal-api.ts";
 import { serveSkills } from "./skillsplugin.ts";
 import { ReadCache } from "./cache.ts";
@@ -34,6 +35,8 @@ import { captureError } from "@nextanalytica/platform/errors";
 import { scrubText } from "@nextanalytica/platform/logger";
 
 export interface AppOptions {
+  /** Records our own tool calls with the SDK we ship (mcp-analytics.ts); absent, nothing is recorded. */
+  mcpAnalytics?: McpAnalytics;
   store: Store;
   /** ClickHouse per region. */
   ch: Partial<Record<Region, ClickHouseClient>>;
@@ -214,6 +217,11 @@ export function createApp(o: AppOptions) {
       return false;
     });
     const server = res.locals.ended ? endedServer(res.locals.ended as { why: "revoked" | "expired"; at: Date }, mcpUrl, { bridge: isBridge(req.headers["user-agent"]) }) : buildServer({ setup, connection: res.locals.connection as Connection | undefined, steering, store: o.store, ch: o.ch, chRead: o.chRead, memberId, scope: res.locals.scope as Scope | undefined, tagPackage: o.tagPackage, rnPackage: o.rnPackage, wizard: o.wizard, install: o.install, toldIdeas, cache, metrics, publicUrl: o.publicUrl, master: o.master, api: o.api, entitlements: o.entitlements, ee: o.ee });
+    // a broken analytics hook never fails the request
+    if (o.mcpAnalytics && !res.locals.ended) {
+      try { o.mcpAnalytics.track(server); }
+      catch (e) { console.error(JSON.stringify({ level: "error", msg: "mcp: analytics track failed", error: scrubText((e as Error)?.message ?? String(e)) })); }
+    }
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     res.on("close", () => { void transport.close(); void server.close(); });
     // each tools/call waits for one of the member's slots (gate.ts)

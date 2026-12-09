@@ -84,14 +84,14 @@ export function usersFromEnv(env: Record<string, string | undefined>): string[] 
 /**
  * The writers (§12 Database roles, BACKLOG E4.4): each service writes as its own user, never as the owner that runs the
  * migrations. They see every row (the `na_all` policy) and may change only what they write.
- *   na_ingest  the Go ingest: events, its own batch offsets and the people (the materialized views fill the rest as their definer)
+ *   na_ingest  the Go ingest: events, MCP tool calls, its own batch offsets and the people (the materialized views fill the rest as their definer)
  *   na_worker  rollups, source copies, rates, purges and erasures: insert, and delete by mutation; no DDL
  *   na_mcp     an agent's few writes: cohorts, an erasure, the rollups rebuilt after set_conversions
  */
 const ROLLUPS = ["r_pages_daily", "r_acquisition_daily", "r_conversions_daily", "r_forms_daily", "r_vitals_daily", "r_errors_daily", "r_crawls_daily", "r_events_daily"];
 export const WRITERS: Record<string, (db: string) => string[]> = {
   // events, its batch offsets, and the people it learns from them (services/ingest/people.go)
-  na_ingest: db => [`GRANT SELECT ON ${id(db)}.* TO na_ingest`, ...["events", "ingest_batches", "persons", "person_distinct_id", "groups"].map(t => `GRANT INSERT ON ${id(db)}.${t} TO na_ingest`)],
+  na_ingest: db => [`GRANT SELECT ON ${id(db)}.* TO na_ingest`, ...["events", "ingest_batches", "persons", "person_distinct_id", "groups", "mcp_tool_calls"].map(t => `GRANT INSERT ON ${id(db)}.${t} TO na_ingest`)],
   // a lightweight DELETE marks rows through the hidden _row_exists column, an ALTER UPDATE; the worker writes every table
   // already, so it has it on the database (a column can be named only per table)
   na_worker: db => [`GRANT SELECT, INSERT, ALTER DELETE, ALTER UPDATE ON ${id(db)}.* TO na_worker`,
