@@ -1,0 +1,56 @@
+---
+title: Automatic weekly website report
+seoTitle: An Automatic Weekly Website Report That Says What to Fix
+description: A weekly website report written by your own agent: the week against your goal, what moved it, what worked and next week's goals, in five lines.
+showTitle: true
+---
+An automatic weekly website report should tell you what the week meant and what to do next, not hand you charts to read. nextanalytica's **Weekly check-up** skill does that: every Monday at 09:00, your own Claude reads the week against your project's goal and writes five lines: the week in one sentence, what moved toward the goal and which channel or page is behind it, what worked with its number, and one to three goals for next week, each with the number it should move.
+
+## What does the report say?
+
+The skill compares the week with the week before, same weekdays, and looks for what moved. A report looks like this:
+
+> **Sign-ups up 18% on a strong week from search.**
+> Organic search brought 312 visits more than last week, most to /pricing.
+> The new comparison page converted 4.1% of its visitors, twice the site's average.
+> Next week: get /pricing's phone bounce under 50%; add two more comparison pages.
+
+It's an example; your numbers and words come from your site. When nothing worth saying happened, it stays quiet instead of sending a report full of zeros.
+
+## How is it different from an email report?
+
+| | A typical email report | The Weekly check-up |
+| --- | --- | --- |
+| What you get | The week's charts and tables | Five lines on what the week meant |
+| Against what | Last week | Your project's goal, then last week |
+| Next steps | None | One to three goals with numbers |
+| Who writes it | A template | Your own agent, with your team's context |
+
+## Where does it reach you?
+
+The report is a finding: your agent lists it when you ask "Anything I should know this week?", and its owner gets it by email. A run posts at most one finding, and a later one about the same subject updates it. See [Findings](/docs/skills/findings).
+
+## How do you set it up?
+
+1. Add the tag and connect your agent. See [Quickstart](/docs/getting-started/quickstart).
+2. Set your project's goal, so the report reads the week against it. Ask your agent "Our goal is more demo requests."
+3. Add the Weekly check-up in **Agent**.
+4. Allow schedules once on your Claude Code. See [Run skills on a schedule](/docs/skills/setup).
+
+We run no AI on your data: the report runs on your own Claude Code, and uses your Claude limits.
+
+## What else can run every week?
+
+- **Search titles**, Mondays: new titles for the queries you almost rank for (needs Search Console).
+- **Wasted ad spend**, daily: campaigns that spent with no conversion (needs an ad account).
+- **Traffic drop detective**: when visits fall, the channel, page or campaign behind it.
+
+See [Built-in skills](/docs/skills/built-in).
+
+## Next steps
+
+- [Run skills on a schedule](/docs/skills/setup)
+- [Findings](/docs/skills/findings)
+- [Why did my website traffic drop?](/docs/troubleshooting/traffic-drop)
+- [How to check your website traffic](/docs/learn/check-website-traffic)
+- [Bounce rate](/docs/learn/bounce-rate)

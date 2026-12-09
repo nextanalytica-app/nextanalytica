@@ -1,0 +1,41 @@
+---
+title: SiteCheckerBotCrawler
+seoTitle: What Is SiteCheckerBotCrawler? Sitechecker's Site Audit Bot
+description: SiteCheckerBotCrawler is Sitechecker's crawler: it reads only sites its users ask it to audit. Its user agent, how to block it and its addresses.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+SiteCheckerBotCrawler is the crawler of Sitechecker, an SEO tool. Sitechecker says it doesn't crawl the whole web, only the sites and pages its users ask it to scan: in a Site Audit it starts from the home page and follows every address it finds, in Site Monitoring it keeps checking a site, and in the On-Page Checker it reads one page and its links. Seeing it usually means someone added your site to Sitechecker: you, your agency or someone researching it.
+
+We checked Sitechecker's [help article on its crawler](https://help.sitechecker.pro/article/91-how-to-control-sitechecker-robot) on December 1, 2026.
+
+## What does SiteCheckerBotCrawler's user agent look like?
+
+```text
+SiteCheckerBotCrawler/1.0 (+http://sitechecker.pro)
+```
+
+## How do you block it in robots.txt?
+
+Sitechecker's help gives this rule. It doesn't say in so many words that the crawler obeys robots.txt.
+
+```text
+User-agent: SiteCheckerBotCrawler
+Disallow: /
+```
+
+To let it in when a stricter rule covers other bots, use `Allow: /` in the same group.
+
+## How do you know it's really Sitechecker?
+
+Sitechecker publishes the addresses its crawler comes from at `crawler.sitechecker.pro/crawlerInfo/getIpList`, for blocking or allowing it in a firewall such as Cloudflare's.
+
+<SeeCrawler />
+
+## Next steps
+
+- [DataForSeoBot](/docs/tracking/bots/dataforseobot)
+- [AhrefsBot](/docs/tracking/bots/ahrefsbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

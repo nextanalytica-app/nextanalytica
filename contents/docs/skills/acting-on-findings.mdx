@@ -1,0 +1,27 @@
+---
+title: Acting on a finding
+seoTitle: Act on an analytics finding | nextanalytica
+description: Turn a finding into a change: in your code with your approval, through a connector or as an idea on the project.
+showTitle: true
+---
+A finding tells you what to change. A person decides, and their agent does it; the run that found it never does. There are three ways, and one habit worth keeping after.
+
+## Change your code
+
+Ask your agent, in your repository: "Fix the title the Search titles finding suggests." It shows you the change and asks before committing or deploying.
+
+## Act through a connector
+
+"Open a Linear issue with this finding's numbers and assign it to the web team." Your agent uses `act_with_connector` and asks you first; the call is logged.
+
+## Keep it for later
+
+"Put these fixes on my project page." `suggest_ideas` leaves up to **6** ideas on the project's page for your team to pick up.
+
+## Measure it
+
+After the change, note it so later answers know: "Note that we shortened the pricing page today." (`add_note`). Next week, ask "Did trials change since the pricing page change?". Without the note, nobody remembers why the line moved.
+
+## Next step
+
+[Skills troubleshooting](/docs/skills/troubleshooting)

@@ -1,0 +1,43 @@
+---
+title: AdsBot-Google
+seoTitle: What Is AdsBot-Google? Google Ads' Landing Page Checker
+description: AdsBot-Google checks the quality of your Google Ads landing pages and ignores User-agent *. Its user agents, how to block it and how to verify it's Google.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+AdsBot-Google is the crawler Google Ads uses to check the quality of the pages your ads lead to. Google calls it a special-case crawler: it comes because you run ads, not to index the web for Search. It has a mobile variant, AdsBot-Google-Mobile.
+
+We checked Google's [special-case crawlers page](https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers) on November 30, 2026.
+
+## What does AdsBot-Google's user agent look like?
+
+```text
+AdsBot-Google (+http://www.google.com/adsbot.html)
+Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)
+```
+
+`W.X.Y.Z` stands for the current Chrome version.
+
+## Does AdsBot-Google follow robots.txt?
+
+Only rules that name it. It ignores the global `User-agent: *` group, with the ad publisher's permission, Google says. So `Disallow: /` under `*` doesn't stop it; to keep it out, name both tokens. Blocking it stops Google Ads from checking your landing pages.
+
+```text
+User-agent: AdsBot-Google
+User-agent: AdsBot-Google-Mobile
+Disallow: /
+```
+
+## How do you know it's really Google?
+
+AdsBot comes from different addresses than Googlebot. Its address resolves to a name like `rate-limited-proxy-***-***-***-***.google.com`, which resolves back to the same address, and Google lists the addresses at `https://developers.google.com/static/crawling/ipranges/special-crawlers.json`. See Google's [verification page](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests).
+
+<SeeCrawler />
+
+## Next steps
+
+- [Googlebot](/docs/tracking/bots/googlebot)
+- [ROAS by ad](/docs/learn/ad-roas)
+- [Web crawlers list](/docs/tracking/crawlers-list)

@@ -1,0 +1,60 @@
+---
+title: MCP servers for Claude
+seoTitle: Claude MCP Servers: Add Them to Claude and Claude Code
+description: How to add MCP servers to Claude: custom connectors in the Claude app, local servers in Claude Desktop, and claude mcp add in Claude Code.
+showTitle: true
+---
+Claude reaches MCP servers in three ways: **custom connectors** in the Claude app for remote servers, a **config file** in Claude Desktop for local ones, and **`claude mcp add`** in Claude Code for both. A remote server, such as [nextanalytica](/)'s analytics server at `https://mcp.nextanalytica.app/mcp`, works in all three: you add the address and sign in once.
+
+We checked Anthropic's [custom connectors guide](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) and the [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) on November 29, 2026.
+
+## How do you add a remote MCP server to the Claude app?
+
+As a custom connector, on the web and in Claude Desktop:
+
+1. Open **Customize** > **Connectors**.
+2. Click **+ Add**, then **Add custom connector**.
+3. Name it, paste the server's address, and add it.
+4. Click **Connect** and sign in, usually with OAuth, in the window that opens.
+
+On a Team plan, owners add a connector once in **Organization settings** > **Connectors**, and each person connects to it. On the Free plan you can add one custom connector.
+
+The connection comes from Anthropic's cloud, not your computer, so the server must be reachable from the public internet. See [Claude app](/docs/model-context-protocol/claude-desktop).
+
+## How do you add one to Claude Code?
+
+One command for a remote server:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+Then run `/mcp` in Claude Code and sign in in your browser. A local server runs as a command instead: `claude mcp add <name> -- <command> [args...]`. The older SSE transport is deprecated.
+
+Where the server is saved depends on its scope:
+
+| Scope | Who sees it | Where it's kept |
+| --- | --- | --- |
+| `local` (default) | You, in this project | Your Claude Code settings |
+| `project` | Everyone in the project | `.mcp.json`, checked into the repository |
+| `user` | You, in every project | Your Claude Code settings |
+
+For an analytics server you use everywhere, add `--scope user`. See [Claude Code](/docs/model-context-protocol/claude-code).
+
+## What about local MCP servers in Claude Desktop?
+
+Claude Desktop also runs local servers from its config file, `claude_desktop_config.json`. Those use your computer and network, and they aren't available in Claude on the web. Remote servers added as connectors work everywhere you use Claude. See [Remote vs local MCP servers](/docs/model-context-protocol/remote-vs-local).
+
+## Which MCP servers are worth adding for a website?
+
+- **Analytics:** your site's visits, where they came from and what they led to. nextanalytica also reads Search Console, GA4 and AI assistant traffic, and runs skills that check the numbers on a schedule. See [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers).
+- **Search data:** Search Console, through nextanalytica or an open-source server. See [Google Search Console MCP](/docs/compare/google-search-console-mcp).
+- **The tools your team acts in,** such as an issue tracker or a CRM, so Claude can turn a finding into a task.
+
+Ask Claude, once nextanalytica is connected: "What changed on the site this week, and what should I fix?"
+
+## Next steps
+
+- [Claude Code](/docs/model-context-protocol/claude-code)
+- [Claude app](/docs/model-context-protocol/claude-desktop)
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)

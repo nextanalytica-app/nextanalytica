@@ -1,0 +1,58 @@
+---
+title: Any MCP client
+seoTitle: Connect any MCP client to web analytics | nextanalytica
+description: Connect any client that speaks remote MCP to nextanalytica's web analytics: the server address, the OAuth sign-in, the agent key header and our local package.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+
+If your client connects to a remote MCP server over streamable HTTP, it can read nextanalytica. Here's everything it needs.
+
+## What does my client need?
+
+| Setting | Value |
+| --- | --- |
+| Address | `https://mcp.nextanalytica.app/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth in the browser, with dynamic client registration |
+| Or a key | Header `Authorization: Bearer na_key_…` |
+
+Machine-readable discovery: [mcp.json](https://nextanalytica.app/.well-known/mcp.json).
+
+## What if my client runs only local servers?
+
+Use our package `@nextanalytica/mcp`. Your client starts it on your computer, and it passes every message to the server above. The first start opens your browser to sign in, and the sign-in is kept on this computer:
+
+```json
+{
+  "mcpServers": {
+    "nextanalytica": {
+      "command": "npx",
+      "args": ["-y", "@nextanalytica/mcp"]
+    }
+  }
+}
+```
+
+To connect without a browser, put an agent key in its environment. With a key it keeps nothing on disk. See [Agent keys and OAuth](/docs/model-context-protocol/agent-keys).
+
+```json
+{
+  "mcpServers": {
+    "nextanalytica": {
+      "command": "npx",
+      "args": ["-y", "@nextanalytica/mcp"],
+      "env": { "NEXTANALYTICA_KEY": "na_key_…" }
+    }
+  }
+}
+```
+
+To forget the browser sign-in on this computer, run `npx -y @nextanalytica/mcp logout`.
+
+## Check it works
+
+Ask "Which projects do I have in nextanalytica?". The agent lists your sites.
+
+<SharedContent />

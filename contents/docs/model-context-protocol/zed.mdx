@@ -1,0 +1,51 @@
+---
+title: Zed
+seoTitle: Analytics MCP server for Zed | nextanalytica
+description: Add nextanalytica's web analytics MCP server to Zed's agent as a context server, or run our local package when your Zed runs only local servers.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+import Untested from "./_snippets/untested.mdx"
+
+Zed's agent connects to nextanalytica as a context server. It takes a few lines in your settings and a sign-in.
+
+## Setup
+
+1. Open the Agent Panel's settings and click **Add Custom Server**, or open Zed's `settings.json`.
+2. Add the server:
+
+```json title="settings.json"
+{
+  "context_servers": {
+    "nextanalytica": {
+      "url": "https://mcp.nextanalytica.app/mcp"
+    }
+  }
+}
+```
+
+3. Save. The first time the client connects, it opens your browser to sign in to nextanalytica. Sign in as yourself; your agent then sees what you can see.
+
+If your Zed version only runs local servers, use our package `@nextanalytica/mcp`. It passes every message to the remote server, and the first start opens your browser to sign in:
+
+```json title="settings.json"
+{
+  "context_servers": {
+    "nextanalytica": {
+      "command": "npx",
+      "args": ["-y", "@nextanalytica/mcp"]
+    }
+  }
+}
+```
+
+To connect without a browser, add `"env": { "NEXTANALYTICA_KEY": "na_key_…" }` with an agent key. See [Agent keys and OAuth](/docs/model-context-protocol/agent-keys).
+
+<Untested />
+
+## Check it works
+
+Ask Zed's agent "Which projects do I have in nextanalytica?".
+
+<SharedContent />

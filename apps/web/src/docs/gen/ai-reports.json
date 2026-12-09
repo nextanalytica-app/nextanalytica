@@ -1,0 +1,6963 @@
+[
+ {
+  "domain": "posthog.com",
+  "url": "https://posthog.com/",
+  "measuredAt": "2026-12-01T09:46:21.266Z",
+  "title": "PostHog \u2013 Your product\u2019s context layer",
+  "words": 1127,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1127 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   }
+  ]
+ },
+ {
+  "domain": "plausible.io",
+  "url": "https://plausible.io/",
+  "measuredAt": "2026-12-01T09:46:22.717Z",
+  "title": "Plausible Analytics | Simple, privacy-friendly Google Analytics alternative",
+  "words": 1309,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1309 words"
+   },
+   {
+    "key": "llms",
+    "pass": false,
+    "value": "404"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "unspecified"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "unspecified"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "unspecified"
+   }
+  ]
+ },
+ {
+  "domain": "usefathom.com",
+  "url": "https://usefathom.com/",
+  "measuredAt": "2026-12-01T09:46:23.900Z",
+  "title": "Fathom Analytics: Privacy-First Google Analytics Alternative",
+  "words": 2177,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "2177 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "simpleanalytics.com",
+  "url": "https://www.simpleanalytics.com/",
+  "measuredAt": "2026-12-01T09:46:25.101Z",
+  "title": "Simple Analytics",
+  "words": 811,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "811 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "umami.is",
+  "url": "https://umami.is/",
+  "measuredAt": "2026-12-01T09:46:26.789Z",
+  "title": "Umami \u2013 Open-Source Web and Product Analytics",
+  "words": 1007,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1007 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "matomo.org",
+  "url": "https://matomo.org/",
+  "measuredAt": "2026-12-01T09:46:28.224Z",
+  "title": "Privacy-first analytics you can trust - Analytics Platform - Matomo",
+  "words": 1242,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1242 words"
+   },
+   {
+    "key": "llms",
+    "pass": false,
+    "value": "404"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "mixpanel.com",
+  "url": "https://mixpanel.com/home/",
+  "measuredAt": "2026-12-01T09:46:30.814Z",
+  "title": "Product Intelligence Platform for the AI Era | Mixpanel",
+  "words": 1678,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1678 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "amplitude.com",
+  "url": "https://amplitude.com/",
+  "measuredAt": "2026-12-01T09:46:33.468Z",
+  "title": "Amplitude | A new era for product teams",
+  "words": 1027,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1027 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Service"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "blocked"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "heap.io",
+  "url": "https://www.heap.io/",
+  "measuredAt": "2026-12-01T09:46:36.767Z",
+  "title": "",
+  "words": 1029,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1029 words"
+   },
+   {
+    "key": "llms",
+    "pass": false,
+    "value": "404"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "hotjar.com",
+  "url": "https://contentsquare.com/hotjar/?utm_campaign=exp__hj_hp_redirection",
+  "measuredAt": "2026-12-01T10:18:00.137Z",
+  "title": "Official Hotjar Site \u2013 Sign up for free",
+  "words": 1124,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1124 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "segment.com",
+  "url": "https://www.twilio.com/en-us/segment",
+  "measuredAt": "2026-12-01T09:46:05.837Z",
+  "title": "Twilio Segment Customer Data Platform | Twilio",
+  "words": 1726,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1726 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": false,
+    "value": "Missing"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "/sitemap.xml"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "datafa.st",
+  "url": "https://datafa.st/",
+  "measuredAt": "2026-12-01T09:56:46.126Z",
+  "title": "DataFast | Find out which marketing channels drive your revenue",
+  "words": 1866,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1866 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "vercel.com",
+  "url": "https://vercel.com/",
+  "measuredAt": "2026-12-01T09:56:47.495Z",
+  "title": "Agentic Infrastructure - Vercel",
+  "words": 541,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "541 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person, Service"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "netlify.com",
+  "url": "https://www.netlify.com/",
+  "measuredAt": "2026-12-01T09:56:48.949Z",
+  "title": "Where apps come to life | Netlify",
+  "words": 694,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "694 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "cloudflare.com",
+  "url": "https://www.cloudflare.com/",
+  "measuredAt": "2026-12-01T09:56:50.791Z",
+  "title": "Cloudflare: Build for the agent era",
+  "words": 1086,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1086 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "supabase.com",
+  "url": "https://supabase.com/",
+  "measuredAt": "2026-12-01T09:56:52.307Z",
+  "title": "Supabase | The Postgres Development Platform",
+  "words": 1302,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1302 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Service"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "render.com",
+  "url": "https://render.com/",
+  "measuredAt": "2026-12-01T09:56:53.874Z",
+  "title": "Render | The cloud for builders",
+  "words": 1165,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1165 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "fly.io",
+  "url": "https://fly.io/",
+  "measuredAt": "2026-12-01T09:56:55.892Z",
+  "title": "Fly.io | Deploy apps and agents on hardware-isolated VMs",
+  "words": 853,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "853 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Service"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "railway.com",
+  "url": "https://railway.com/",
+  "measuredAt": "2026-12-01T09:56:57.346Z",
+  "title": "Railway | The all-in-one intelligent cloud provider",
+  "words": 1176,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1176 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Service"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "neon.com",
+  "url": "https://neon.com/",
+  "measuredAt": "2026-12-01T09:56:59.012Z",
+  "title": "Neon \u2014 Postgres backends for apps and agents",
+  "words": 864,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "864 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "github.com",
+  "url": "https://github.com/",
+  "measuredAt": "2026-12-01T10:07:06.426Z",
+  "title": "GitHub \u00b7 Change is constant. GitHub keeps you ahead. \u00b7 GitHub \u00b7 GitHub",
+  "words": 1179,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1179 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "blocked"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "gitlab.com",
+  "url": "https://about.gitlab.com/",
+  "measuredAt": "2026-12-01T10:07:08.014Z",
+  "title": "GitLab - Speed with control for agentic software engineering",
+  "words": 1115,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1115 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Corporation, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "sentry.io",
+  "url": "https://sentry.io/welcome/",
+  "measuredAt": "2026-12-01T10:07:09.594Z",
+  "title": "Application Performance Monitoring & Error Tracking Software | Sentry",
+  "words": 2342,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "2342 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "linear.app",
+  "url": "https://linear.app/",
+  "measuredAt": "2026-12-01T10:07:11.692Z",
+  "title": "Linear \u2013 The system for product development",
+  "words": 1405,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1405 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "resend.com",
+  "url": "https://resend.com/",
+  "measuredAt": "2026-12-01T10:07:13.485Z",
+  "title": "Resend \u00b7 Email for developers",
+  "words": 2100,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "2100 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "clerk.com",
+  "url": "https://clerk.com/",
+  "measuredAt": "2026-12-01T10:07:14.939Z",
+  "title": "Clerk | Authentication and User Management",
+  "words": 1757,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1757 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "stripe.com",
+  "url": "https://stripe.com/es",
+  "measuredAt": "2026-12-01T10:07:16.432Z",
+  "title": "Stripe | Infraestructura financiera para tu negocio",
+  "words": 2486,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "2486 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "cursor.com",
+  "url": "https://cursor.com/",
+  "measuredAt": "2026-12-01T10:07:18.389Z",
+  "title": "AI Coding Agent for Building Ambitious Software | Cursor",
+  "words": 1289,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1289 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "webflow.com",
+  "url": "https://webflow.com/",
+  "measuredAt": "2026-12-01T10:07:20.037Z",
+  "title": "Webflow: The agentic web platform for modern businesses",
+  "words": 2779,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "2779 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "framer.com",
+  "url": "https://www.framer.com/",
+  "measuredAt": "2026-12-01T10:07:22.791Z",
+  "title": "Framer: Free website builder and AI design agent",
+  "words": 1653,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1653 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "shopify.com",
+  "url": "https://www.shopify.com/",
+  "measuredAt": "2026-12-01T10:17:29.536Z",
+  "title": "Shopify: The All-in-One Commerce Platform for Businesses - Shopify",
+  "words": 1006,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "1006 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "wordpress.org",
+  "url": "https://wordpress.org/",
+  "measuredAt": "2026-12-01T10:17:30.925Z",
+  "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org",
+  "words": 497,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": false,
+    "value": "No answer"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "497 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "ghost.org",
+  "url": "https://ghost.org/",
+  "measuredAt": "2026-12-01T10:17:33.410Z",
+  "title": "Ghost: The best open source blog & newsletter platform",
+  "words": 875,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "875 words"
+   },
+   {
+    "key": "llms",
+    "pass": false,
+    "value": "404"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "Only WebSite, WebPage, ImageObject"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "squarespace.com",
+  "url": "https://www.squarespace.com/",
+  "measuredAt": "2026-12-01T10:17:36.942Z",
+  "title": "Website Builder \u2013 Easily Create Your Own Website &mdash; Squarespace",
+  "words": 3550,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "3550 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, LocalBusiness"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "openai.com",
+  "url": "https://openai.com/",
+  "measuredAt": "2026-12-01T10:17:38.480Z",
+  "title": "OpenAI | Research & Deployment",
+  "words": 464,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "464 words"
+   },
+   {
+    "key": "llms",
+    "pass": false,
+    "value": "404"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "anthropic.com",
+  "url": "https://www.anthropic.com/",
+  "measuredAt": "2026-12-01T10:17:39.992Z",
+  "title": "Home \\ Anthropic",
+  "words": 297,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": false,
+    "value": "297 words"
+   },
+   {
+    "key": "llms",
+    "pass": false,
+    "value": "404"
+   },
+   {
+    "key": "schema",
+    "pass": false,
+    "value": "None"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ },
+ {
+  "domain": "perplexity.ai",
+  "measuredAt": "2026-12-01T10:17:41.753Z",
+  "error": "https://perplexity.ai refused our request (403). A firewall that turns away automated requests turns away most AI crawlers too."
+ },
+ {
+  "domain": "mistral.ai",
+  "url": "https://mistral.ai/",
+  "measuredAt": "2026-12-01T10:17:42.855Z",
+  "title": "Mistral | #1 in Sovereign AI: Frontier Open Models You Own",
+  "words": 806,
+  "checks": [
+   {
+    "key": "robots",
+    "pass": true,
+    "value": "AI search open"
+   },
+   {
+    "key": "index",
+    "pass": true,
+    "value": "No noindex"
+   },
+   {
+    "key": "firewall",
+    "pass": true,
+    "value": "200"
+   },
+   {
+    "key": "text",
+    "pass": true,
+    "value": "806 words"
+   },
+   {
+    "key": "llms",
+    "pass": true,
+    "value": "Found"
+   },
+   {
+    "key": "schema",
+    "pass": true,
+    "value": "Organization, Person"
+   },
+   {
+    "key": "card",
+    "pass": true,
+    "value": "Title, description, image"
+   },
+   {
+    "key": "canonical",
+    "pass": true,
+    "value": "The page itself"
+   },
+   {
+    "key": "sitemap",
+    "pass": true,
+    "value": "In robots.txt"
+   }
+  ],
+  "bots": [
+   {
+    "name": "GPTBot",
+    "owner": "OpenAI",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "OAI-SearchBot",
+    "owner": "OpenAI",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "ChatGPT-User",
+    "owner": "OpenAI",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "ClaudeBot",
+    "owner": "Anthropic",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-SearchBot",
+    "owner": "Anthropic",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Claude-User",
+    "owner": "Anthropic",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "PerplexityBot",
+    "owner": "Perplexity",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Perplexity-User",
+    "owner": "Perplexity",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Google-Extended",
+    "owner": "Google",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Applebot-Extended",
+    "owner": "Apple",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalAgent",
+    "owner": "Meta",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-WebIndexer",
+    "owner": "Meta",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Meta-ExternalFetcher",
+    "owner": "Meta",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amazonbot",
+    "owner": "Amazon",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-SearchBot",
+    "owner": "Amazon",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "Amzn-User",
+    "owner": "Amazon",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Training",
+    "owner": "Mistral",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-Index",
+    "owner": "Mistral",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "MistralAI-User",
+    "owner": "Mistral",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   },
+   {
+    "name": "CCBot",
+    "owner": "Common Crawl",
+    "purpose": "training",
+    "rule": "allowed"
+   },
+   {
+    "name": "Bytespider",
+    "owner": "ByteDance",
+    "purpose": "search",
+    "rule": "allowed"
+   },
+   {
+    "name": "DuckAssistBot",
+    "owner": "DuckDuckGo",
+    "purpose": "user_fetch",
+    "rule": "allowed"
+   }
+  ]
+ }
+]

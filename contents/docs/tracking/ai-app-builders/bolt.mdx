@@ -1,0 +1,49 @@
+---
+title: Bolt
+seoTitle: Add analytics to a Bolt.new app, cookieless
+description: Add nextanalytica to an app built with Bolt: a prompt in Bolt's chat or one line in index.html, then ask your own agent about visits and sign-ups.
+showTitle: true
+---
+
+import Prompt from "./_snippets/prompt.mdx"
+import BuilderMcp from "./_snippets/builder-mcp.mdx"
+import AfterTheTag from "./_snippets/after-the-tag.mdx"
+
+Bolt builds JavaScript apps from a chat and hosts them on a `bolt.host` address. To count your app's visits with nextanalytica, add the tag once, in `index.html` or through Bolt's chat, then publish.
+
+## How do you add nextanalytica to Bolt?
+
+<Prompt />
+
+Bolt has no project setting for code in the `<head>`. Its own docs on [adding analytics](https://support.bolt.new/cloud/hosting/analytics) say the same: paste the provider's code in Code view, or ask in chat.
+
+## Where does the line go if you edit the code?
+
+Open **Code** view. Most Bolt apps are React with Vite, and a single-page app loads from `index.html`. Put the line inside `<head>`:
+
+```html title="index.html"
+<head>
+  <!-- the rest of your head -->
+  <script async src="https://t.nextanalytica.app/t.js" data-project="na_…"></script>
+</head>
+```
+
+Editing in Code view uses no tokens. If Bolt built your app with another framework, such as Next.js or Astro, use its page: see [Add the tag](/docs/tracking/installation#where-does-the-tag-go).
+
+## Can Bolt's chat connect to nextanalytica?
+
+Bolt adds custom [MCP servers](https://support.bolt.new/integrations/mcp) with a URL and OAuth.
+
+<BuilderMcp />
+
+## What about Bolt's own analytics?
+
+Bolt counts visitors, pages and sources for apps on Bolt Hosting, on paid plans, and its numbers include bots. Keep it if you like. Add nextanalytica when you want conversions, AI assistants as their own channel and your own agent reading the numbers. See [Why not the builder's own analytics?](/docs/tracking/ai-app-builders#why-not-the-builders-own-analytics)
+
+<AfterTheTag />
+
+## Next steps
+
+- [AI app builders](/docs/tracking/ai-app-builders)
+- [React analytics](/docs/platforms/react)
+- [Custom events](/docs/tracking/custom-events)

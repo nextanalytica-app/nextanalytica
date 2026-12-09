@@ -1,0 +1,49 @@
+---
+title: OAI-SearchBot
+seoTitle: What Is OAI-SearchBot? ChatGPT Search's Crawler
+description: OAI-SearchBot is the crawler that puts your site in ChatGPT's search results. Its user agent, how it differs from GPTBot, and what blocking it costs you.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+OAI-SearchBot is OpenAI's crawler for ChatGPT search: it reads your pages so ChatGPT can show and link them in its search results. It isn't used for training; that's `GPTBot`. Blocking OAI-SearchBot takes your site out of ChatGPT's search answers, so keep it allowed if you want visitors from ChatGPT.
+
+We checked OpenAI's [bots page](https://developers.openai.com/api/docs/bots) on November 29, 2026.
+
+## What does OAI-SearchBot's user agent look like?
+
+OpenAI gives this example; the version number changes:
+
+```text
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot
+```
+
+Its requests come from the addresses OpenAI publishes at `https://openai.com/searchbot.json`.
+
+## How is it different from GPTBot?
+
+GPTBot reads for training; OAI-SearchBot reads for search. OpenAI says to use OAI-SearchBot in robots.txt to manage search opt-outs, and each setting is independent of the other. So the common choice is:
+
+```text
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+```
+
+That keeps your pages out of training and in ChatGPT search. A change to robots.txt can take about **24 hours** to apply, OpenAI says. See [GPTBot](/docs/tracking/bots/gptbot).
+
+## What happens when a person clicks a ChatGPT search result?
+
+They land on your site as a visit from ChatGPT. nextanalytica puts it in the AI assistants channel, named ChatGPT, and your agent can see which pages ChatGPT sends people to and what those visits lead to. See [Traffic from ChatGPT](/docs/tracking/chatgpt-traffic).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [ChatGPT-User](/docs/tracking/bots/chatgpt-user)
+- [GEO and AI search](/docs/learn/geo)

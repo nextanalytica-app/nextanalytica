@@ -1,0 +1,41 @@
+---
+title: Perplexity-User
+seoTitle: What Is Perplexity-User? Perplexity's Live Fetcher
+description: Perplexity-User opens a page when a person asks Perplexity about it, and generally ignores robots.txt. Its user agent, addresses and how to see it.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Perplexity-User is the bot Perplexity sends when a person asks it a question: it may open a page to answer and link to it. It doesn't crawl the web for search or collect content for training; that search crawl is `PerplexityBot`. Because a person asked, Perplexity says Perplexity-User generally ignores robots.txt.
+
+We checked Perplexity's [bots page](https://docs.perplexity.ai/guides/bots) on November 30, 2026.
+
+## What does Perplexity-User's user agent look like?
+
+Perplexity gives this example; the version number may change:
+
+```text
+Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)
+```
+
+## Does Perplexity-User follow robots.txt?
+
+Generally not: since a person requested the fetch, Perplexity says this fetcher generally ignores robots.txt rules. A `Perplexity-User` rule may not stop it. To leave Perplexity's search index, block `PerplexityBot` instead; changes can take up to **24 hours**.
+
+## How do you know it's really Perplexity?
+
+Perplexity publishes Perplexity-User's addresses at `https://www.perplexity.ai/perplexity-user.json` and advises checking both the user agent and the address. A request that says Perplexity-User from another address isn't Perplexity. nextanalytica checks each hit against that list and marks it `verified` or `unverified`.
+
+## Does a Perplexity-User fetch lead to a visit?
+
+Often it's the step before one: Perplexity links the pages it reads. When a person then clicks through, nextanalytica counts the visit in the AI assistants channel, named Perplexity, and joins it to a Perplexity-User fetch of the same page in the 30 minutes before. See [Did a fetch lead to a visit?](/docs/tracking/ai-crawlers#did-a-fetch-lead-to-a-visit).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [PerplexityBot](/docs/tracking/bots/perplexitybot)
+- [ChatGPT-User](/docs/tracking/bots/chatgpt-user)
+- [AI traffic analytics](/docs/tracking/ai-traffic)

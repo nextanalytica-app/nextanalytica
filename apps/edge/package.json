@@ -1,0 +1,37 @@
+{
+  "name": "@nextanalytica/edge",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "dev": "wrangler dev",
+    "deploy": "node ../../scripts/edge-deploy-guard.mjs ../../packages/tracker/dist && wrangler deploy",
+    "test:integration": "vitest run -c vitest.integration.config.ts"
+  },
+  "dependencies": {
+    "@nextanalytica/core": "workspace:*",
+    "@nextanalytica/tracker": "workspace:*",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@clickhouse/client": "1.25.0",
+    "@cloudflare/workers-types": "5.20261115.1",
+    "@nextanalytica/data": "workspace:*",
+    "@nextanalytica/db": "workspace:*",
+    "@nextanalytica/platform": "workspace:*",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.15.6",
+    "kafkajs": "2.2.4",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "4.168.0"
+  }
+}

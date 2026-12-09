@@ -1,0 +1,57 @@
+---
+title: nextanalytica vs Cloudflare Web Analytics
+seoTitle: Cloudflare Web Analytics vs nextanalytica
+description: Cloudflare Web Analytics counts page views with a privacy-first beacon; nextanalytica adds events, conversions, AI traffic and an MCP server for your agent.
+showTitle: true
+---
+Cloudflare Web Analytics is a privacy-first beacon that counts page views on any site, with or without Cloudflare in front of it. It doesn't support custom events or UTM tags yet, keeps full detail for 7 days and samples after that, and shows the last six months. [nextanalytica](/) is web analytics your agent reads: events, conversions and funnels, AI assistant traffic, Search Console next to your visits, and skills that check the numbers on a schedule. If your site is already on Cloudflare, they work well together: nextanalytica's Cloudflare Worker passes AI crawler hits from the edge.
+
+We checked Cloudflare's [Web Analytics docs](https://developers.cloudflare.com/web-analytics/) on November 29, 2026.
+
+## What does Cloudflare Web Analytics do?
+
+- **A JavaScript beacon** that fires on every page view, on any site, without changing DNS. Sites proxied through Cloudflare get it added on their own.
+- **No query strings** are logged, to avoid collecting sensitive data.
+- **Detail:** unsampled data for the last 7 days, then aggregated to about 10%; the dashboard and the GraphQL Analytics API sample on the fly. You can look back six months.
+- **Not yet:** custom events and UTM tags, Cloudflare's FAQ says.
+- **Agent access:** the Cloudflare API MCP server reaches the whole Cloudflare API; there's no MCP server made for Web Analytics.
+
+## What does nextanalytica add?
+
+- **Events, conversions and funnels.** Sign-ups, orders and custom events, by channel and campaign, with UTM tags.
+- **AI traffic.** ChatGPT, Claude and Perplexity visits are their own channel, joined to the page the assistant fetched before each visit and the conversions after.
+- **AI crawlers from the edge.** A Cloudflare Worker in front of your site passes AI crawler hits to nextanalytica after your site has answered, so you see which bots read which pages and whether each one is real. See [AI crawlers](/docs/tracking/ai-crawlers).
+- **Your other sources.** Search Console, GA4, Bing Webmaster Tools, ChatGPT Ads and Odoo next to your visits.
+- **An MCP server built for your agent,** and skills that report what changed.
+- **13 months** of your visits and events.
+
+## How do they compare?
+
+| | Cloudflare Web Analytics | nextanalytica |
+| --- | --- | --- |
+| Counts | Page views from a beacon | Visits, page views, events and conversions |
+| Custom events and UTM | Not yet | Yes |
+| Detail over time | Full for 7 days, then about 10%; six months back | 13 months of visits and events |
+| AI crawlers | AI Crawl Control, a separate Cloudflare product | Counted from your server or a Cloudflare Worker |
+| Other data | Cloudflare's own | Search Console, GA4, Bing Webmaster Tools, ChatGPT Ads, Odoo |
+| Agent access | The general Cloudflare API MCP server | Its own MCP server, the main way in |
+| Checks on a schedule | No | Skills and daily rules |
+
+## When is Cloudflare Web Analytics the better choice?
+
+When you want page views and nothing more, already use Cloudflare, and want analytics that needs no setup on a proxied site. For crawler control on Cloudflare, its AI Crawl Control shows which AI services access your content and lets you manage them.
+
+## When is nextanalytica the better choice?
+
+When you want to know what visits lead to, what AI assistants send you, and what changed this week, read by your agent instead of a dashboard.
+
+## Can you use both?
+
+Yes. Keep Cloudflare in front of your site, add nextanalytica's tag, and run its Worker for AI crawlers. Cloudflare keeps protecting and serving your site; nextanalytica counts what happens on it.
+
+## Next steps
+
+- [AI crawlers](/docs/tracking/ai-crawlers)
+- [Add the tag](/docs/tracking/installation)
+- [Compare all](/docs/compare)
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)

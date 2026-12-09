@@ -1,0 +1,32 @@
+# The public nextanalytica app (A, for the Shopify App Store): the same code as each shop's custom app (B).
+# The owner makes the app in the Partner dashboard, puts its Client ID here, then deploys with
+# `pnpm dlx --allow-build=esbuild @shopify/cli@latest app deploy --config public` (docs/RUNBOOK.md, Shopify app).
+client_id = "d3a2b87c9b1baa39c917767631e61e33"
+name = "nextanalytica"
+application_url = "https://dash.nextanalytica.app/shopify"
+embedded = true
+
+[access_scopes]
+scopes = "read_orders,read_customers,write_pixels,read_customer_events"
+
+[auth]
+redirect_urls = ["https://dash.nextanalytica.app/shopify"]
+
+[network_access]
+# every server the app's code on the storefront loads from or sends to (Shopify's rule, from 2026-12-08): the tag
+# (t.js, s.js) and its events (/e) on the edge; the pixel runs in the strict sandbox
+allowed_sources = ["https://t.nextanalytica.app"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "https://dash.nextanalytica.app/api/shopify/webhooks"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "https://dash.nextanalytica.app/api/shopify/webhooks"
+
+[build]
+automatically_update_urls_on_dev = false

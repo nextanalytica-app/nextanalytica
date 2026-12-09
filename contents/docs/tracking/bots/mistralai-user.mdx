@@ -1,0 +1,48 @@
+---
+title: MistralAI-User
+seoTitle: What Is MistralAI-User? Mistral's Live Fetcher
+description: MistralAI-User opens a page when a person asks Mistral's assistant about it, and isn't used for training. Its user agent, robots.txt and addresses.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+MistralAI-User is Mistral's bot for people's questions: when someone asks Mistral's assistant something, it may visit a page to answer and link to the source. Mistral says it doesn't crawl the web automatically and isn't used to collect content for AI training.
+
+We checked Mistral's [crawlers page](https://docs.mistral.ai/robots) on November 30, 2026.
+
+## What does MistralAI-User's user agent look like?
+
+Mistral gives this example:
+
+```text
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)
+```
+
+## How do you control it in robots.txt?
+
+Mistral says the `MistralAI-User` name governs which sites these requests can be made to:
+
+```text
+User-agent: MistralAI-User
+Disallow: /
+```
+
+Mistral's page doesn't say how long a change takes. Its other two names are separate settings: `MistralAI-Index` for search indexing and `MistralAI-Training` for training data. See [Mistral's crawlers](/docs/tracking/bots/mistralai).
+
+## How do you know it's really Mistral?
+
+Mistral publishes MistralAI-User's addresses at `https://mistral.ai/mistralai-user-ips.json`. nextanalytica checks each hit against that list and marks it `verified` or `unverified`.
+
+## Does a MistralAI-User fetch lead to a visit?
+
+When a person then clicks through, nextanalytica counts the visit in the AI assistants channel, named Mistral, and joins it to a MistralAI-User fetch of the same page in the 30 minutes before. See [Did a fetch lead to a visit?](/docs/tracking/ai-crawlers#did-a-fetch-lead-to-a-visit).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [Mistral's crawlers](/docs/tracking/bots/mistralai)
+- [Claude-User](/docs/tracking/bots/claude-user)
+- [AI traffic analytics](/docs/tracking/ai-traffic)

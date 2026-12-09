@@ -1,0 +1,44 @@
+---
+title: nextanalytica vs Plausible
+seoTitle: nextanalytica vs Plausible: an agent instead of a dashboard
+description: nextanalytica vs Plausible: both skip cookies by default; one gives people a clean dashboard, the other gives your agent the numbers over MCP.
+showTitle: true
+---
+Plausible is simple, privacy-friendly web analytics: one clean dashboard, no cookies, and an open-source edition you can host yourself. nextanalytica shares the privacy part, and swaps the dashboard for your agent.
+
+## What's the main difference?
+
+Who reads the numbers. Plausible is made for people to look at. nextanalytica is made for your agent (Claude, Cursor or Codex) to read over MCP, ask follow-up questions and tell you what to fix. Plausible has an MCP server of its own too: remote, with OAuth sign-in, read-only, with two tools (list your sites, query your stats). It's a way into the dashboard's numbers; ours is the main way in, with checks on a schedule and your other sources.
+
+## How do they compare?
+
+| | nextanalytica | Plausible |
+| --- | --- | --- |
+| Who reads it | Your agent, over our MCP server | People, in the dashboard; a Stats API |
+| MCP server | Ours, remote, each person signs in | Theirs, remote, OAuth, read-only, two tools |
+| Checks on a schedule | Skills your agent runs, and our daily rules | Weekly or monthly email reports, traffic spike alerts |
+| Other data | Sources: Search Console, GA4, Bing, ChatGPT Ads, Odoo | Goals, funnels and revenue from your site |
+| Cookies | None until a visitor agrees | None |
+| Self-hosting | No | Community Edition |
+
+## When is Plausible the better choice?
+
+When people on your team want one page of numbers they can glance at, or when you need to host analytics on your own servers.
+
+## When is nextanalytica the better choice?
+
+When you'd rather ask than look. Your agent reads the visits next to your sources, explains why a number moved, and skills tell you when something needs your attention instead of waiting for someone to open a report.
+
+## Can I use both?
+
+Yes. Our tag runs next to Plausible's, and each counts on its own.
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Compare all](/docs/compare)
+- [PostHog vs Plausible](/docs/compare/posthog-vs-plausible)
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)
+- [Web analytics tools](/docs/compare/web-analytics-tools)
+
+We checked Plausible's side on its own pages in November 2026: [data access](https://plausible.io/docs/data-access), [MCP](https://plausible.io/docs/mcp), [email reports](https://plausible.io/docs/email-reports) and [self-hosting](https://plausible.io/self-hosted-web-analytics).

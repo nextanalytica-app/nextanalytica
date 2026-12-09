@@ -1,0 +1,47 @@
+---
+title: Meta's crawlers
+seoTitle: Meta-ExternalAgent and Meta's AI Crawlers Explained
+description: Meta-ExternalAgent, Meta-ExternalFetcher and Meta-WebIndexer: what each of Meta's crawlers reads for, how robots.txt applies and how to see them.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Meta runs several crawlers. **Meta-ExternalAgent** reads pages for training AI models or indexing content for Meta's products; **Meta-WebIndexer** improves Meta AI's search results; **Meta-ExternalFetcher** opens a link because a person asked, and may bypass robots.txt for that reason. `facebookexternalhit` is different again: it reads a page shared on Facebook or Instagram to build its preview.
+
+We checked Meta's [web crawlers page](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers) on November 29, 2026.
+
+## What does each one do?
+
+| robots.txt name | What it's for | robots.txt |
+| --- | --- | --- |
+| `meta-externalagent` | Training AI models, or indexing content for Meta's products | Use it to opt out |
+| `meta-webindexer` | Meta AI's search results | Not stated |
+| `meta-externalfetcher` | A link a person asked Meta's AI about | May bypass it |
+| `facebookexternalhit` | Previews of links shared on Meta's apps | May bypass it for security checks |
+
+## How do you block Meta's AI training?
+
+```text
+User-agent: meta-externalagent
+Disallow: /
+```
+
+Link previews and the fetches people ask for keep working.
+
+## How do you know it's really Meta?
+
+Meta's page publishes no address list for these crawlers, so a request can't be checked against one. nextanalytica marks Meta's hits as `unknown` rather than guessing.
+
+## Does nextanalytica count them?
+
+Yes: Meta-ExternalAgent and Meta-ExternalFetcher, and Meta-WebIndexer from senders released after November 29, 2026. A visit from Meta AI counts in the AI assistants channel, named Meta AI, and is joined to a Meta-ExternalFetcher fetch of the same page in the 30 minutes before.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [ClaudeBot](/docs/tracking/bots/claudebot)
+- [AI traffic analytics](/docs/tracking/ai-traffic)

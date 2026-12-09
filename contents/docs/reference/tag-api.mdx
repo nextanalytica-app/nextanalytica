@@ -1,0 +1,140 @@
+---
+title: Tag JavaScript API
+seoTitle: Analytics tag JavaScript API: track, identify, consent
+description: The methods of window.nextanalytica and the attributes of the tag line, for events, people and consent.
+showTitle: true
+---
+The tag gives your site one object, `window.nextanalytica`, for what the tag can't see on its own: your own events, orders, who a signed-in person is and the visitor's consent. Everything else (page views, clicks, forms, scroll, errors, speed) it counts without code, so if that's all you need, you can stop reading here.
+
+The line loads `async`, so the object exists once the tag has loaded. Code that runs early should check first: `window.nextanalytica?.track("signup_completed")`. Before consent, the tag counts cookieless: events go, but nothing is kept on the device and nobody is identified. See [Cookieless counting and consent](/docs/tracking/cookieless-and-consent).
+
+## `window.nextanalytica.consent(on)`
+
+Tells the tag the visitor's answer from your cookie banner.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `on` | boolean | `true` when the visitor agreed to analytics, `false` when they said no. |
+
+```js
+window.nextanalytica.consent(true);
+```
+
+A yes starts the visitor's first-party id and lets `identify` work. A no removes everything the tag kept in the tab, on the device and in its cookie. A browser sending Global Privacy Control always counts as no.
+
+## `window.nextanalytica.track(name, props, value)`
+
+Sends one of your own events, such as a sign-up or a demo request.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `name` | string | The event's name, at most **60** characters. Use `snake_case`: `signup_started`. |
+| `props` | object | Optional. At most **10** properties; keys up to 40 characters, values up to 100. |
+| `value` | `{ value, currency }` | Optional. What the event is worth, with a three-letter currency (`EUR`). |
+
+```js
+window.nextanalytica.track("demo_requested", { plan: "team" }, { value: 50, currency: "EUR" });
+```
+
+Works before consent. Never put an email, a name or other personal details in `props`.
+
+## `window.nextanalytica.order(order)`
+
+Records a purchase, so revenue ties to the visit it came from.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `ref` | string | Your order's reference, at most **100** characters, so a repeated call counts once. |
+| `value` | number | The order's total. |
+| `currency` | string | Three capitals: `EUR`, `USD`. |
+
+```js
+window.nextanalytica.order({ ref: "A-10492", value: 129.9, currency: "EUR" });
+```
+
+## `window.nextanalytica.identify(userId, props)`
+
+Names a signed-in person, so their visits on any device make one profile.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `userId` | string | Your own id for the person, never an email. |
+| `props` | object | Optional. At most **20** properties, such as `plan` or `company`. |
+
+```js
+window.nextanalytica.identify("u_4821", { plan: "team" });
+```
+
+Does nothing without consent. Call it where people sign in, and on page loads while they are signed in.
+
+## `window.nextanalytica.group(type, key, props)`
+
+Puts the person in a group, such as their company or workspace.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `type` | string | The kind of group: `company`. |
+| `key` | string | The group's id: `acme`. |
+| `props` | object | Optional. At most **20** properties of the group. |
+
+```js
+window.nextanalytica.group("company", "acme", { seats: 12 });
+```
+
+Does nothing without consent.
+
+## `window.nextanalytica.setPersonProperties(props)`
+
+Updates properties of the identified person without sending an event.
+
+```js
+window.nextanalytica.setPersonProperties({ plan: "business" });
+```
+
+At most **20** properties. Does nothing without consent.
+
+## `window.nextanalytica.reset()`
+
+Forgets who the person is, on sign-out, so the next person on the same browser starts fresh.
+
+```js
+window.nextanalytica.reset();
+```
+
+## Attributes of the tag line
+
+The tag line carries its settings as attributes. Most projects need only `data-project`.
+
+```html title="index.html"
+<script async src="https://t.nextanalytica.app/t.js" data-project="na_…"></script>
+```
+
+| Attribute | Values | What it does |
+| --- | --- | --- |
+| `data-project` | Your project key | Required. Which project the visits belong to. Copy the whole line from the app or from your agent's `get_tag`. |
+| `data-consent` | `granted` | The page already has the visitor's consent when it loads. |
+| `data-cookieless` | `off` | Wait for consent before sending anything, instead of counting cookieless. |
+| `data-vitals` | `all` | Measure page speed on every page view, not one in ten. |
+| `data-domains` | Your other domains, comma-separated | After consent, links to them carry the visitor. See [Subdomains, domains and Safari](/docs/tracking/cross-domain). |
+| `data-release` | A label, up to 80 characters | The app's release, such as the commit it was built from. Letters, digits and `. _ : + / @ -`, not starting with `marker:`; any other label is dropped. Your agent's `check_release` compares releases. See [Check your work](/docs/model-context-protocol/check-your-work). |
+
+## Files the tag loads
+
+The line loads one file, `t.js`. It counts page views, clicks, forms, scroll and errors, and it sends the first page view as soon as it runs, without waiting for your project's settings. Two more files load only when a page needs them:
+
+| File | Loads when | What it does |
+| --- | --- | --- |
+| `x.js` | A page wants click conversions without code, the banner's consent, Web Vitals or the events your `dataLayer` already holds | Those four. |
+| `v.js` | You switched on vendor tags in Settings | The standard tags of those vendors, from `l.nextanalytica.app`. |
+
+Both load from `/a/<hash>.js`, a copy named by the first 32 characters of its SHA-384, with an `integrity` attribute that `t.js` carries. A file can't change under a name it was published with.
+
+The files are served compressed, with Brotli or gzip, whichever your visitor's browser takes, and every build checks them against a size budget. The `integrity` check runs on the decoded file, so it's the same value whichever encoding your visitor's browser takes.
+
+To pin `t.js` yourself, take its path and SHA-384 from `https://t.nextanalytica.app/manifest.json`. The manifest lists each file's path, `integrity`, size and compressed sizes.
+
+```html title="index.html"
+<script async src="https://t.nextanalytica.app/a/<hash>.js" integrity="sha384-…" crossorigin="anonymous" data-project="na_…"></script>
+```
+
+A pinned copy never changes, so you update the line yourself when you want a newer tag.

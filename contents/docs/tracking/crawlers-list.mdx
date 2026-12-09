@@ -1,0 +1,81 @@
+---
+title: Web crawlers list
+seoTitle: Web Crawlers List: Search, SEO, Link Preview and Uptime Bots
+description: The bots most websites get besides AI crawlers: search engines, SEO tools, link previews and uptime monitors. Who runs each and whether it follows robots.txt.
+showTitle: true
+---
+Besides AI crawlers, most websites get the same few kinds of bots: **search engines** indexing pages, **SEO tools** mapping links, **link previews** building a card when someone shares your address, and **uptime monitors** checking your site answers. The tables below name each one as it appears in robots.txt or your logs, who runs it and whether it follows robots.txt, from the owners' own pages.
+
+For the bots AI companies send, see the [AI crawlers list](/docs/tracking/ai-crawlers-list).
+
+We checked each owner's page on November 30, 2026. **robots.txt** is what the owner's page says about following it ("Not stated" when it doesn't say).
+
+## Which crawlers index pages for search?
+
+| Bot | Owner and purpose | robots.txt |
+| --- | --- | --- |
+| [`Googlebot`](/docs/tracking/bots/googlebot) | Google: Google Search | Yes |
+| [`Bingbot`](/docs/tracking/bots/bingbot) | Microsoft: Bing search | Yes, with `Crawl-delay` |
+| [`YandexBot`](/docs/tracking/bots/yandexbot) | Yandex: Yandex search | Yes |
+| [`Baiduspider`](/docs/tracking/bots/baiduspider) | Baidu: Baidu Search | Yes |
+| [`DuckDuckBot`](/docs/tracking/bots/duckduckbot) | DuckDuckGo: its search results | Yes |
+
+## Which other Google crawlers might you see?
+
+| Bot | What it's for | robots.txt |
+| --- | --- | --- |
+| [`GoogleOther`](/docs/tracking/bots/googleother) | One-off crawls by Google's product teams, not Search | Yes |
+| [`Google-InspectionTool`](/docs/tracking/bots/google-inspectiontool) | Search Console's URL inspection and the Rich Results Test | Yes |
+| [`AdsBot-Google`](/docs/tracking/bots/adsbot-google) | Checking Google Ads landing pages | Only rules that name it |
+
+## Which SEO tools crawl your site?
+
+| Bot | Owner and purpose | robots.txt |
+| --- | --- | --- |
+| [`AhrefsBot`](/docs/tracking/bots/ahrefsbot) | Ahrefs: its link index and Yep search; renders JavaScript | Yes, with `Crawl-delay` |
+| [`SemrushBot`](/docs/tracking/bots/semrushbot) | Semrush: Backlink Analytics, plus nine more tokens | Yes, with `Crawl-delay` up to 10 s |
+| [`MJ12bot`](/docs/tracking/bots/mj12bot) | Majestic: its map of links | Yes, with `Crawl-delay` up to 20 s |
+| [`DotBot`](/docs/tracking/bots/dotbot) | Moz: the Moz Link Index | Yes, with `Crawl-delay` |
+| [`rogerbot`](/docs/tracking/bots/rogerbot) | Moz: Moz Pro site audits | Yes, with `Crawl-delay` |
+| [`DataForSeoBot`](/docs/tracking/bots/dataforseobot) | DataForSEO: its backlink database | Yes, with `Crawl-delay` |
+| [`SiteCheckerBotCrawler`](/docs/tracking/bots/sitecheckerbotcrawler) | Sitechecker: audits and monitoring of sites its users add | Not stated; its help gives a rule to block it |
+
+## Which bots build link previews?
+
+These come the moment someone shares your address, to read its title, description and image.
+
+| Bot | Where the link was shared | robots.txt |
+| --- | --- | --- |
+| [`facebookexternalhit`](/docs/tracking/bots/facebookexternalhit) | Facebook, Instagram or Messenger | Mostly; may skip it for security checks |
+| [`Twitterbot`](/docs/tracking/bots/twitterbot) | X | Yes |
+| [`Slackbot-LinkExpanding`](/docs/tracking/bots/slackbot) | Slack | No |
+| [`Discordbot`](/docs/tracking/bots/discordbot) | Discord | Not stated |
+
+## Which uptime monitors check your site?
+
+Monitors request only the addresses their customers set up, so robots.txt doesn't apply to them.
+
+| Bot | Owner | What it checks |
+| --- | --- | --- |
+| [`UptimeRobot`](/docs/tracking/bots/uptimerobot) | UptimeRobot | Whether your site answers |
+| [`Pingdom`](/docs/tracking/bots/pingdom) | SolarWinds | Uptime; its Page Speed and Transaction checks run in Chrome |
+
+## Do these bots count as visits?
+
+Not in nextanalytica. Most of them never run your analytics tag. The ones that render pages, such as Googlebot, AhrefsBot and Pingdom's Chrome checks, can, so nextanalytica checks every hit at its edge. It recognizes the bots above and over 60 more by their user agent, and stores their hits apart under the bot's name, so no report counts them as visits. Bots that hide their name are caught by the network they come from or by the browser's automation flag. See [Bot traffic](/docs/learn/bot-traffic).
+
+The bots nextanalytica names, besides the AI crawlers:
+
+- **Search engines:** Googlebot, Google-InspectionTool, GoogleOther, Storebot-Google, AdsBot-Google, Mediapartners-Google, APIs-Google, FeedFetcher-Google, Google-Read-Aloud, Bingbot, BingPreview, msnbot, adidxbot, YandexBot, DuckDuckBot, Baiduspider, Sogou, Exabot, SeznamBot, Qwant, Internet Archive, Yahoo Slurp, MojeekBot, coccocbot, Naver Yeti and Daum.
+- **SEO and marketing tools:** AhrefsBot, SemrushBot, MJ12bot, DotBot, rogerbot, BLEXBot, DataForSeoBot, SiteCheckerBotCrawler, serpstatbot, SEOkicks, Screaming Frog, Sitebulb, Barkrowler, Seekport, ZoominfoBot, linkdexbot, MegaIndex and Mail.RU_Bot.
+- **Link previews:** Facebook, Twitterbot, LinkedInBot, Slackbot, Discordbot, TelegramBot, WhatsApp, Pinterestbot, redditbot, Embedly, Iframely, Skype and vkShare.
+- **Monitors and speed tests:** UptimeRobot, Pingdom, StatusCake, Site24x7, GTmetrix, Lighthouse, PageSpeed Insights, Datadog Synthetics, New Relic, Uptime Kuma, Better Uptime, Checkly, HetrixTools and Nagios.
+- **HTTP libraries and tools:** curl, Wget, Python, Go, Java, Node, Perl, PHP and Ruby HTTP clients, Scrapy, HTTrack, Colly, Postman and Insomnia.
+
+Anything else that calls itself a bot, crawler, spider or scraper is counted as "Other bot".
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [Bot traffic](/docs/learn/bot-traffic)
+- [AI crawlers](/docs/tracking/ai-crawlers)

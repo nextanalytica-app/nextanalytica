@@ -1,0 +1,35 @@
+---
+title: DuckAssistBot
+seoTitle: What Is DuckAssistBot? DuckDuckGo's AI Answer Crawler
+description: DuckAssistBot reads pages in real time for DuckDuckGo's AI-assisted answers, and isn't used for training. How to opt out and how to verify it.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+DuckAssistBot is DuckDuckGo's crawler for its AI-assisted answers: it reads pages in real time when an answer needs them. DuckDuckGo says the data isn't used to train AI models in any way. You can opt out in robots.txt; the change takes effect after **72 hours**, and opting out doesn't affect your organic rankings in DuckDuckGo.
+
+We checked DuckDuckGo's [DuckAssistBot page](https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot) on November 29, 2026.
+
+## How do you opt out?
+
+```text
+User-agent: DuckAssistBot
+Disallow: /
+```
+
+## How do you know it's really DuckDuckGo?
+
+Its user agent contains `DuckAssistBot`, and DuckDuckGo publishes its addresses at `https://duckduckgo.com/duckassistbot.json`. nextanalytica checks each hit against that list and marks fakes as `unverified`.
+
+## Does it lead to visits?
+
+nextanalytica counts DuckAssistBot's fetches and shows which pages it reads most, but doesn't join them to the visits after them. See [What does the chain leave out?](/docs/tracking/ai-crawlers#what-does-the-chain-leave-out).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [PerplexityBot](/docs/tracking/bots/perplexitybot)
+- [ChatGPT-User](/docs/tracking/bots/chatgpt-user)

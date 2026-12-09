@@ -1,0 +1,44 @@
+---
+title: ChatGPT-User
+seoTitle: What Is ChatGPT-User? When ChatGPT Opens Your Page
+description: ChatGPT-User is the bot ChatGPT sends when a person asks about a page. Its user agent, why robots.txt may not apply, and how it ties to the visits after it.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+ChatGPT-User is the user agent ChatGPT uses when it opens a page because a person asked: to read a link they pasted, check a fact or answer a question about your site. It doesn't crawl the web on its own, and isn't used for training. Because a person started the request, OpenAI says robots.txt rules may not apply to it. Of all AI bots, it's the one closest to a real visitor: someone was asking about your page right then.
+
+We checked OpenAI's [bots page](https://developers.openai.com/api/docs/bots) on November 29, 2026.
+
+## What does ChatGPT-User's user agent look like?
+
+```text
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot
+```
+
+Its requests come from the addresses OpenAI publishes at `https://openai.com/chatgpt-user.json`.
+
+## Can you block ChatGPT-User?
+
+You can name it in robots.txt, but OpenAI says the rules may not apply, because a person asked for the page. Blocking it also means ChatGPT answers about your page without reading it. It's usually better to leave it alone and watch what it reads.
+
+## Does a ChatGPT-User fetch lead to a visit?
+
+Often the person reads ChatGPT's answer and stops. Sometimes they click through. nextanalytica joins the two: when ChatGPT-User fetched the page a visit from ChatGPT entered on, in the **30 minutes** before it, the visit gets the level `fetched_page`, with its conversions and orders. Your agent can answer:
+
+- "Which pages did ChatGPT read because a person asked, this month?"
+- "How many ChatGPT visits followed a fetch of the same page, and did they convert?"
+
+> **Note:** A level shows a visit that followed a fetch in time, not proof the answer caused it. Most fetches lead to no visit.
+
+See [Did a fetch lead to a visit?](/docs/tracking/ai-crawlers#did-a-fetch-lead-to-a-visit).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [OAI-SearchBot](/docs/tracking/bots/oai-searchbot)
+- [Traffic from ChatGPT](/docs/tracking/chatgpt-traffic)

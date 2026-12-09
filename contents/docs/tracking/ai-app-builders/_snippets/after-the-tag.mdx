@@ -1,0 +1,27 @@
+## How do you check it works?
+
+Publish the app and open it once in your browser. Within about a minute, **Site** shows the domain as live. If your agent is connected, ask it "Check my nextanalytica setup": `check_setup` lists the hosts that sent something and what to do next.
+
+## How do you count sign-ups and other actions?
+
+The tag counts visits and pages on its own. Actions only your app knows about, such as a sign-up, need one line where they happen. Ask the builder's chat to add it after the sign-up succeeds:
+
+```js
+window.nextanalytica?.track("signup_completed", { plan: "team" });
+```
+
+Then tell your agent which events count as conversions, and it reads conversion rates by channel and page. See [Custom events](/docs/tracking/custom-events).
+
+## Do you need a cookie banner?
+
+Not for the tag. It counts without cookies until a visitor agrees, so people who never answer a banner are still counted. If your app has a banner, pass the answer with `window.nextanalytica?.consent(true)` or `consent(false)`. See [Cookieless counting and consent](/docs/tracking/cookieless-and-consent).
+
+## What can you ask your agent?
+
+Connect your own agent (Claude, Cursor, Codex) to nextanalytica once, and ask in plain words:
+
+- "How many people visited the app this week, and from where?"
+- "Which channel brings sign-ups?"
+- "I deployed a new version. Did I break anything?"
+
+See [Your agent](/docs/model-context-protocol) to connect it.

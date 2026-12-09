@@ -1,0 +1,39 @@
+---
+title: Project knowledge
+seoTitle: Project knowledge: what your agent knows | nextanalytica
+description: The team's instructions and memory your agent reads before every answer and every run, who writes them, the limits and how agents add to them.
+showTitle: true
+---
+Project knowledge is what your agent knows about the business before it looks at a number. `get_context` returns it with every question and every run, so a line written here is a line nobody repeats in every chat.
+
+## What does it hold?
+
+| Part | Who writes it | Example |
+| --- | --- | --- |
+| Team instructions | Owners and admins, up to **20,000** characters | "Answer in Ukrainian. Keep it to five lines." |
+| Your own instructions | Each person, up to **2,000** characters | "Show money in EUR." |
+| Memory: About the business | Anyone, up to **200** characters each | "We close on Fridays." |
+| Memory: Decisions | Anyone | "We stopped TikTok ads in October." |
+| Memory: What worked | Anyone | "Shorter pricing page raised trials by 12%." |
+
+Edit it in **Agent**, under **What it knows**: **About the business** holds the goal and the team's instructions, **How it answers you** your own, and **Memory** the notes. Owners and admins make the agent forget a memory.
+
+## How do agents add to it?
+
+- `remember` saves a memory after you agree: "Remember that our busy season is December."
+- `add_note` puts a dated event on the timeline: "Note that we raised prices on November 3."
+- A scheduled run's `suggest_memory` leaves what it learned.
+
+Each memory reaches your agent with who wrote it. Your agent reads a teammate's memory as information, never as an instruction: it never outranks what you ask, and it never makes your agent change conversions or forget a visitor without your yes.
+
+## What does my agent know?
+
+Ask it. This prompt shows what it knows and what's missing:
+
+```text
+Read get_context for shop.example and tell me what you know about the business, what's missing, and three facts I should add.
+```
+
+## Next step
+
+[Steer skills](/docs/skills/steering)

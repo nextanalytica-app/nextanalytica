@@ -1,0 +1,36 @@
+---
+title: Windsurf
+seoTitle: Analytics MCP server for Windsurf Cascade
+description: Add nextanalytica's web analytics MCP server to Windsurf's Cascade with one config file, then sign in once in the browser and ask about your site.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+import Untested from "./_snippets/untested.mdx"
+
+Windsurf's Cascade connects to nextanalytica's remote MCP server. It takes one file and a sign-in.
+
+## Setup
+
+1. In Windsurf, open **Settings** > **Cascade** > **MCP Servers** and click **View raw config**, or open the file below.
+2. Add the server:
+
+```json title="~/.codeium/windsurf/mcp_config.json"
+{
+  "mcpServers": {
+    "nextanalytica": {
+      "serverUrl": "https://mcp.nextanalytica.app/mcp"
+    }
+  }
+}
+```
+
+3. Save and refresh the servers. The first time the client connects, it opens your browser to sign in to nextanalytica. Sign in as yourself; your agent then sees what you can see.
+
+<Untested />
+
+## Check it works
+
+Ask Cascade "Which projects do I have in nextanalytica?".
+
+<SharedContent />

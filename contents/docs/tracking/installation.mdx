@@ -1,0 +1,100 @@
+---
+title: Add the tag
+seoTitle: Add an analytics tag to Next.js, Nuxt, GTM or WordPress
+description: Put one script line in the head of every page. Where it goes in plain HTML, site builders and each framework.
+showTitle: true
+---
+The tag is one script line that counts your site's visits. Get it right once, in the shared layout, and every page is counted. Every project has its own line; copy it from **Site**, or let your agent take it from `get_tag`.
+
+```html title="index.html"
+<script async src="https://t.nextanalytica.app/t.js" data-project="na_…"></script>
+```
+
+`na_…` is your project's key. Never make one up: a line written from memory counts nothing.
+
+> **Tip:** Connected agents add the tag for you: ask "Add nextanalytica to my site". It calls `get_tag`, shows you the change and asks before committing.
+
+## Where does the tag go?
+
+Put the line in the `<head>` of every page, once, in the layout every page shares.
+
+| Your site | Where |
+| --- | --- |
+| Plain HTML | The `<head>` of every page, or of the shared template. |
+| WordPress and WooCommerce | The [nextanalytica plugin](/docs/tracking/wordpress): **Connect nextanalytica** in its settings. |
+| [Webflow](/docs/platforms/webflow), [Framer](/docs/platforms/framer), [Shopify](/docs/platforms/shopify), Wix, Squarespace | The site's custom code for the head of every page. |
+| [Google Tag Manager](/docs/platforms/gtm) | A Custom HTML tag with the line, triggered on All Pages. |
+| [Lovable, Bolt, v0 or Replit](/docs/tracking/ai-app-builders) | Ask the builder's chat to add the line to the root layout. |
+| [Next.js](/docs/platforms/nextjs) (App Router) | `app/layout.tsx`, with `next/script`, inside `<body>`. |
+| Next.js (Pages Router) | `pages/_app.tsx`, with `next/script`. |
+| [React](/docs/platforms/react), [Vue](/docs/platforms/vue) or Svelte with Vite | `index.html`, inside `<head>`. |
+| [Nuxt](/docs/platforms/nuxt) | `nuxt.config.ts`, in `app.head.script`. |
+| [SvelteKit](/docs/platforms/svelte) | `src/app.html`, inside `<head>`. |
+| [Astro](/docs/platforms/astro) | The shared layout's `<head>`, with `is:inline`. |
+| [Remix](/docs/platforms/remix) and [React Router](/docs/platforms/react-router) | `app/root.tsx`, inside `<head>`. |
+
+For Next.js:
+
+```tsx title="app/layout.tsx"
+import Script from "next/script";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Script src="https://t.nextanalytica.app/t.js" data-project="na_…" strategy="afterInteractive" />
+      </body>
+    </html>
+  );
+}
+```
+
+For Nuxt:
+
+```ts title="nuxt.config.ts"
+export default defineNuxtConfig({
+  app: { head: { script: [{ src: "https://t.nextanalytica.app/t.js", async: true, "data-project": "na_…" }] } },
+});
+```
+
+Single-page navigation is counted on its own, and the same line works on your subdomains.
+
+Each platform has its own page, with events, consent and AI crawlers too: [Angular](/docs/platforms/angular), [Gatsby](/docs/platforms/gatsby), [TanStack Start](/docs/platforms/tanstack), [Docusaurus](/docs/platforms/docusaurus), [Bubble](/docs/platforms/bubble) and the ones linked above.
+
+## Can one command set it all up?
+
+In a JavaScript app, yes. Run the wizard in the app's folder:
+
+```bash
+npx -y @nextanalytica/wizard@latest
+```
+
+It does four things, in order:
+
+1. Opens your browser to sign in. A new email gets an account.
+2. Makes a project named after your app, or lets you pick one you have.
+3. Shows the change to one file, and on your yes writes it and installs `@nextanalytica/tag`.
+4. Connects the agents it finds on your computer, asking before each: Claude Code, Codex, VS Code and Cursor.
+
+It knows Next.js, React, Remix and React Router, Vue, Nuxt, SvelteKit, Astro and Gatsby. For another framework it prints the line to add by hand. For another agent it prints the address to add: see [your agent's page](/docs/model-context-protocol).
+
+> **Note:** The wizard keeps your sign-in in memory only and ends it as soon as it has your project's key. It writes no key to your agent's settings: each agent signs in by itself.
+
+No browser on that computer? Open the address the wizard prints on another one. After **Allow**, that browser lands on a page that can't load: copy the page's address and paste it into the terminal.
+
+Already have a project key? Pass it, and the wizard only adds the tag:
+
+```bash
+npx -y @nextanalytica/wizard@latest na_…
+```
+
+## How do you check it works?
+
+Click **Check again** in **Site**. It opens your site; one visit with the tag proves the site is yours, and the domain turns live within about a minute. Visits are kept from then on, not before.
+
+## Next steps
+
+- [What the tag collects](/docs/tracking)
+- [Cookieless counting and consent](/docs/tracking/cookieless-and-consent)
+- [Custom events](/docs/tracking/custom-events)

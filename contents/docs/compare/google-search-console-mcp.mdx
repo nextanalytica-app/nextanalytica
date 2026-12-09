@@ -1,0 +1,74 @@
+---
+title: Google Search Console MCP
+seoTitle: Google Search Console MCP: Open-Source Servers vs Hosted
+description: Read Search Console in Claude or Cursor: the open-source GSC MCP servers compared with a hosted MCP that reads Search Console next to your visits.
+showTitle: true
+---
+A Google Search Console MCP server lets your agent read your site's Google searches: clicks, impressions, click-through rate and position by query and page. Google doesn't publish one. The popular choices are open-source servers you run on your computer, such as `mcp-gsc` and `mcp-server-gsc`, with your own Google Cloud credentials. [nextanalytica](/) is hosted: you connect Search Console once, and your agent reads it next to your visits, AI traffic and GA4, with 16 months of history kept after Google drops it.
+
+We checked each server on its own page on November 29, 2026.
+
+## What do the open-source servers do?
+
+| | mcp-gsc | mcp-server-gsc |
+| --- | --- | --- |
+| Runs on | Python 3.11+, launched with `uvx` | Node.js 18+, launched with `npx` |
+| Sign-in | Your own Google OAuth client file, or a service account | Your own Google OAuth client, or a service account |
+| Tools | Search analytics, period comparisons, URL inspection, indexing checks, sitemaps | Search analytics, quick wins, traffic drops, content decay, cannibalization, URL inspection, sitemaps |
+| Writes | Sitemaps; adding or deleting sites when you allow it | Sitemaps and sites when you allow it |
+| Remote option | A Dockerfile, to host it yourself | A Cloudflare Worker you deploy |
+
+Both start read-only. To set either up, you create an OAuth client or a service account in a Google Cloud project, enable the Search Console API, put the credentials on your computer and add a command to your agent. Each person on your team does the same.
+
+Their strength is depth in Search Console itself: URL inspection, indexing checks and sitemap management, which nextanalytica doesn't do.
+
+## How does nextanalytica read Search Console?
+
+Connect Search Console in nextanalytica with your Google account, and it syncs on its own:
+
+- **What:** clicks, impressions and position by day, page, query, device and country.
+- **How often:** every hour, reading the last 30 days again, because Google fills in the newest days late.
+- **How far back:** all 16 months Google keeps, imported when you connect, and kept while the project exists, so a year-over-year comparison keeps working after Google drops the old days.
+- **Access:** one read-only permission.
+
+Your agent asks with `seo_queries` and `seo_pages`, and reads the answers next to your visits, conversions, GA4 and AI traffic. See [Google Search Console](/docs/sources/gsc).
+
+## Which queries almost reach page one?
+
+This is the question most people connect Search Console for. Ask your agent:
+
+- "Which Google searches almost reach page one?" It returns queries in positions 8 to 15 with their impressions.
+- "Which pages rank in Google but get few clicks?"
+- "Did the pages that gained impressions also get more visits and sign-ups?"
+
+The last one needs your own visits next to Search Console, which is what a hosted source gives you.
+
+## How do they compare?
+
+| | Open-source GSC servers | nextanalytica |
+| --- | --- | --- |
+| Setup | A Google Cloud project, credentials and a runtime on each computer | Connect Search Console once; add one MCP address |
+| History | What Google keeps, 16 months | 16 months imported, then kept |
+| Next to | Search Console only | Your visits, conversions, GA4, Bing Webmaster Tools, AI traffic |
+| URL inspection and sitemaps | Yes | No |
+| Team | Each person sets it up | Everyone signs in to the same project |
+| Checks on a schedule | No | Skills that report what changed |
+
+## Which should you choose?
+
+Choose an open-source server when you need URL inspection, indexing checks or sitemap management, or want Search Console alone on your own computer. Choose nextanalytica when you want search next to what happens on your site, for a whole team, without credentials to manage. You can use both.
+
+This command adds nextanalytica to Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+## Next steps
+
+- [Google Search Console](/docs/sources/gsc)
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)
+- [Remote vs local MCP servers](/docs/model-context-protocol/remote-vs-local)
+- [Google Analytics MCP server](/docs/compare/google-analytics-mcp)
+
+We checked [mcp-gsc](https://github.com/AminForou/mcp-gsc) and [mcp-server-gsc](https://github.com/ahonn/mcp-server-gsc) on GitHub.

@@ -1,0 +1,37 @@
+---
+title: Google-InspectionTool
+seoTitle: What Is Google-InspectionTool? Search Console's Fetcher
+description: Google-InspectionTool fetches your page for Search Console's URL inspection and the Rich Results Test. Its user agents, robots.txt tokens and how to verify it.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Google-InspectionTool is the crawler behind Google's Search testing tools, such as URL inspection in Search Console and the Rich Results Test. It comes when you, or someone else, runs one of those tests on a page. Google says rules for it have no effect on Google Search or other products.
+
+We checked Google's [common crawlers page](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) on November 30, 2026.
+
+## What does Google-InspectionTool's user agent look like?
+
+Google gives a desktop and a mobile string. `W.X.Y.Z` stands for the current Chrome version:
+
+```text
+Mozilla/5.0 (compatible; Google-InspectionTool/1.0)
+Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0)
+```
+
+## Does Google-InspectionTool follow robots.txt?
+
+Yes. It answers to two tokens, `Google-InspectionTool` and `Googlebot`, so a `Googlebot` group applies to it unless you write a group for `Google-InspectionTool` itself. Blocking it breaks Search Console's live tests for your pages. Google doesn't support `Crawl-delay`.
+
+## How do you know it's really Google?
+
+Its address resolves to a name ending in `googlebot.com`, and that name resolves back to the same address. Google also lists the addresses at `https://developers.google.com/static/crawling/ipranges/common-crawlers.json`. See Google's [verification page](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests).
+
+<SeeCrawler />
+
+## Next steps
+
+- [Googlebot](/docs/tracking/bots/googlebot)
+- [Search Console](/docs/sources/gsc)
+- [Web crawlers list](/docs/tracking/crawlers-list)

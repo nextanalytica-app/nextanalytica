@@ -1,0 +1,89 @@
+# The edge collector. The owner sets two values: the KV namespace's id and the Kafka REST endpoint.
+name = "nextanalytica-edge"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+# The Worker answers on t.nextanalytica.app, a Workers custom domain (nextanalytica.app is a zone on our Cloudflare
+# account, so the deploy makes the DNS record and the certificate itself). Every tag line the product hands out names
+# this host. l.nextanalytica.app serves the same files for the vendor loader (v.js, Settings → Tags): t.js loads it from
+# there, so a block list that catches the loader leaves the tag's own counting on t. alone.
+routes = [{ pattern = "t.nextanalytica.app", custom_domain = true }, { pattern = "l.nextanalytica.app", custom_domain = true }]
+# No workers.dev address: nothing calls it (the API's EDGE_ADMIN_URL is https://${TAG_HOST}), and it would be a second
+# public host for the collector and the admin doors.
+workers_dev = false
+
+# Deployed only by .github/workflows/edge-release.yml from an edge-v* tag, whose push is the owner's approval; `pnpm deploy`
+# here refuses outside it (scripts/edge-deploy-guard.mjs). dist carries the aliases (/t.js, /x.js, 5 min cache),
+# immutable copies (/a/<hash>.js, a year; build.mjs), their Brotli and gzip copies (z/, build.mjs), manifest.json (public:
+# pinned URLs and SRI values) and `_headers` (read by Cloudflare, not served), the last two written by
+# packages/tracker/release.mjs. The tracker's paths reach the Worker first (src/assets.ts): it sends the z/ copy the
+# browser takes, encoded as it is, with the cache and CORS headers itself (`_headers` doesn't apply to a Worker's
+# answer), and answers /z/* asked directly with a 404. Everything else in dist (manifest.json) is served as a plain asset.
+[assets]
+directory = "../../packages/tracker/dist"
+binding = "ASSETS"
+run_worker_first = ["/t.js", "/x.js", "/v.js", "/s.js", "/a/*", "/z/*"]
+
+# The project keys' namespace (`npx wrangler kv namespace create nextanalytica-keys`).
+[[kv_namespaces]]
+binding = "KEYS"
+id = "760e5c72f69349a886de94c93c06560c"
+
+# Each project key's share of batches: 3,000 per 10 seconds per key in each Cloudflare location (the limiter counts per
+# location). One key carries all of a project's visitors, so this is a ceiling for floods, not for traffic.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 3000, period = 10 }
+
+# Buckets per sending address, counted before the key's share, so junk can't use up a project's room and one machine
+# can't crowd it out. The address is never sent: the bucket's name is a hash keyed by the day's salt (IPv6 by its /64).
+# One address across every project (a carrier's NAT holds many real people):
+[[ratelimits]]
+name = "IP_LIMITER"
+namespace_id = "1002"
+simple = { limit = 1000, period = 10 }
+
+# One address at one project: a tenth of the key's share, so it takes ten addresses to crowd a project out.
+[[ratelimits]]
+name = "KEY_IP_LIMITER"
+namespace_id = "1003"
+simple = { limit = 300, period = 10 }
+
+# Cloudflare Email Service's send binding: the App API's mail goes out through `POST /_admin/mail` (src/admin.ts), from
+# MAIL_FROM below. The sender's domain is onboarded to Email Sending first (dashboard, Email Service); Workers Paid.
+[[send_email]]
+name = "EMAIL"
+
+# The operator's block lists, set without a code deploy: `npx wrangler secret put BLOCKED_NETS` (cut networks as the
+# edge logs them: 203.0.113.0, 2001:db8:85a3::) and `BLOCKED_KEYS` (project keys), comma-separated.
+
+[vars]
+KAFKA_REST_URL = "https://events.nextanalytica.app"
+# The US region's Kafka REST proxy; until it's set, US projects' batches are dropped and reported, never sent to the EU.
+# KAFKA_REST_URL_US = "https://events-us.nextanalytica.app"
+TOPIC = "events"
+# Where the edge reports a tag seen on a site (the domain's proof); VERIFY_TOKEN is a secret, the App API's EDGE_VERIFY_TOKEN.
+VERIFY_URL = "https://dash.nextanalytica.app/api/edge/verify"
+# KAFKA_REST_AUTH (and KAFKA_REST_AUTH_US) are secrets: `wrangler secret put KAFKA_REST_AUTH`
+# The sender of the App API's mail (`POST /_admin/mail`); its domain is the one onboarded to Email Sending.
+MAIL_FROM = "nextanalytica <hello@nextanalytica.app>"
+# ADMIN_TOKEN is a secret: `wrangler secret put ADMIN_TOKEN`, the same value as the App API's EDGE_ADMIN_TOKEN. Without
+# it `/_admin/keys` and `/_admin/mail` answer 404.
+
+# Workers Logs (errors and our JSON lines, kept by Cloudflare; free within the plan's allowance).
+[observability]
+enabled = true
+
+# The durable buffer between the edge and Kafka (Cloudflare Queues, Workers Paid). Uncomment after
+# `npx wrangler queues create nextanalytica-events` and `... create nextanalytica-events-dlq`; without it the Worker
+# sends inline.
+# [[queues.producers]]
+# binding = "EVENTS"
+# queue = "nextanalytica-events"
+# [[queues.consumers]]
+# queue = "nextanalytica-events"
+# max_batch_size = 100
+# max_batch_timeout = 5
+# max_retries = 10
+# dead_letter_queue = "nextanalytica-events-dlq"
+# The error tracker: `npx wrangler secret put SENTRY_DSN` (Sentry or GlitchTip); none means only Workers Logs.

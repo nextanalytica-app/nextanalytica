@@ -1,0 +1,20 @@
+type = "web_pixel_extension"
+name = "nextanalytica-checkout"
+runtime_context = "strict"
+uid = "041615a3-9068-944e-2ed0-37f4feae3bdd3489b617"
+
+# analytics only: Shopify runs the pixel only where the visitor's analytics consent allows it
+[customer_privacy]
+analytics = true
+marketing = false
+preferences = false
+sale_of_data = "disabled"
+
+[settings]
+type = "object"
+
+[settings.fields.projectKey]
+name = "Project key"
+description = "The nextanalytica project's public key (set by the app when the shop is linked)"
+type = "single_line_text_field"
+validations = [{ name = "min", value = "1" }]

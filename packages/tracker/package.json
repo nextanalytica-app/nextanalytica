@@ -1,0 +1,29 @@
+{
+  "name": "@nextanalytica/tracker",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "build": "node build.mjs",
+    "test:integration": "vitest run -c vitest.integration.config.ts",
+    "release": "node release.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "playwright-core": "1.64.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

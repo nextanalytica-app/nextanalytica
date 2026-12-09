@@ -1,0 +1,55 @@
+---
+title: v0
+seoTitle: Add analytics to a v0 app (Next.js), cookieless
+description: Add nextanalytica to a Next.js app built with v0: a prompt in v0's chat or one script in app/layout.tsx, then ask your own agent about visits.
+showTitle: true
+---
+
+import Prompt from "./_snippets/prompt.mdx"
+import BuilderMcp from "./_snippets/builder-mcp.mdx"
+import AfterTheTag from "./_snippets/after-the-tag.mdx"
+
+v0 is Vercel's app builder: it writes Next.js apps with React and deploys them to Vercel. To count your app's visits with nextanalytica, add the tag once, in the root layout, through v0's chat or the **Code** tab.
+
+## How do you add nextanalytica to v0?
+
+<Prompt />
+
+## Where does the tag go if you edit the code?
+
+In the **Code** tab, open the root layout: `app/layout.tsx`, or `src/app/layout.tsx` when the app has a `src` folder. Add the tag with `next/script`:
+
+```tsx title="app/layout.tsx"
+import Script from "next/script";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Script src="https://t.nextanalytica.app/t.js" data-project="na_…" strategy="afterInteractive" />
+      </body>
+    </html>
+  );
+}
+```
+
+Keep what the layout already has, such as fonts and other components; add only the `Script` line and its import. For the npm package instead of the line, see [Next.js analytics](/docs/platforms/nextjs).
+
+## Can v0's chat connect to nextanalytica?
+
+v0 adds custom [MCP servers](https://v0.app/docs/MCP) with OAuth.
+
+<BuilderMcp />
+
+## What about Vercel Web Analytics?
+
+v0 apps can use Vercel Web Analytics, switched on in the Vercel project. Keep it if you like. Add nextanalytica when you want conversions, AI assistants as their own channel and your own agent reading the numbers. See [Vercel Analytics alternatives](/docs/compare/vercel-analytics).
+
+<AfterTheTag />
+
+## Next steps
+
+- [AI app builders](/docs/tracking/ai-app-builders)
+- [Next.js analytics](/docs/platforms/nextjs)
+- [Custom events](/docs/tracking/custom-events)

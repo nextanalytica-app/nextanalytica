@@ -1,0 +1,42 @@
+---
+title: nextanalytica vs Matomo
+seoTitle: nextanalytica vs Matomo: a full suite or your agent
+description: nextanalytica vs Matomo: a full analytics suite you can host yourself, or web analytics your own agent reads and checks on a schedule.
+showTitle: true
+---
+Matomo is the closest thing to a full Google Analytics replacement you can own: self-host it under the GPL v3, or use Matomo Cloud with data in Frankfurt. nextanalytica is smaller on purpose: web analytics your agent reads over MCP, with checks on a schedule, instead of a suite of reports to learn.
+
+We checked Matomo's side on its own pages ([features](https://matomo.org/product-features/), [on-premise](https://matomo.org/matomo-on-premise/), [cookie consent](https://matomo.org/cookie-consent-banners/), [AI traffic](https://matomo.org/features/ai-traffic-analytics/)) on November 29, 2026.
+
+## What's the main difference?
+
+Who reads the numbers, and how much there is to read. Matomo gives people dozens of reports, funnels, heatmaps and session recordings, and an HTTP API; we found no MCP server on its site. nextanalytica gives your agent a focused set of tools, reads your sources next to your visits, and tells you on a schedule what changed.
+
+## How do they compare?
+
+| | nextanalytica | Matomo |
+| --- | --- | --- |
+| Who reads it | Your agent, over our MCP server | People, in its reports; an HTTP API |
+| Hosting | Hosted, data in the EU (Nuremberg) | Self-hosted under the GPL v3, or Matomo Cloud in Frankfurt |
+| Cookies | None until a visitor agrees | Configurable; can run without consent |
+| Heatmaps and session recordings | No | Yes, an add-on when you self-host |
+| AI traffic | Assistants as their own channel, joined to their fetches; crawlers from your server | Reports on visits from AI chatbots and agents |
+| Other data | Search Console, GA4, Bing Webmaster Tools, ChatGPT Ads, Odoo | Imports your Google Analytics history; many integrations |
+
+## When is Matomo the better choice?
+
+When you need analytics on your own servers, a full set of reports for many people, or heatmaps and session recordings in the same tool. Organizations with strict hosting rules often fit Matomo On-Premise.
+
+## When is nextanalytica the better choice?
+
+When you'd rather ask your agent than learn a suite: it reads your visits, search and ads together, explains why a number moved, and skills report what changed. It also joins each AI assistant visit to the page the assistant read before it.
+
+## Can I use both?
+
+Yes. Our tag runs next to Matomo's, and each counts on its own.
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Compare all](/docs/compare)
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)

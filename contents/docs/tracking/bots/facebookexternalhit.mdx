@@ -1,0 +1,40 @@
+---
+title: facebookexternalhit
+seoTitle: What Is facebookexternalhit? Meta's Link Preview Crawler
+description: facebookexternalhit builds the preview of a link shared on Facebook, Instagram or Messenger and may skip robots.txt for security checks. Its user agent.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+facebookexternalhit is the crawler Meta sends when someone shares a link in its apps, such as Facebook, Instagram or Messenger. It reads the page's title, description and image, mostly from Open Graph tags (`og:title`, `og:image` and so on), to build the link's preview. It isn't one of Meta's AI crawlers; those are [Meta-ExternalAgent](/docs/tracking/bots/meta-externalagent) and its siblings.
+
+We checked Meta's [web crawlers page](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers) on November 30, 2026.
+
+## What does facebookexternalhit's user agent look like?
+
+```text
+facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)
+facebookexternalhit/1.1
+```
+
+## Does facebookexternalhit follow robots.txt?
+
+Mostly. Meta says it might skip robots.txt when it runs security or integrity checks, such as looking for malware. Meta keeps your robots.txt for up to 24 hours, so a change may take a day.
+
+## How do you know it's really Meta?
+
+Meta advises allowing its crawler's addresses but publishes no list for it, and names no host name to check. Anyone can send that user agent, so treat a hit that only says facebookexternalhit with care.
+
+## How do you fix a wrong preview?
+
+Open Meta's [Sharing Debugger](https://developers.facebook.com/tools/debug/), paste your address and ask it to scrape again: it shows the tags it read and refreshes the preview. Images are kept by address, so a new image needs a new image address.
+
+<SeeCrawler />
+
+## Next steps
+
+- [Meta's crawlers](/docs/tracking/bots/meta-externalagent)
+- [Discordbot](/docs/tracking/bots/discordbot)
+- [Slackbot](/docs/tracking/bots/slackbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

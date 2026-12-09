@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"],
+  "compilerOptions": {
+    "noEmit": false, "emitDeclarationOnly": true, "allowImportingTsExtensions": false, "declaration": true,
+    "outDir": "dist/types", "rootDir": "src", "jsx": "react-jsx", "lib": ["ES2020", "DOM"], "types": ["node"]
+  }
+}

@@ -1,0 +1,36 @@
+---
+title: Slackbot
+seoTitle: What Is Slackbot? Slack's Link Unfurling User Agents
+description: Slackbot-LinkExpanding fetches a link posted in Slack to unfurl its preview, and Slack doesn't honor robots.txt. Slack's three user agents and what it reads.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Slack fetches a link someone posts in a channel to show its preview, which Slack calls unfurling. It reads the page's oEmbed, Twitter Card and Open Graph tags, fetching only the start of the page, and fetches the image, video or audio those tags point to. A second agent, Slack-ImgProxy, fetches and caches images posted in channels.
+
+We checked Slack's [robots page](https://api.slack.com/robots) and its [unfurling guide](https://docs.slack.dev/messaging/unfurling-links-in-messages) on November 30, 2026.
+
+## What do Slack's user agents look like?
+
+```text
+Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)
+Slack-ImgProxy 0.19 (+https://api.slack.com/robots)
+Slackbot 1.0 (+https://api.slack.com/robots)
+```
+
+## Does Slackbot follow robots.txt?
+
+No: Slack says it doesn't currently honor robots.txt. To keep your links from unfurling, Slack asks you to contact it.
+
+## How do you know it's really Slack?
+
+Slack publishes no address list or host name for these fetchers, so the user agent is all you have to go on.
+
+<SeeCrawler />
+
+## Next steps
+
+- [Discordbot](/docs/tracking/bots/discordbot)
+- [facebookexternalhit](/docs/tracking/bots/facebookexternalhit)
+- [Web crawlers list](/docs/tracking/crawlers-list)

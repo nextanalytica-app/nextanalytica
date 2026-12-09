@@ -1,0 +1,22 @@
+{
+  "name": "@nextanalytica/wizard",
+  "version": "1.1.1",
+  "description": "Sets up nextanalytica in a JavaScript app with one command: signs you in, makes the project, adds the tag and connects your agent.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://nextanalytica.app",
+  "bin": { "nextanalytica-wizard": "./dist/cli.js" },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "prepublishOnly": "npm run build && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

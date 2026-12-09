@@ -1,0 +1,35 @@
+---
+title: CCBot
+seoTitle: What Is CCBot? Common Crawl's Crawler Explained
+description: CCBot crawls the web for Common Crawl's open archive, which others use to train AI models. How to block it, verify it and see it on your site.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+CCBot is the crawler of Common Crawl, which keeps an open repository of web crawl data. Because the archive is open, others can use it to train AI models, which is why CCBot is on most lists of AI crawlers. You can opt out in robots.txt.
+
+We checked Common Crawl's [CCBot page](https://commoncrawl.org/ccbot) on November 29, 2026.
+
+## How do you block CCBot?
+
+```text
+User-agent: CCBot
+Disallow: /
+```
+
+## How do you know it's really CCBot?
+
+Its user agent contains `CCBot/2.0`. Common Crawl publishes its addresses at `https://index.commoncrawl.org/ccbot.json` and describes a reverse DNS check too. nextanalytica checks each CCBot hit against that list and marks fakes as `unverified`.
+
+## Should you block it?
+
+CCBot sends no visitors: it builds an archive. Blocking it keeps your future pages out of that archive and out of models others train on it. Allowing it means your pages can shape models you'll never hear about. Look at what it reads first.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [Amazonbot](/docs/tracking/bots/amazonbot)

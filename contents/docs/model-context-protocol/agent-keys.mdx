@@ -1,0 +1,71 @@
+---
+title: Agent keys and OAuth
+seoTitle: MCP agent keys and OAuth sign-in | nextanalytica
+description: Two ways your agent signs in as you: the browser sign-in, or a personal agent key for a server or script with no browser, and which to use.
+showTitle: true
+---
+Your agent always connects as you: it sees what you can see and nothing more. It signs in one of two ways, and the right one depends on whether a browser is at hand.
+
+## Which one should I use?
+
+- **The Claude app, Claude Code, Cursor, Codex on your computer:** the browser sign-in (Recommended).
+- **A server, a script, a client that can't sign in:** an agent key.
+
+A client with a key in its settings doesn't offer the sign-in, so when the key ends it can't sign in until you remove the key. Where a browser is at hand, the sign-in is the better way.
+
+## How does the browser sign-in (OAuth) work?
+
+The agent opens nextanalytica's sign-in in your browser and you approve it. Use this in the Claude app and anywhere a browser is at hand. There's nothing to copy and nothing to keep safe.
+
+## What is an agent key?
+
+An agent key is your own key for a coding agent that connects with one command, such as Claude Code on a server.
+
+| | |
+| --- | --- |
+| Looks like | `na_key_` and 32 letters and digits |
+| Shown | Once, when it is made. We keep only a fingerprint and its last four characters. |
+| Lasts | **90 days**, or until you revoke it |
+| Sees | What you can see, across your projects |
+| Can | Read only, or read and change |
+| Limit | **20** active keys per person |
+
+**Make a key** in **Site** > **For developers** > **Keys** makes one and shows it once, so copy it then. **Install with your agent**, at the top of **Site**, signs in in the browser and makes no key.
+
+Send it as a header:
+
+```text
+Authorization: Bearer na_key_…
+```
+
+> **Warning:** A key works like your sign-in. Keep it in your agent's settings only, never in a file you commit. If one leaks, click **Revoke** next to it under **Your agent keys** in **Keys**: it stops working at once.
+
+## What happens when I revoke a key?
+
+It stops reading your data at once. For **90 days** after, an agent that still holds it gets a session with no data and one tool, `reconnect`, which tells it how to connect again: remove the server and add it again without the key, then sign in. Your agent tells you this in one line, and in Claude Code it can do it for you:
+
+```bash
+claude mcp remove nextanalytica
+claude mcp add --scope user --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+Then run `/mcp` and sign in. A key that expired after its **90 days** works the same way.
+
+## Can my agent only read?
+
+Yes. At the browser sign-in you choose **Read only** or **Read and set up**. When you have no project yet, or none of yours is set up yet, **Read and set up** is chosen for you, so your agent can set it up.
+
+A read-only agent sees every number and report and changes nothing. It doesn't see the tools that change things, such as making a project, saving a note or memory or acting through a connector (`act_with_connector`), and it is refused if it calls one by name. It can still read through a connector (`call_connector`), with the actions the connector marks read-only. The refusal is a [steering answer](/docs/model-context-protocol/steering) that names a read tool to use instead, and **3** in **30 minutes** freeze the connection until an owner or admin releases it. Connections made before this choice keep read and set up.
+
+To change the choice, remove the nextanalytica server from your agent and add it again, then sign in and choose. In Claude Code, run:
+
+```bash
+claude mcp remove nextanalytica
+claude mcp add --scope user --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+Then run `/mcp` and sign in. In the Claude app, open **Settings** > **Connectors**, disconnect **nextanalytica** and connect it again.
+
+Agent keys get the same choice in **Make a key**: **Read only** or **Read and change**. A key keeps its choice: to change it, make a new key.
+
+Even with **Read and set up**, some changes wait for your yes: erasing a person, replacing a server key and a connector action that changes something. Your agent asks you first.

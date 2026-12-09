@@ -1,0 +1,39 @@
+---
+title: Applebot and Applebot-Extended
+seoTitle: Applebot and Applebot-Extended: Apple's Crawler Explained
+description: Applebot crawls for Siri, Spotlight and Safari; Applebot-Extended is a robots.txt name that keeps your pages out of Apple's model training.
+showTitle: true
+---
+Applebot is Apple's web crawler: what it reads powers features such as Siri, Spotlight and Safari's suggestions. Applebot-Extended isn't a crawler: it's a name in robots.txt that decides whether what Applebot read may train Apple's foundation models. Block Applebot-Extended to stay out of training and keep showing in Apple's search results; block Applebot itself and you leave those results too.
+
+We checked Apple's [Applebot page](https://support.apple.com/en-us/119829) on November 29, 2026.
+
+## What do they do?
+
+| Name | What it is | What blocking it does |
+| --- | --- | --- |
+| `Applebot` | Apple's crawler for search features | Your pages leave Apple's search results |
+| `Applebot-Extended` | A robots.txt name; it never crawls | Your pages aren't used to train Apple's foundation models; they still appear in search |
+
+Applebot follows robots.txt in its search crawls, but not `Crawl-delay`. Apple says Applebot's data may also give its features extra context, and that it won't use pages marked `nosnippet` that way. Rules for Applebot-Extended aren't used in ranking.
+
+## How do you block Apple's training?
+
+```text
+User-agent: Applebot-Extended
+Disallow: /
+```
+
+## How do you know Applebot is real?
+
+Apple publishes the address ranges Applebot crawls from at `http://search.developer.apple.com/applebot.json`, and its requests resolve to hosts under `applebot.apple.com`.
+
+## Does nextanalytica count Applebot?
+
+nextanalytica's sender passes AI crawlers and fetchers made for AI assistants. Applebot crawls mainly for search, so it isn't on that list. See [AI crawlers list](/docs/tracking/ai-crawlers-list) for the bots it counts.
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [Google-Extended](/docs/tracking/bots/google-extended)
+- [AI crawlers](/docs/tracking/ai-crawlers)

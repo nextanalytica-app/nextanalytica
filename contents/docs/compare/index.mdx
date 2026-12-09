@@ -1,0 +1,68 @@
+---
+title: Compare
+seoTitle: nextanalytica vs PostHog, Plausible and Google Analytics
+description: How nextanalytica compares with PostHog, Plausible and Google Analytics: who reads the numbers, MCP, checks on a schedule and cookies.
+showTitle: true
+---
+nextanalytica is web analytics your agent reads. Most analytics tools are dashboards for people, with an MCP server added later. We started from the other end: there's no dashboard to learn, your agent (Claude, Cursor, Codex) asks the questions, and skills on a schedule check the numbers for you.
+
+Here's where we differ, and when another tool fits better. We checked their side on their own pages in November 2026. Something changed? Write to hello@nextanalytica.app.
+
+## How do they compare?
+
+| | nextanalytica | PostHog | Plausible | Google Analytics 4 |
+| --- | --- | --- | --- | --- |
+| Made for | Your agent, reading web analytics | Product teams: analytics, replay, flags, experiments and more | A simple dashboard for people | Marketing, tied to Google Ads |
+| MCP server | Ours, remote, each person signs in | Theirs, remote, reads and writes | Theirs, remote, read-only | Theirs, open source, you run or host it yourself |
+| AI on your data | None of ours: your own agent reads it | PostHog AI, inside PostHog | None | Ask Advisor (Gemini), inside Google Analytics |
+| Checks on a schedule | Skills your agent runs, and our daily rules ([what they check](/docs/skills/insights)) | Alerts and subscriptions | Email reports and traffic spike alerts | Automated insights and scheduled emails |
+| Cookies | None until a visitor agrees | A cookie by default; a cookieless mode you turn on | None | The `_ga` cookie; consent needed in the EU |
+| Self-hosting | No | A hobby setup they don't support | Community Edition | No |
+
+Each comparison in detail:
+
+- [nextanalytica vs PostHog](/docs/compare/posthog)
+- [nextanalytica vs Plausible](/docs/compare/plausible)
+- [nextanalytica vs Google Analytics](/docs/compare/google-analytics)
+- [nextanalytica vs Fathom](/docs/compare/fathom)
+- [nextanalytica vs Matomo](/docs/compare/matomo)
+- [nextanalytica vs Cloudflare Web Analytics](/docs/compare/cloudflare-web-analytics)
+
+Other analytics with an MCP server:
+
+- [nextanalytica vs Umami](/docs/compare/umami)
+- [nextanalytica vs Lodd](/docs/compare/lodd)
+- [nextanalytica vs mcp-analytics](/docs/compare/mcp-analytics)
+- [nextanalytica vs Simple Analytics](/docs/compare/simple-analytics)
+
+Alternatives, when you're leaving a tool:
+
+- [Web analytics tools compared](/docs/compare/web-analytics-tools)
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)
+- [PostHog alternatives](/docs/compare/posthog-alternatives)
+- [Vercel Analytics alternatives](/docs/compare/vercel-analytics)
+- [PostHog vs Plausible](/docs/compare/posthog-vs-plausible)
+- [Product analytics platforms](/docs/compare/product-analytics-platforms)
+
+MCP servers your agent can read:
+
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)
+- [Google Analytics MCP server](/docs/compare/google-analytics-mcp)
+- [PostHog MCP server](/docs/compare/posthog-mcp)
+- [Google Search Console MCP](/docs/compare/google-search-console-mcp)
+
+## Which one should I pick?
+
+- **nextanalytica** if you'd rather ask your agent than open a dashboard, and want something to watch the numbers and tell you what to fix.
+- **PostHog** if you build a product and need session replay, feature flags, experiments or surveys next to your analytics.
+- **Plausible** if you want one clean dashboard for people, or want to host it yourself.
+- **Google Analytics** if you run Google Ads and want conversions to flow back into your campaigns.
+
+## Can I use nextanalytica with them?
+
+Yes. Our tag runs next to theirs, and each counts on its own. Google Analytics 4 is also one of our sources: connect it, and your agent reads its sessions and conversions next to ours. See [Google Analytics 4](/docs/sources/ga4).
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [What your agent can do](/docs/model-context-protocol/use-cases)

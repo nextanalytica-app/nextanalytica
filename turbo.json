@@ -1,0 +1,41 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "transit"
+      ],
+      "env": [
+        "COVERAGE"
+      ],
+      "passThroughEnv": [
+        "CI"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "transit"
+      ]
+    },
+    "test:integration": {
+      "dependsOn": [],
+      "cache": false,
+      "passThroughEnv": [
+        "CI"
+      ]
+    },
+    "transit": {
+      "dependsOn": [
+        "^transit"
+      ]
+    }
+  }
+}

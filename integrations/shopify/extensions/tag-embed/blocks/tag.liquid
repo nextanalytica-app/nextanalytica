@@ -1,0 +1,17 @@
+{%- comment -%}
+  nextanalytica's tag on every storefront page (plan 2026-11-30-shopify-pixel-2): the project's tag line, as get_tag
+  gives it, with the signed-in customer's id, and s.js (Shopify's consent, the visit on the cart). The project key is
+  the app's own metafield, set when the shop is linked; until then nothing is rendered.
+{%- endcomment -%}
+{%- assign na_key = app.metafields.nextanalytica.project_key.value -%}
+{%- if na_key != blank -%}
+<script async src="https://t.nextanalytica.app/t.js" data-project="{{ na_key | escape }}" data-shopify-customer="{{ customer.id }}"></script>
+<script async src="https://t.nextanalytica.app/s.js"></script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "nextanalytica",
+  "target": "head",
+  "settings": []
+}
+{% endschema %}

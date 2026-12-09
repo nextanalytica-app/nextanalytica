@@ -1,0 +1,99 @@
+/* Motion: the springs and easings every animation uses, then where each applies (2026-11-16).
+   Loaded after app.css. */
+:root{
+  /* page entrance: a spring that settles without overshoot */
+  --spring-enter: linear(0, .0311, .1043, .1977, .2976, .3955, .4867, .5688, .6409, .7032, .7562, .8008, .838, .8688, .8941, .9148, .9317, .9454, .9564, .9653, .9724, .9781, .9826, .9863, .9892, .9914, .9933, .9947, .9958, .9967, .9974, .998, 1);
+  /* the preview card: a spring with a 12% overshoot */
+  --spring-pop: linear(0, .0284, .1028, .2081, .3311, .4609, .5888, .7083, .8149, .906, .9803, 1.0377, 1.0794, 1.1066, 1.1216, 1.1263, 1.123, 1.1139, 1.1007, 1.0852, 1.0689, 1.0527, 1.0375, 1.024, 1.0124, 1.0029, .9955, .9902, .9867, .9847, .984, .9844, .9855, .9872, .9891, .9912, .9933, .9952, .9969, .9984, .9996, 1.0005, 1.0012, 1.0017, 1.0019, 1.002, 1.002, 1.0018, 1);
+  /* transforms that land with a small bounce */
+  --spring-land: linear(0 0%, .25 7%, .65 17%, .94 28%, 1.1 40%, 1.06 55%, .99 70%, 1 100%);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);      /* accordions, comments */
+  --ease-menu: cubic-bezier(.22, 1, .36, 1);     /* menus */
+  --ease-width: cubic-bezier(.34, 1.3, .64, 1);  /* the agent button's width */
+}
+
+/* 1. Page entrance: blocks rise 12px out of a 6px blur, 1.25s, 30ms apart */
+@keyframes enter{0%{opacity:0;filter:blur(6px);transform:translateY(12px)}50%{transform:translateY(0)}}
+.entering .enter{animation:enter 1.25s var(--spring-enter) both;animation-delay:calc(.12s + min(var(--n, 0), 24) * 30ms)}
+/* the dots behind the headline appear the same way, without the rise: their box is centred by a transform of its own */
+@keyframes enter-fade{0%{opacity:0;filter:blur(6px)}}
+.entering .field-wrap.enter{animation:enter-fade 1.25s var(--spring-enter) both}
+.entering .lead .w{display:inline-block;animation:enter 1.25s var(--spring-enter) both;animation-delay:calc(.12s + var(--w, 0) * 30ms)}
+
+/* 2. Lists: hovering one row quietly dims the others */
+.ln,.ls,.li .lr{transition:color .16s ease,opacity .16s ease}
+@media (hover:hover) and (pointer:fine){
+  .card section:has(> .li:hover) > .li:not(:hover) .ln,
+  .stage-in:has(.li:hover) .li:not(:hover) .ln,
+  .stage-in:has(.srow:hover) .srow:not(:hover) .ln{color:var(--mut)}
+  .card section:has(> .li:hover) > .li:not(:hover) .lr{opacity:.4}
+  .li .lr svg{transition:transform .26s cubic-bezier(.2,0,0,1)}
+  .li:hover .lr svg{transform:translate(2px,-2px)}
+}
+
+/* 3. Press: everything you can tap gives a little */
+.share,.me,.agentbtn,.pillbtn,.btn,.qmore,.whenbtn,.verchip,.sitepill,.mark,.u-up,.x,.back,.ttabs button,.mchips button{transition:transform .16s ease-out,background-color .15s ease,box-shadow .2s ease,opacity .15s ease}
+.share:active,.me:active,.agentbtn:active,.pillbtn:active,.btn:active,.qmore:active,.verchip:active,.sitepill:active,.mark:active,.x:active,.ttabs button:active,.mchips button:active{transform:scale(.96)}
+.agentbtn.black:hover{opacity:.88}
+
+/* 4. Menus open from 96%, from the side they hang off */
+@keyframes menu-in{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.pop{transform-origin:top center;animation:menu-in .16s var(--ease-menu) both}
+.pop.right{transform-origin:top right}
+/* the site menu now hangs off the pill on the left, so it opens from its top left corner, with no centring shift */
+.pop:not(.right){transform-origin:top left}
+
+/* 5. Windows open from 96%, with a soft landing; the dark behind fades */
+@keyframes card-open{0%{opacity:0;transform:scale(.96)}}
+.stagebox,.modal{animation:card-open .42s var(--spring-pop) both !important}
+@keyframes scrim-in{from{background-color:rgba(0,0,0,0);backdrop-filter:blur(0)}}
+.scrim{animation:scrim-in .3s ease both}
+
+/* 6. Copy: the pill turns blue and gives a small bounce */
+@keyframes copied{0%{transform:scale(1)}35%{transform:scale(1.05)}100%{transform:scale(1)}}
+.agentbtn.done,.qcard.done .qmain{animation:copied .38s var(--ease-width)}
+.agentbtn{transition:background-color .2s ease,color .2s ease,box-shadow .3s ease,transform .16s ease-out}
+
+/* 7. The question stack fans out with the landing spring; each card a beat after the last */
+.qcard{transition:transform .48s var(--spring-land),opacity .3s var(--ease-out),box-shadow .3s ease !important}
+.qmore{transition:transform .48s var(--spring-land),opacity .3s var(--ease-out) !important}
+
+/* 8. Cards lift on hover with the pop spring, press down a touch; the corner icon nudges */
+.wcard{transition:transform .9s var(--spring-pop),box-shadow .4s ease !important}
+@media (hover:hover){ .wcard:hover{transform:translateY(-4px) !important;box-shadow:0 26px 50px -30px rgba(0,0,0,.35)} }
+.wcard:active{transform:translateY(-1px) scale(.985) !important;transition-duration:.16s !important}
+.sarr svg{transition:transform .26s cubic-bezier(.2,0,0,1)}
+.wcard:hover .sarr svg{transform:translate(2px,-2px)}
+.wcard .viz > *{transition:transform 1s cubic-bezier(.215,.61,.355,1)}
+
+/* 9. Toast: glass, dropping in on the pop spring */
+.toast{background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.88)) !important;color:#333 !important;border:1px solid rgba(51,51,51,.08);backdrop-filter:blur(18px) saturate(1.08);box-shadow:0 22px 55px rgba(35,61,56,.16),0 8px 22px rgba(35,61,56,.12),inset 0 1px rgba(255,255,255,.9) !important;padding:12px 20px !important;border-radius:28px !important;animation:toast-in .7s var(--spring-pop) both}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,18px) scale(.94)}to{transform:translate(-50%,0)}}
+
+/* 10. "Setup", "New", "Next" tags shimmer every few seconds */
+.tag,.wnew{position:relative;overflow:hidden;isolation:isolate}
+@media (prefers-reduced-motion:no-preference){
+  .tag.new::before,.tag.todo::before,.wnew::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.45) 50%,transparent 75%);animation:shimmer 4s linear infinite}
+}
+@keyframes shimmer{0%{transform:translate(-120%)}30%,100%{transform:translate(120%)}}
+
+/* 11. Links: the underline fades in rather than snapping */
+.lnk{transition:text-decoration-color .14s,color .14s}
+.foot .lnk:hover{opacity:.58}
+
+@media (prefers-reduced-motion:reduce){
+  *,::before,::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
+}
+.lead .lsub2{display:block}
+.lead .w{display:inline-block !important}
+.lead .lsub2{color:var(--mut) !important}
+
+/* a check under way: the action's icon turns (HeadAct busy); still for those who ask for less motion */
+@keyframes turn{to{transform:rotate(360deg)}}
+.headact.busy svg{animation:turn .8s linear infinite}
+.headact.busy,.headact.busy:disabled{cursor:progress;opacity:1;background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){.headact.busy svg{animation:none}}
+/* a sync or a check under way, in a source's rows (Sources.tsx Busy) */
+.busy{display:inline-flex;align-items:center;gap:8px}
+.busy i{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;animation:turn .8s linear infinite;flex:none}
+@media (prefers-reduced-motion:reduce){.busy i{animation:none}}

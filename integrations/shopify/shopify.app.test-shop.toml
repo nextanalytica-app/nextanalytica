@@ -1,0 +1,32 @@
+# The B app for our own test shop (custom distribution, nextanalytica-test-shop): the same code as the public app,
+# deployed with `pnpm dlx @shopify/cli@latest app deploy --config test-shop`.
+client_id = "c7205e2f2c52b27d808708a6d8211a9d"
+name = "nextanalytica"
+application_url = "https://dash.nextanalytica.app/shopify"
+embedded = true
+
+[access_scopes]
+scopes = "read_orders,read_customers,write_pixels,read_customer_events"
+
+[auth]
+redirect_urls = ["https://dash.nextanalytica.app/shopify"]
+
+[network_access]
+# every server the app's code on the storefront loads from or sends to (Shopify's rule, from 2026-12-08): the tag
+# (t.js, s.js) and its events (/e) on the edge; the pixel runs in the strict sandbox
+allowed_sources = ["https://t.nextanalytica.app"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "https://dash.nextanalytica.app/api/shopify/webhooks"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "https://dash.nextanalytica.app/api/shopify/webhooks"
+
+[build]
+automatically_update_urls_on_dev = false
+dev_store_url = "nextanalytica-test-shop.myshopify.com"

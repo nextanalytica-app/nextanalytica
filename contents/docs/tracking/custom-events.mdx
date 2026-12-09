@@ -1,0 +1,96 @@
+---
+title: Custom events
+seoTitle: Track custom events and orders | nextanalytica
+description: Send your own events and orders, such as sign-ups, demo requests and purchases, with one line of JavaScript each, so revenue ties to the visit.
+showTitle: true
+---
+A custom event is something only your site knows happened: a sign-up, a demo request, a purchase. The tag can't guess these, so you tell it. Send events with `track`, and orders with `order`, so revenue ties to the visit it came from.
+
+## Send an event
+
+```js
+window.nextanalytica.track("signup_completed", { plan: "team" });
+```
+
+- Name events in `snake_case`, after what happened: `demo_requested`, `trial_started`.
+- Add up to **10** properties. Never put an email, a name or other personal details in them.
+- Give it a value when it's worth money: `track("lead", {}, { value: 50, currency: "EUR" })`.
+
+## Record an order
+
+```js
+window.nextanalytica.order({ ref: "A-10492", value: 129.9, currency: "EUR" });
+```
+
+`ref` is your order's reference. Send each order once: a visit counts one conversion however many orders it sends, but their values add up. Orders from your server and reading revenue by channel: [Revenue tracking](/docs/learn/revenue-tracking).
+
+## How do I record where people heard about you?
+
+People often hear about a site from ChatGPT or another assistant and come later without clicking a link, so their visit lands in Direct or Organic search. Ask them "How did you hear about us?" in a form or at checkout, and send the answer as the event `heard_from`:
+
+```js
+window.nextanalytica.track("heard_from", { answer: "ChatGPT told me" });
+```
+
+Or let the tag ask for you: the [post-conversion survey](/docs/tracking/conversion-survey) shows the question right after a purchase or another conversion, in your site's language, and sends the answer as `heard_from`.
+
+nextanalytica reads which AI assistant the answer names and keeps it next to the answer, as the property `heard_ai`. "Chat GPT", "GPT-4o", "Claude.ai" and "Bing Chat" each name one; "I googled it", "Bing search" and "a friend" name none. The answer never changes the visit's channel. Your agent counts these people apart from the visits, as `self_reported` in the [AI chain](/docs/tracking/ai-crawlers#who-says-an-assistant-sent-them).
+
+For a plain HTML form, name the field `heard_from` and send it when the form is sent:
+
+```html title="contact.html"
+<form onsubmit="nextanalytica.track('heard_from', { answer: this.heard_from.value })">
+  <label>How did you hear about us? <input name="heard_from"></label>
+  <button>Send</button>
+</form>
+```
+
+On Webflow or Framer, name the form's text field `heard_from`. In Webflow, open **Site settings** > **Custom code** > **Footer code**; in Framer, **Project Settings** > **Custom Code** > **Add Script**, placed at the end of the `<body>`. Paste this line there, at the end of the `<body>`:
+
+```html
+<script>document.addEventListener("submit", (e) => { const answer = e.target.elements?.heard_from?.value; if (answer) nextanalytica.track("heard_from", { answer }); }, true);</script>
+```
+
+We haven't tested these two ourselves.
+
+- In an app with the npm package, `heardFrom(answer)` from `@nextanalytica/tag` sends the same event.
+- The tag keeps the first **100** characters of the answer, as for any property.
+- An answer your server receives, from a CRM form for example, goes to `POST https://t.nextanalytica.app/s` with your server key: a `custom` event named `heard_from`, the person's `user_id` and `props: { "answer": "…" }`. An answer over **200** characters gets the whole request refused, so cut it first. Send `ts` as [Revenue tracking](/docs/learn/revenue-tracking) explains, and a request your server sends again is stored once.
+- With WooCommerce, the WordPress plugin can ask for you. In **Settings** > **nextanalytica**, under **How did you hear about us?**, check **Ask at checkout** and select **Save**. The classic checkout then has an optional field with that question; the Checkout block doesn't show it. Each answer is sent once from the order-received page, then deleted from the order. While WooCommerce is active, a daily clean-up deletes any answer still on an order placed more than 24 hours ago, because its order-received page never loaded. It works whether WooCommerce keeps orders in its own tables or as posts. Removing the plugin deletes any answer left.
+
+## Can you count a click without code?
+
+Yes. Mark any element with `data-na-event`, and a click on it counts as that event:
+
+```html
+<button data-na-event="pricing_cta">Start free</button>
+```
+
+## How does an event become a conversion?
+
+A conversion is something that counts as a win for the site, what Google Analytics 4 calls a key event. Ask your agent ("Count signup_completed and a sent contact form as conversions"); it calls `set_conversions` after you agree. Owners and admins can set them.
+
+Each conversion has a key, a label, a kind (signup, lead, purchase or other) and one rule:
+
+- **Event:** one of your own events, such as `signup_completed`.
+- **Form:** a form that was started or sent.
+- **Path:** a page, such as `/thank-you`. End it with `*` to take every page under it.
+- **Order:** every order you record.
+- **Click:** a click on anything a CSS selector names. No code needed.
+
+A conversion can carry a fixed value and currency.
+
+### Count a click without code
+
+Say "Count clicks on Book a demo as a lead". Your agent saves a click conversion with the selector of that button, for example `a.book-demo`, and the tag starts to count it. Nothing changes on your site.
+
+- A click inside the selector counts, so a click on an icon in the button counts too. The tag sends it as the event `conversion_` followed by the key, such as `conversion_demo`, with the conversion's value and currency.
+- It counts from the moment you set it, never earlier clicks. If you change the selector later, it keeps counting from the first date.
+- You can have up to **20** click conversions. Their keys take up to 29 characters of `a-z`, `0-9` and `_`.
+- The selector takes tags, `#ids`, `.classes`, attributes and the usual combinators. Pseudo-classes such as `:hover` are not accepted.
+- It doesn't count if your project switched off its own events (`ce: false` in the tag's settings).
+
+## Next steps
+
+- [Identify people](/docs/tracking/identify-people)
+- [Tag JavaScript API](/docs/reference/tag-api): every method and argument.

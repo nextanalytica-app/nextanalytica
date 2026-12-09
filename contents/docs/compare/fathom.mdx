@@ -1,0 +1,43 @@
+---
+title: nextanalytica vs Fathom
+seoTitle: nextanalytica vs Fathom: a dashboard or your agent
+description: nextanalytica vs Fathom: both count without cookies; Fathom gives people a simple hosted dashboard, nextanalytica gives your agent the numbers over MCP.
+showTitle: true
+---
+Fathom is a simple, privacy-first alternative to Google Analytics: a hosted dashboard that never sets a cookie. nextanalytica shares the privacy part and swaps the dashboard for your agent: Claude, Cursor or Codex reads the numbers over MCP, explains what changed and tells you what to fix.
+
+We checked Fathom's side on its own pages ([features](https://usefathom.com/features), [cookieless analytics](https://usefathom.com/why-fathom-analytics/cookieless-analytics), [data isolation](https://usefathom.com/features/data-isolation)) on November 29, 2026.
+
+## What's the main difference?
+
+Who reads the numbers. Fathom is made for people to look at, with weekly or monthly email reports. nextanalytica is made for your agent: it reads your visits next to Search Console, GA4 and AI traffic, and skills check the numbers on a schedule. Fathom has an API; we found no MCP server on its site.
+
+## How do they compare?
+
+| | nextanalytica | Fathom |
+| --- | --- | --- |
+| Who reads it | Your agent, over our MCP server | People, in the dashboard; an API |
+| Cookies | None until a visitor agrees | None, ever |
+| Visitors | A daily code before consent; an id after a yes | A hash of IP and user agent with a salt that changes daily |
+| Where data lives | The EU (Nuremberg) | EU visitors' personal data in the EU; anonymized analytics in the US |
+| Checks on a schedule | Skills your agent runs, and our daily rules | Weekly or monthly email reports |
+| Other data | Search Console, GA4, Bing Webmaster Tools, ChatGPT Ads, Odoo | Search Console; imports GA4 history |
+| Self-hosting | No | No |
+
+## When is Fathom the better choice?
+
+When your team wants one clean dashboard to glance at, and never wants a cookie, even after consent. Agencies that report to clients by email fit it well.
+
+## When is nextanalytica the better choice?
+
+When you'd rather ask than look: your agent reads the visits next to your sources, explains why a number moved, and skills report what changed without anyone opening a dashboard. It also shows what AI assistants send you and which AI crawlers read your pages.
+
+## Can I use both?
+
+Yes. Our tag runs next to Fathom's, and each counts on its own.
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Compare all](/docs/compare)
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)

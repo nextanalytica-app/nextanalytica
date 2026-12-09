@@ -1,0 +1,50 @@
+---
+title: GEO and AI search
+seoTitle: What Is GEO? How to Measure Your Site in AI Search
+description: GEO is getting cited in ChatGPT, Perplexity and other AI answers. What to measure: AI crawlers, live fetches, visits and what they lead to.
+showTitle: true
+---
+GEO, generative engine optimization, is the work of getting your site read and cited by AI assistants such as ChatGPT, Perplexity, Claude and Gemini, the way SEO is the work of ranking in search engines. You can't see inside an assistant's answer, but you can measure the trail it leaves on your site: which AI crawlers read your pages, which pages an assistant opened because a person asked, and which visits and sales followed. [nextanalytica](/) measures all of it and your agent reads it.
+
+## How is GEO different from SEO?
+
+| | SEO | GEO |
+| --- | --- | --- |
+| Where you appear | A list of links | An answer that may cite you |
+| Who reads your page | Search crawlers such as Googlebot | AI crawlers, and fetchers acting for a person |
+| What you measure | Impressions, clicks, positions (Search Console) | Crawler reads, live fetches, AI assistant visits and what they lead to |
+
+They overlap: Gemini and Copilot read pages through Googlebot and Bingbot, while Perplexity and ChatGPT search build their results with their own crawlers, PerplexityBot and OAI-SearchBot.
+
+## What can you measure?
+
+1. **Who reads your pages.** Training, search and user-triggered AI crawlers, by page. See [AI crawlers list](/docs/tracking/ai-crawlers-list).
+2. **What people ask about.** Pages fetched by ChatGPT-User, Claude-User or Perplexity-User were read because someone asked an assistant right then.
+3. **Who comes.** Visits from ChatGPT, Perplexity, Claude, Gemini and others, as their own channel. See [AI traffic analytics](/docs/tracking/ai-traffic).
+4. **What it leads to.** Visits that followed a fetch of the same page within 30 minutes, with their conversions and orders. See [Traffic from ChatGPT](/docs/tracking/chatgpt-traffic).
+5. **Who never clicks.** People who say an assistant sent them, from "How did you hear about us?".
+
+## What questions should you ask?
+
+- "Which pages do AI assistants fetch most because people ask about them?"
+- "Which of those pages turn fetches into visits, and which don't?"
+- "Is AI traffic growing faster than search?"
+- "Should we block any AI crawlers?" See [Should you block AI crawlers?](/docs/tracking/ai-crawlers-list#should-you-block-ai-crawlers).
+
+## How do you start?
+
+1. Add the tag. See [Add the tag](/docs/tracking/installation).
+2. Add a sender for AI crawlers on Cloudflare, Next.js or WordPress. See [AI crawlers](/docs/tracking/ai-crawlers).
+3. Connect your agent and ask "What do AI assistants read on our site, and what does it lead to?"
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+## Next steps
+
+- [AI visibility checker](/tools/ai-visibility-check): can ChatGPT, Claude and Perplexity read your site?
+- [How well-known sites do](/tools/ai-visibility-check/sites)
+- [AI traffic analytics](/docs/tracking/ai-traffic)
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [PerplexityBot](/docs/tracking/bots/perplexitybot)

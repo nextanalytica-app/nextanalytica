@@ -1,0 +1,39 @@
+---
+title: DataForSeoBot
+seoTitle: What Is DataForSeoBot? DataForSEO's Backlink Crawler
+description: DataForSeoBot crawls the web for DataForSEO's backlink database. Its user agent, its 5-second default delay, robots.txt and the addresses to verify it by.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+DataForSeoBot is DataForSEO's backlink crawler: it finds new links for DataForSEO's backlink database and rechecks the ones it has. DataForSEO says it collects nothing else.
+
+We checked DataForSEO's [bot page](https://dataforseo.com/dataforseo-bot) on November 30, 2026.
+
+## What does DataForSeoBot's user agent look like?
+
+```text
+Mozilla/5.0 (compatible; DataForSeoBot; +https://dataforseo.com/dataforseo-bot)
+```
+
+## Does DataForSeoBot follow robots.txt?
+
+Yes, and `Crawl-delay` too. By default it visits once every 5 seconds; a crawl delay changes that. DataForSEO's page also has a form that makes the bot read your robots.txt again right away.
+
+```text
+User-agent: DataForSeoBot
+Disallow: /
+```
+
+## How do you know it's really DataForSEO?
+
+Its address resolves to a name like `crawling-gateway-***.dataforseo.com`. DataForSEO lists its networks on the same page: `136.243.220.208/29`, `136.243.228.176/29` and `136.243.228.192/29`, plus three IPv6 networks.
+
+<SeeCrawler />
+
+## Next steps
+
+- [AhrefsBot](/docs/tracking/bots/ahrefsbot)
+- [MJ12bot](/docs/tracking/bots/mj12bot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

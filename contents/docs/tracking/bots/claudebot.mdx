@@ -1,0 +1,53 @@
+---
+title: ClaudeBot
+seoTitle: What Is ClaudeBot? Anthropic's Crawlers Explained
+description: ClaudeBot is Anthropic's training crawler, next to Claude-SearchBot and Claude-User. What each one does, how to block it in robots.txt, and how to see it.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+ClaudeBot is Anthropic's web crawler for training: it collects pages that may be used to train Claude. Anthropic runs two more bots, `Claude-SearchBot` for Claude's search results and `Claude-User` for pages a person asks Claude about, and all three follow robots.txt. ClaudeBot isn't OpenClaw, the open-source AI assistant you run on your own machine: that's a different project.
+
+We checked Anthropic's [crawler page](https://support.claude.com/en/articles/8896518) on November 29, 2026.
+
+## What do Anthropic's three bots do?
+
+| Bot | What it's for | What blocking it does |
+| --- | --- | --- |
+| `ClaudeBot` | Training Claude | Your future pages are left out of training |
+| `Claude-SearchBot` | Claude's search results | May reduce your visibility in Claude's search |
+| `Claude-User` | A page a person asks Claude about | May reduce your visibility when people ask Claude |
+
+Anthropic publishes the addresses its crawlers come from at `https://claude.com/crawling/bots.json`, and says blocking by IP may not work reliably: use robots.txt. nextanalytica checks each Anthropic hit against that list and marks fakes as `unverified`.
+
+## How do you block ClaudeBot?
+
+Add this to your robots.txt:
+
+```text
+User-agent: ClaudeBot
+Disallow: /
+```
+
+Anthropic also supports `Crawl-delay`, so you can slow ClaudeBot down instead of blocking it:
+
+```text
+User-agent: ClaudeBot
+Crawl-delay: 1
+```
+
+Blocking ClaudeBot leaves Claude-SearchBot and Claude-User alone, so Claude can still find and read your pages for people's questions.
+
+## Should you block ClaudeBot?
+
+ClaudeBot sends no visitors: it reads for training. Blocking it costs no traffic today; allowing it lets your pages shape what future Claude models know. Claude-SearchBot and Claude-User are the ones tied to people finding you. When a person clicks through from Claude, nextanalytica counts the visit in the AI assistants channel, named Claude, and joins it to a Claude-User fetch of the same page in the 30 minutes before. See [Did a fetch lead to a visit?](/docs/tracking/ai-crawlers#did-a-fetch-lead-to-a-visit).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [PerplexityBot](/docs/tracking/bots/perplexitybot)
+- [AI traffic analytics](/docs/tracking/ai-traffic)

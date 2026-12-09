@@ -1,0 +1,55 @@
+---
+title: Web analytics tools
+seoTitle: Web Analytics Tools Compared (2026): Which One Fits You
+description: Ten web analytics tools compared: Google Analytics, nextanalytica, Plausible, Fathom, Umami, Matomo, PostHog, Simple Analytics, Cloudflare and Vercel.
+showTitle: true
+---
+A web analytics tool counts who visits your website, where they came from and what they do there. The right one depends on who reads the numbers: Google Analytics 4 if you live in Google Ads, a simple dashboard such as Plausible or Fathom for people who glance at numbers, Matomo or Umami to host it yourself, PostHog for product teams, and [nextanalytica](/) when your agent (Claude, Cursor, Codex) should read your analytics and tell you what changed.
+
+We checked each tool on its own pages in November 2026.
+
+## How do they compare?
+
+| Tool | Best for | Cookies | Self-hosting | Agent access (MCP) |
+| --- | --- | --- | --- | --- |
+| Google Analytics 4 | Marketing tied to Google Ads | The `_ga` cookie; consent needed in the EU | No | Google's open-source server, run or hosted by you |
+| nextanalytica | Teams that work with an agent | None until a visitor agrees | No | Its own, the main way in |
+| Plausible | A simple dashboard for people | None | Community Edition | Its own, read-only |
+| Fathom | A simple hosted dashboard | None | No | Not found on its site |
+| Umami | Open source with a full dashboard | None | Yes, MIT license | Its own, read-only |
+| Matomo | A full suite you own | Configurable, can run without consent | Yes, GPL v3 core | Not found on its site |
+| PostHog | Product teams | A cookie by default; cookieless is a setting | A hobby setup, not supported | Its own, reads and writes |
+| Simple Analytics | A simple dashboard, managed by your agent too | None | Not stated | Its own, reads and writes |
+| Cloudflare Web Analytics | Page views and nothing more | Not stated | No | The general Cloudflare API server |
+| Vercel Web Analytics | Projects on Vercel | None | No | Through Vercel's server |
+
+## What should you look for in a web analytics tool?
+
+- **Who reads it.** A dashboard for people, or numbers your agent reads and explains.
+- **Cookies and consent.** A tool that waits for consent misses everyone who doesn't click yes.
+- **Events and conversions.** Page views alone don't say what visits led to.
+- **Where traffic came from,** including AI assistants such as ChatGPT, which some tools file under referrals or direct.
+- **Your other data.** Search Console, ads and sales next to the visits, or in separate tools.
+- **Something that watches.** Email reports, alerts, or checks that tell you what to fix.
+
+## Which one should you pick?
+
+- You ask your agent about your site more than you open dashboards, or want to see what AI assistants send you: **nextanalytica**. See [Traffic from ChatGPT](/docs/tracking/chatgpt-traffic).
+- You run Google Ads and want conversions to flow back into campaigns: **Google Analytics 4**. See [nextanalytica vs Google Analytics](/docs/compare/google-analytics).
+- One clean page of numbers: **Plausible** or **Fathom**. See [vs Plausible](/docs/compare/plausible) and [vs Fathom](/docs/compare/fathom).
+- On your own servers: **Umami** or **Matomo**. See [vs Umami](/docs/compare/umami) and [vs Matomo](/docs/compare/matomo).
+- Feature flags, experiments and replay: **PostHog**. See [vs PostHog](/docs/compare/posthog).
+- Already on Cloudflare or Vercel and need page views only: their built-in analytics. See [vs Cloudflare Web Analytics](/docs/compare/cloudflare-web-analytics) and [Vercel Analytics alternatives](/docs/compare/vercel-analytics).
+
+This command adds nextanalytica to Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+## Next steps
+
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)
+- [How to track website traffic](/docs/learn/track-website-traffic)
+- [Product analytics platforms](/docs/compare/product-analytics-platforms)

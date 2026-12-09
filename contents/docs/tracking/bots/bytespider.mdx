@@ -1,0 +1,50 @@
+---
+title: Bytespider
+seoTitle: What Is Bytespider? ByteDance's Crawler Explained
+description: Bytespider is ByteDance's crawler for Toutiao Search. Its user agents, how to check a request is really ByteDance, robots.txt and how to see it.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Bytespider is ByteDance's web crawler. ByteDance's own page, on its Toutiao Search webmaster site and in Chinese, describes it as Toutiao Search's spider: it fetches and indexes pages for search results. That page doesn't mention AI. Public crawler lists often name Bytespider as an AI training crawler, but ByteDance's page doesn't say so.
+
+We checked ByteDance's [Bytespider page](https://zhanzhang.toutiao.com/docs/intro/26899) on November 30, 2026.
+
+## What does Bytespider's user agent look like?
+
+ByteDance gives a user agent for desktop, Android and iOS. The desktop one:
+
+```text
+Mozilla/5.0 (compatible; Bytespider; https://zhanzhang.toutiao.com/) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.0.0 Safari/537.36
+```
+
+All three contain `Bytespider`, with a capital B.
+
+## How do you know it's really ByteDance?
+
+ByteDance's page says to check with reverse DNS: a real Bytespider address resolves to a host name ending in `.bytedance.com`, and anything else is pretending. It also lists the address ranges Bytespider crawls from. nextanalytica checks each hit against those ranges: inside them it's `verified`; outside them it's `unknown`, not fake, since nextanalytica doesn't do the reverse DNS check.
+
+## Does Bytespider follow robots.txt?
+
+ByteDance's page doesn't say. To ask it not to crawl, the usual rule is:
+
+```text
+User-agent: Bytespider
+Disallow: /
+```
+
+If it crawls too often, ByteDance points to the crawl frequency setting on its Toutiao webmaster platform, which takes effect within a day.
+
+## Should you block Bytespider?
+
+Toutiao Search serves mostly Chinese-speaking readers. If they aren't your audience, Bytespider brings you little and costs you server load. Look at how much it reads before you decide.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [CCBot](/docs/tracking/bots/ccbot)
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [Bot traffic](/docs/learn/bot-traffic)

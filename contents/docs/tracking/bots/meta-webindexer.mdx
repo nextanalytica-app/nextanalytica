@@ -1,0 +1,53 @@
+---
+title: Meta-WebIndexer
+seoTitle: What Is Meta-WebIndexer? Meta AI's Search Crawler
+description: Meta-WebIndexer crawls pages to improve Meta AI's search results and citations. Its user agent, robots.txt and how to see it on your site.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Meta-WebIndexer is Meta's crawler for Meta AI search: it reads pages to improve the quality of Meta AI's search results. Meta says allowing it in robots.txt helps Meta AI cite and link your content in its answers. Training is a different crawler, `Meta-ExternalAgent`.
+
+We checked Meta's [web crawlers page](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers) on November 30, 2026.
+
+## What does Meta-WebIndexer's user agent look like?
+
+Meta's page lists it as:
+
+```text
+meta-webindexer/1.1
+```
+
+Meta gives a longer form too, with a link to its crawler page in brackets. Match on `meta-webindexer`, in any case.
+
+## How do you allow it in robots.txt?
+
+```text
+User-agent: meta-webindexer
+Allow: /
+```
+
+Meta doesn't say in so many words whether Meta-WebIndexer obeys a `Disallow`. It does say its crawlers cache robots.txt, so allow up to **24 hours** for a change.
+
+## Should you allow Meta-WebIndexer?
+
+If you want Meta AI to cite and link your pages, yes: that's what it reads for. To stay out of Meta's AI training at the same time, block `meta-externalagent` only:
+
+```text
+User-agent: meta-externalagent
+Disallow: /
+```
+
+## How do you know it's really Meta?
+
+Meta publishes no address list for this crawler, so a request can't be checked against one. nextanalytica marks its hits `unknown`.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [Meta's crawlers](/docs/tracking/bots/meta-externalagent)
+- [Meta-ExternalFetcher](/docs/tracking/bots/meta-externalfetcher)
+- [GEO and AI search](/docs/learn/geo)

@@ -1,0 +1,41 @@
+---
+title: Pingdom
+seoTitle: Pingdom's User Agent and Why It Shows in Analytics
+description: Pingdom checks your site from probe servers; its Page Speed and Transaction checks run in Chrome and can reach your analytics. Its user agent and addresses.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Pingdom, from SolarWinds, checks a site from probe servers in the regions its customer picks. It isn't a crawler and has no robots.txt token: it requests only what its customer set up. Its checks come in two kinds, and they matter for analytics differently:
+
+- **Uptime checks** request the page and run no JavaScript, so they never reach a tag.
+- **Page Speed and Transaction checks** run in a real Chrome browser on AWS, so they do run your analytics tag.
+
+We checked SolarWinds' [Pingdom documentation](https://documentation.solarwinds.com/en/success_center/pingdom/content/topics/google-analytics-and-pingdom.htm) on November 30, 2026.
+
+## What does Pingdom's user agent look like?
+
+SolarWinds shows this string in a sample log, without saying it's the current version:
+
+```text
+Pingdom.com_bot_version_1.4_(http://www.pingdom.com/)
+```
+
+A customer can change the user agent of an HTTP check but can't remove it. To filter Pingdom out, SolarWinds says to match `pingdom` in the user agent, or requests from `amazonaws.com`.
+
+## How do you know it's really Pingdom?
+
+Match the address against Pingdom's probe lists: `https://my.pingdom.com/probes/ipv4`, `https://my.pingdom.com/probes/ipv6`, or the feed at `https://my.pingdom.com/probes/feed`, which also gives each probe's place and whether it's active.
+
+## How does nextanalytica leave Pingdom out?
+
+nextanalytica leaves Pingdom's Chrome checks out by `Pingdom` in the user agent. If a customer changed the user agent, the network still gives them away: AWS is one of the cloud networks nextanalytica treats as servers.
+
+<SeeCrawler />
+
+## Next steps
+
+- [UptimeRobot](/docs/tracking/bots/uptimerobot)
+- [Web crawlers list](/docs/tracking/crawlers-list)
+- [Bot traffic](/docs/learn/bot-traffic)

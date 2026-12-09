@@ -1,0 +1,28 @@
+{
+  "name": "@nextanalytica/data",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The data core (DATA-ARCHITECTURE §7): the catalog, the query spec and builder, the Rollup job.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:integration": "vitest run -c vitest.integration.config.ts"
+  },
+  "dependencies": {
+    "@clickhouse/client": "1.25.0",
+    "@nextanalytica/core": "workspace:*",
+    "@nextanalytica/tracker": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

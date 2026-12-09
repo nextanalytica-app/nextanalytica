@@ -1,0 +1,20 @@
+/* The real app over the prototype's CSS: the screen fills the window instead of a scaled 1440x900 frame, and the few
+   things the prototype never needed. Loaded last. */
+body{display:block;padding:0;background:var(--page);min-height:100%}
+#root{height:100dvh}
+.stage{width:100%;height:100%}
+.screen{width:100%;height:100%;transform:none;border-radius:0;box-shadow:none}
+body.home-dark{background:#121212}
+
+.btn.danger{background:#d70015;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.btn.danger:hover{background:#b80012}
+.btn[disabled],.headact[disabled]{opacity:.35;pointer-events:none}
+.auth-brand{display:inline-flex;align-items:center;gap:6px}
+.auth-brand svg{width:28px;height:28px;stroke-width:2.2}
+.pop button[disabled]{cursor:default}
+.pop button[disabled]:hover{background:none}
+.skf a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.skf a.btn svg{width:14px;height:14px}
+.skf .code{margin:0}
+.lhint.bad{color:#d14a2b}
+.agentbtn .ag-t{white-space:nowrap}

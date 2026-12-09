@@ -1,0 +1,13 @@
+## Does your site let AI bots in?
+
+The free [AI visibility checker](/tools/ai-visibility-check) reads your robots.txt for 22 AI bots, sorted by why they come, and asks for your home page as GPTBot, with no sign-up. It also checks noindex, the words in your HTML before scripts run, llms.txt and schema.org.
+
+## How do you see it on your site?
+
+No bot runs your analytics tag, so Google Analytics 4 and other tag-based tools never show it. nextanalytica counts it from your server: a small sender on a Cloudflare Worker, Next.js middleware or the WordPress plugin passes one hit for each request from an AI crawler, after your site has answered, and nothing about people. Your agent then reads which bots came, which pages they read and whether each hit is real, and can add the sender for you. See [AI crawlers](/docs/tracking/ai-crawlers).
+
+This command adds nextanalytica to Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```

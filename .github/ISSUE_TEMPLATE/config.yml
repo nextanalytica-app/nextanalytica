@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue
+    url: https://nextanalytica.app/security
+    about: Please report vulnerabilities privately, by email, not in an issue.
+  - name: Docs
+    url: https://nextanalytica.app/docs
+    about: How to set up tracking, connect your agent and use skills.

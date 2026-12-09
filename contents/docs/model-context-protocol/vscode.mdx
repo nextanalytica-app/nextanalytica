@@ -1,0 +1,42 @@
+---
+title: VS Code
+seoTitle: Analytics MCP server for VS Code agent mode
+description: Add nextanalytica's web analytics MCP server to VS Code's agent mode with one mcp.json file, then sign in once in the browser and ask away.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+import Untested from "./_snippets/untested.mdx"
+
+VS Code's agent mode connects to nextanalytica's remote MCP server. It takes one command and a sign-in.
+
+## Setup
+
+Run this in a terminal to add the server to your VS Code profile:
+
+```bash
+code --add-mcp '{"name":"nextanalytica","type":"http","url":"https://mcp.nextanalytica.app/mcp"}'
+```
+
+Or [add it to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522nextanalytica%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.nextanalytica.app%252Fmcp%2522%257D) in one click, or add it to one workspace's file, or run **MCP: Add Server** from the Command Palette:
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "nextanalytica": {
+      "type": "http",
+      "url": "https://mcp.nextanalytica.app/mcp"
+    }
+  }
+}
+```
+
+Start it from the file's **Start** link. The first time the client connects, it opens your browser to sign in to nextanalytica. Sign in as yourself; your agent then sees what you can see.
+
+<Untested />
+
+## Check it works
+
+In Chat, in agent mode, ask "Which projects do I have in nextanalytica?".
+
+<SharedContent />

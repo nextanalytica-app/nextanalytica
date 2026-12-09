@@ -1,0 +1,13 @@
+{
+  "name": "@nextanalytica/ingest",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Go service: Kafka events → ClickHouse. The scripts let turbo run it with the rest.",
+  "scripts": {
+    "typecheck": "go vet ./... && go vet -tags integration ./...",
+    "test": "go test ./...",
+    "test:integration": "go test -count=1 -tags integration ./...",
+    "build": "go build -o dist/ingest ."
+  }
+}

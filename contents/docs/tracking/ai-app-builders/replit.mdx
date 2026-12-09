@@ -1,0 +1,48 @@
+---
+title: Replit
+seoTitle: Add analytics to a Replit app, cookieless
+description: Add nextanalytica to an app built with Replit Agent: a prompt in the chat or one line in the app's head, then ask your own agent about visits and sign-ups.
+showTitle: true
+---
+
+import Prompt from "./_snippets/prompt.mdx"
+import BuilderMcp from "./_snippets/builder-mcp.mdx"
+import AfterTheTag from "./_snippets/after-the-tag.mdx"
+
+Replit Agent builds full-stack apps from a chat, in any framework, and publishes them on a `replit.app` address. To count your app's visits with nextanalytica, ask the Agent to add the tag to every page, then publish again.
+
+## How do you add nextanalytica to Replit?
+
+<Prompt />
+
+Replit has no setting for code in the `<head>`, and where the head lives depends on the stack the Agent chose. That's why the chat is the surest way.
+
+## Where does the line go if you edit the code?
+
+Open the file tree and find the app's stack:
+
+| If the app has | The line goes in |
+| --- | --- |
+| `index.html` and `vite.config` (React with Vite) | `index.html`, inside `<head>` |
+| `app/layout.tsx` (Next.js) | The root layout, with `next/script`: see [Next.js](/docs/platforms/nextjs) |
+| Server-rendered HTML templates | The shared template's `<head>` |
+
+For other frameworks, see [Add the tag](/docs/tracking/installation#where-does-the-tag-go).
+
+## Can Replit Agent connect to nextanalytica?
+
+Replit Agent adds remote [MCP servers](https://docs.replit.com/build/connect-via-mcp) with OAuth.
+
+<BuilderMcp />
+
+## What about Replit's own analytics?
+
+Replit's Project Analytics counts visits to published apps when you switch it on. Keep it if you like. Add nextanalytica when you want conversions, AI assistants as their own channel and your own agent reading the numbers. See [Why not the builder's own analytics?](/docs/tracking/ai-app-builders#why-not-the-builders-own-analytics)
+
+<AfterTheTag />
+
+## Next steps
+
+- [AI app builders](/docs/tracking/ai-app-builders)
+- [Add the tag](/docs/tracking/installation)
+- [Custom events](/docs/tracking/custom-events)

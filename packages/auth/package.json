@@ -1,0 +1,15 @@
+{
+  "name": "@nextanalytica/auth",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Sign-in on the global layer (BACKLOG E5.2): email links, accounts, browser sessions, the mailer. Shared by the App API and the MCP server's OAuth sign-in.",
+  "exports": { ".": "./src/index.ts", "./*": "./src/*.ts" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": { "pg": "8.23.1" },
+  "devDependencies": { "@types/node": "^26.6.11", "@types/pg": "^8.15.6", "typescript": "^7.0.2", "vitest": "^5.1.2" }
+}

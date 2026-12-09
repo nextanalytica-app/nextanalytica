@@ -1,0 +1,45 @@
+---
+title: Claude app
+seoTitle: Analytics connector for the Claude app | nextanalytica
+description: Add nextanalytica's web analytics MCP server to the Claude app, on the web or desktop, as a custom connector in four steps, then sign in once.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+
+The Claude app, on the web and on desktop, is one of the two clients we test ourselves. It connects to nextanalytica as a custom connector, and you sign in once in the browser.
+
+## Server address
+
+```text
+https://mcp.nextanalytica.app/mcp
+```
+
+## Add the connector
+
+1. Open **Customize** > **Connectors**.
+2. Click **+ Add**, then **Add custom connector**.
+3. Name it **nextanalytica**, paste the address, and click **Add**.
+4. Click **Connect** and sign in to nextanalytica in the window that opens.
+
+Each person adds their own connector. A teammate's connection doesn't connect you. On a Team or Enterprise plan, an owner adds the connector once in **Organization settings** > **Connectors**, and each person then clicks **Connect** in **Customize** > **Connectors**.
+
+## Check it works
+
+In a new chat, ask "Which projects do I have in nextanalytica?". Claude lists your sites.
+
+## Charts in the chat
+
+Answers from `query` show as a chart in the Claude app, on the web and on desktop: trends, funnels and retention. You can switch what you see without asking again in words.
+
+| Answer | What you can switch |
+| --- | --- |
+| Trends | Bar, line or table; the period; compare with the previous period; the breakdown (channel, country, device, route or UTM source); the metric when the answer has several |
+| Funnels | Bar or table; the period; the breakdown (channel, country, device, UTM campaign or landing route) |
+| Retention | Grid or table; the period |
+
+`dev_report` and `check_release` show their errors as cards: the error's type and message, the file and line it was thrown in, and how often it was seen. On a `dev_report` card, **Refresh** asks again.
+
+Each switch asks nextanalytica again with your own access, so a chart shows only what you can already read. Claude Code in a terminal and other clients that don't show charts get the same answer as text.
+
+<SharedContent />

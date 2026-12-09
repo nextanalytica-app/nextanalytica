@@ -1,0 +1,67 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"includes": [
+			"apps/**/*.ts",
+			"apps/**/*.tsx",
+			"packages/**/*.ts",
+			"packages/**/*.tsx",
+			"ee/**/*.ts",
+			"ee/**/*.tsx",
+			"!**/dist",
+			"!**/node_modules",
+			"!**/*.d.ts"
+		]
+	},
+	"formatter": { "enabled": false },
+	"assist": { "enabled": false },
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"correctness": {
+				"noUnusedImports": "error",
+				"noUnusedVariables": "error",
+				"useExhaustiveDependencies": "off"
+			},
+			"nursery": {
+				"noFloatingPromises": "error",
+				"noMisusedPromises": "error"
+			},
+			"suspicious": {
+				"noExplicitAny": "warn",
+				"noAssignInExpressions": "off",
+				"noDoubleEquals": "off",
+				"noControlCharactersInRegex": "off",
+				"useIterableCallbackReturn": "off",
+				"noDuplicateTestHooks": "off",
+				"noShadowRestrictedNames": "off",
+				"noImplicitAnyLet": "off",
+				"noThenProperty": "off",
+				"noArrayIndexKey": "off",
+				"noConfusingVoidType": "off",
+				"noDocumentCookie": "off",
+				"noNonNullAssertedOptionalChain": "off"
+			},
+			"style": {
+				"noNonNullAssertion": "off",
+				"useTemplate": "off",
+				"useImportType": "off",
+				"useConst": "off"
+			},
+			"complexity": {
+				"useLiteralKeys": "off",
+				"noCommaOperator": "off",
+				"useOptionalChain": "off",
+				"useArrowFunction": "off",
+				"useMathMinMax": "off",
+				"noArguments": "off",
+				"noUselessFragments": "off",
+				"noUselessEscapeInRegex": "off"
+			},
+			"security": { "noDangerouslySetInnerHtml": "off" },
+			"a11y": { "preset": "none" }
+		}
+	}
+}

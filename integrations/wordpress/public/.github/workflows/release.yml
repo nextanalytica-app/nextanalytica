@@ -1,0 +1,46 @@
+# A tag v<version> makes a GitHub release with the plugin's zip and, once wordpress.org has approved the plugin and the
+# repository has the secrets SVN_USERNAME and SVN_PASSWORD, ships the same version to wordpress.org.
+# The source lives in nextanalytica's main repository; publish.sh there copies it here and pushes the tag.
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag, the readme and the plugin header name one version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          stable=$(sed -n 's/^Stable tag: *//p' nextanalytica/readme.txt | tr -d '\r')
+          header=$(sed -n 's/^ \* Version: *//p' nextanalytica/nextanalytica.php | tr -d '\r')
+          if [ "$v" != "$stable" ] || [ "$v" != "$header" ]; then
+            echo "::error::tag $v, readme.txt Stable tag $stable, plugin header Version $header: make them the same"; exit 1
+          fi
+      - run: for f in nextanalytica/*.php nextanalytica/includes/*.php; do php -l "$f" >/dev/null || exit 1; done
+      - run: zip -qr nextanalytica.zip nextanalytica -x "*.DS_Store"
+      # a re-run (once the SVN secrets are set) keeps the release and replaces its zip
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" nextanalytica.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" nextanalytica.zip --title "nextanalytica $GITHUB_REF_NAME" --notes "The WordPress plugin. Install it from wordpress.org, or upload this zip under Plugins > Add New Plugin > Upload Plugin."
+          fi
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Ready for wordpress.org?
+        id: svn
+        run: echo "ready=${{ secrets.SVN_USERNAME != '' && secrets.SVN_PASSWORD != '' }}" >> "$GITHUB_OUTPUT"
+      - if: steps.svn.outputs.ready != 'true'
+        run: echo "::notice::No SVN_USERNAME and SVN_PASSWORD secrets yet, so this version is on GitHub only. Add them once wordpress.org approves the plugin, then re-run this job."
+      - if: steps.svn.outputs.ready == 'true'
+        # pinned to a commit: this step is given the SVN password (2.3.0)
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
+        env:
+          SLUG: nextanalytica
+          BUILD_DIR: nextanalytica
+          ASSETS_DIR: assets
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

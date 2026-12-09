@@ -1,0 +1,9 @@
+{
+  "client_id": "https://nextanalytica.app/oauth/wizard.json",
+  "client_name": "nextanalytica wizard",
+  "client_uri": "https://nextanalytica.app",
+  "redirect_uris": ["http://127.0.0.1/callback"],
+  "grant_types": ["authorization_code"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}

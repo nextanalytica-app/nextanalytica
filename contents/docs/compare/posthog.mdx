@@ -1,0 +1,46 @@
+---
+title: nextanalytica vs PostHog
+seoTitle: nextanalytica vs PostHog: analytics for your agent
+description: nextanalytica vs PostHog: a web analytics your own agent reads over MCP, or a product platform with its own AI. Where each fits, and how they differ.
+showTitle: true
+---
+PostHog is a product platform: product and web analytics, session replay, feature flags, experiments, surveys, error tracking and more, with an AI analyst built in. nextanalytica does one part of that, web analytics, and hands it to your own agent.
+
+## What's the main difference?
+
+Who reads the numbers. In PostHog, people read dashboards and ask PostHog AI, which runs on your data through the models PostHog picked. In nextanalytica, your agent reads them: the Claude, Cursor or Codex you already use, under your own agreement with its provider. We run no AI model on your data.
+
+Both have an MCP server. PostHog's is a way into a large product, and it reads and writes by default (flags, experiments, dashboards, surveys). Ours is the main way in: it's built for questions like "what changed this week, and what should I fix?".
+
+## How do they compare?
+
+| | nextanalytica | PostHog |
+| --- | --- | --- |
+| What it covers | Web analytics, sources (Search Console, GA4, Bing, ChatGPT Ads, Odoo), skills | Product and web analytics, replay, flags, experiments, surveys, errors, data warehouse and more |
+| MCP server | Remote, each person signs in with OAuth | Remote, reads and writes; a read-only option |
+| AI on your data | None of ours | PostHog AI (Anthropic, OpenAI and Google models); an admin can turn it off |
+| Checks on a schedule | Skills on your team's Claude Code, and our daily rules | Alerts with thresholds or anomaly detection, and subscriptions by email or Slack |
+| Cookies | None until a visitor agrees | A cookie by default; cookieless mode is a setting |
+| Self-hosting | No | A hobby setup, not supported |
+
+## When is PostHog the better choice?
+
+When you build a product and need more than web analytics: watching sessions, rolling out features behind flags, running experiments or asking users in surveys. PostHog does all of these in one place, and we do none of them.
+
+## When is nextanalytica the better choice?
+
+When the question is about your website and its traffic, and you want the answer in your agent instead of a dashboard. Skills check the numbers on a schedule and only write when something is worth your time. There's no cookie until a visitor agrees, with no setting to find.
+
+## Can I use both?
+
+Yes. Our tag runs next to PostHog's, and each counts on its own. You can keep PostHog for the product and use nextanalytica for the website, with your agent reading both.
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Compare all](/docs/compare)
+- [PostHog MCP server](/docs/compare/posthog-mcp)
+- [PostHog alternatives](/docs/compare/posthog-alternatives)
+- [PostHog vs Plausible](/docs/compare/posthog-vs-plausible)
+
+We checked PostHog's side on its own pages in November 2026: [MCP](https://posthog.com/docs/model-context-protocol), [PostHog AI](https://posthog.com/docs/posthog-ai), [alerts](https://posthog.com/docs/alerts) and [cookies](https://posthog.com/docs/libraries/js/persistence).

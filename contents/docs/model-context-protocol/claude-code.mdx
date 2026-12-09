@@ -1,0 +1,66 @@
+---
+title: Claude Code
+seoTitle: Add an analytics MCP server to Claude Code
+description: Add nextanalytica's web analytics MCP server to Claude Code with one command and sign in in the browser; an agent key is for a server with no browser.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+
+Claude Code is one of the two clients we test ourselves, and it connects to nextanalytica's remote MCP server with one command. Do it once, for every project.
+
+## Server address
+
+```text
+https://mcp.nextanalytica.app/mcp
+```
+
+## Quick setup
+
+This is the path we recommend. Click **Install with your agent** in **Site** and paste the message into Claude Code. It runs the command below and asks you to sign in in the browser, then tells you what it sees on your site.
+
+## Manual setup
+
+1. Run, in your terminal:
+
+```bash
+claude mcp add --scope user --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+2. Start Claude Code, run `/mcp`, choose **nextanalytica**, and sign in in the browser.
+3. Start a new session: a server added now shows its tools in a new session only.
+
+`--scope user` makes it yours in every folder.
+
+## What about a server with no browser?
+
+Use an [agent key](/docs/model-context-protocol/agent-keys) there, made in **Site** > **For developers** > **Keys** with **Make a key**:
+
+```bash
+claude mcp add --scope user --transport http nextanalytica https://mcp.nextanalytica.app/mcp --header "Authorization: Bearer na_key_…"
+```
+
+Keep the key out of files you commit. On your own computer, sign in instead: while a key is in the settings, Claude Code doesn't offer the sign-in, even after the key is revoked.
+
+## Can a plugin make Claude Code offer analytics by itself?
+
+Yes. The plugin has one skill that tells Claude Code to use nextanalytica whenever you build or deploy a website or web app. Add the marketplace and install the plugin, using these two commands:
+
+```bash
+claude plugin marketplace add nextanalytica-app/claude-code-plugin
+claude plugin install nextanalytica@nextanalytica
+```
+
+The skill only connects the server if it is missing and follows the server's instructions, so it never differs from [what your agent does](/docs/model-context-protocol/agent-setup).
+
+## Check it works
+
+`claude mcp list` says **Connected**. Then ask "Call get_context for shop.example".
+
+## Can Claude Code load my skills?
+
+Yes, as a plugin. Ask "Install my nextanalytica skills in Claude Code" and it calls `get_skills_plugin`.
+
+<SharedContent />
+
+Other servers worth adding, and how Claude's three ways of adding them differ: [MCP servers for Claude](/docs/model-context-protocol/claude-mcp-servers).

@@ -1,0 +1,48 @@
+---
+title: Google Search Console
+seoTitle: Google Search Console data for your agent | nextanalytica
+description: Read the Google searches that show your site, with clicks, impressions and position by page and query, next to your visits, in your own agent.
+showTitle: true
+---
+## Requirements
+
+- Your site is a property in [Google Search Console](https://search.google.com/search-console). A Domain property (`sc-domain:shop.example`) covers every address of the site, so it's the one to pick if you have the choice; a URL-prefix property (`https://shop.example/`) works too.
+- The Google account you sign in with can see that property.
+
+We ask Google for one permission, and it's read-only: **View Search Console data for your verified sites**.
+
+## What does it sync, and how often?
+
+Clicks, impressions and position by day, page, search query, device and country. Countries are three-letter ISO codes (`USA`, `DEU`), as Search Console gives them; Google Analytics 4's have two letters (`US`). We sync **every hour** and read the last **30 days** again each time, because Google fills in the newest days late. Search Console's days are Google's own (Pacific time), and the newest two or three days aren't complete yet, so read a dip there with care: Google is still filling it in.
+
+## How far back does it go?
+
+Google keeps 16 months, and when you connect a property we import all of them, newest first. For each day we keep the top 25,000 rows Google returns (it orders them by clicks), so on a big site the rarest queries of older days are missing. **Connections** > **Google Search Console** shows, under **Reads**, how far the import has got ("Importing, back to Feb 2026", then "From 2025-07-20"), and your agent sees the same in `get_context` and `describe_data`. It can take a few hours. If it stops after repeated errors, the same line says so and we try again a day later. If the project has two Search Console connections (two Google accounts), only the first one connected imports the history.
+
+These daily numbers are kept while the project exists, so they stay after Google drops them. They are totals, with no personal data. Your agent can compare a period with the same one last year once the history is long enough. Your own visits and events stay 13 months.
+
+If you choose another site, the numbers of the one before are deleted and the new one's history is imported.
+
+## Which property does it read?
+
+When the Google account can see one property that is your project's domain, we read it on our own. When it sees several, or none of them is your domain, **Connections** > **Google Search Console** asks you to choose. You can change the choice there later: click the **Reads** row under **Account**.
+
+If your site isn't in the list, add it in Search Console first, then click **Check again**: once it's there, we read it on our own.
+
+## Troubleshooting
+
+### "Choose which one this project reads, in Sources"
+
+The Google account can see several properties, or none that is your domain. Open the source and choose one.
+
+### "This sign-in can't read anything here: connect another account"
+
+The Google account has no Search Console property. Add your site in Search Console, or disconnect and sign in with the account that has it.
+
+### "Search Console refused our access: connect it again"
+
+The sign-in expired, or its permission was removed in your Google account. Sign in again from the source's page; the sync picks up where it stopped.
+
+## What about open-source Search Console MCP servers?
+
+They run on your computer with your own Google Cloud credentials. See [Google Search Console MCP](/docs/compare/google-search-console-mcp) for how they compare with this source.

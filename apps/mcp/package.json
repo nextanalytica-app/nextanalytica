@@ -1,0 +1,41 @@
+{
+  "name": "@nextanalytica/mcp",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The MCP server every member's agent and every scheduled run talks to (DATA-ARCHITECTURE §7.7, §8.1).",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:integration": "vitest run -c vitest.integration.config.ts",
+    "demo": "tsx scripts/dev-demo.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "tools:list": "tsx scripts/tool-list.ts",
+    "ui:build": "tsx scripts/build-ui.ts"
+  },
+  "dependencies": {
+    "@clickhouse/client": "1.25.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@nextanalytica/auth": "workspace:*",
+    "@nextanalytica/core": "workspace:*",
+    "@nextanalytica/data": "workspace:*",
+    "@nextanalytica/db": "workspace:*",
+    "@nextanalytica/platform": "workspace:*",
+    "@nextanalytica/tracker": "workspace:*",
+    "express": "5.3.0",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.15.6",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,42 @@
+---
+title: Googlebot
+seoTitle: What Is Googlebot? User Agents, robots.txt and Verification
+description: Googlebot crawls the web for Google Search and renders pages in Chromium. Its user agents, robots.txt rules, how to slow it down and how to verify it's Google.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Googlebot is the crawler of Google Search. It comes in two types, Smartphone and Desktop, and most requests come from the smartphone one, since Google indexes the mobile version of a page first. After fetching a page, Google renders it in a headless Chromium and runs its JavaScript, so Googlebot can run your analytics tag.
+
+We checked Google's [Googlebot page](https://developers.google.com/search/docs/crawling-indexing/googlebot) and its [common crawlers page](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) on November 30, 2026.
+
+## What does Googlebot's user agent look like?
+
+`W.X.Y.Z` stands for the current Chrome version, so match it with a wildcard:
+
+```text
+Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/W.X.Y.Z Safari/537.36
+```
+
+Rarely, it sends the short `Googlebot/2.1 (+http://www.google.com/bot.html)`.
+
+## Does Googlebot follow robots.txt?
+
+Yes, always, when it crawls on its own. Both types answer to one token, `Googlebot`, so robots.txt can't tell them apart; `Googlebot-Image`, `Googlebot-Video` and `Googlebot-News` follow `Googlebot` rules too. Blocking a page from crawling doesn't keep it out of results: a blocked address can still show up. To keep a page out, use `noindex` and let Googlebot read it.
+
+Google doesn't support `Crawl-delay`. For most sites, Google says Googlebot shouldn't come more than once every few seconds on average. To slow it in an emergency, answer with 500, 503 or 429 for a few hours; after a day or two, pages may start dropping from the index.
+
+## How do you know it's really Google?
+
+Look up the address: the name must end in `googlebot.com`, `google.com` or `googleusercontent.com`, and looking that name up again must return the same address. Or match it against Google's list at `https://developers.google.com/static/crawling/ipranges/common-crawlers.json`. See Google's [verification page](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests).
+
+<SeeCrawler />
+
+## Next steps
+
+- [Google-Extended](/docs/tracking/bots/google-extended)
+- [GoogleOther](/docs/tracking/bots/googleother)
+- [Bingbot](/docs/tracking/bots/bingbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

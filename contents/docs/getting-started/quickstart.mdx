@@ -1,0 +1,61 @@
+---
+title: Quickstart
+seoTitle: Quickstart: set up agent-ready web analytics
+description: Add your site, put the tag on it, connect your agent and ask your first question, in about ten minutes.
+showTitle: true
+---
+This page takes you from nothing to your agent answering "How is my site doing?" from your own data. It's five steps and about ten minutes, and the last step is asking a question.
+
+> **Tip:** In a hurry? Your agent can do steps 3 and 4 for you. Paste the prompt from [For agents](/docs/getting-started/for-agents) into it.
+
+## 1. Sign up
+
+Open [dash.nextanalytica.app](https://dash.nextanalytica.app) and sign in with Google, GitHub or your email. Signing in the first time makes your account.
+
+## 2. Add your site
+
+Click **Add a project** and give:
+
+- **Domain:** your site's address without `https://`, such as `shop.example`.
+- **Region:** where its data is kept. It can't move later.
+- **Time zone:** the days your numbers are counted in.
+
+See [Projects and regions](/docs/getting-started/projects-and-regions).
+
+## 3. Add the tag (Required)
+
+Open **Site** and copy your tag line. It looks like this, with your project's own key:
+
+```html title="index.html"
+<script async src="https://t.nextanalytica.app/t.js" data-project="na_…"></script>
+```
+
+Put it in the `<head>` of every page, in your site's shared layout. [Where it goes in each framework](/docs/tracking/installation).
+
+**Check it worked:** click **Check again** in **Site**. It opens your site, and one visit with the tag proves the site is yours. The domain turns live within about a minute.
+
+## 4. Connect your agent (Required)
+
+Add the nextanalytica MCP server to your agent. In Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+Then sign in when your agent opens the browser. Other agents: [Claude Code](/docs/model-context-protocol/claude-code), [other clients](/docs/model-context-protocol).
+
+**Check it worked:** ask your agent "Which projects do I have in nextanalytica?". It lists your site.
+
+## 5. Ask your first question
+
+```text
+How did shop.example do this week?
+```
+
+Here's what happens next: your agent reads your project's context first, then the numbers. When the data can't answer, it says so instead of guessing.
+
+## Next steps
+
+- [Connect sources](/docs/sources): Search Console, Google Analytics 4, ads and orders.
+- [Skills and schedules](/docs/skills): a weekly check-up without asking.
+- [What your agent can ask](/docs/model-context-protocol/use-cases): questions that work well.

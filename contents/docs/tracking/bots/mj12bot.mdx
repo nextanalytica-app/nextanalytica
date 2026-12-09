@@ -1,0 +1,37 @@
+---
+title: MJ12bot
+seoTitle: What Is MJ12bot? Majestic's Link Crawler
+description: MJ12bot is Majestic's distributed crawler mapping links between sites. How it reads robots.txt, its 20-second crawl delay cap and why its addresses vary.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+MJ12bot is the crawler of Majestic, a UK company whose index maps the links between websites (its Site Explorer). It's a distributed crawler run by a community of volunteers, so its requests come from addresses all over the world, and for now it collects only the graph of links.
+
+We checked Majestic's [MJ12bot page](https://mj12bot.com/) on November 30, 2026.
+
+## What does MJ12bot's user agent look like?
+
+Majestic's page names the versions, not a full string: the current one is **v1.4.8**, in use since April 2017. Match `MJ12bot` in the user agent.
+
+## Does MJ12bot follow robots.txt?
+
+Yes, and `Crawl-delay` up to **20** seconds; a higher value counts as 20. A `MJ12bot` group replaces your `*` group entirely, so repeat the delay there. Several MJ12bots may still visit at the same time. A `rel="nofollow"` link doesn't stop it; a `Disallow` does. If it can't fetch your robots.txt, it assumes it may crawl, though some answers, such as 403, count as a full block.
+
+```text
+User-agent: MJ12bot
+Crawl-delay: 10
+```
+
+## How do you know it's really Majestic?
+
+Its addresses are spread worldwide, so there is no list and no host name to check, and Majestic advises against blocking it by address. Instead, you can email Majestic for an agreed code that its crawler then sends in a `CRAWLER-IDENT` header.
+
+<SeeCrawler />
+
+## Next steps
+
+- [AhrefsBot](/docs/tracking/bots/ahrefsbot)
+- [SemrushBot](/docs/tracking/bots/semrushbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

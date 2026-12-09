@@ -1,0 +1,94 @@
+---
+title: Shopify stack
+seoTitle: Connect Klaviyo and Gorgias to your analytics agent
+description: Connect Klaviyo and Gorgias read only, so your agent reads them next to nextanalytica. And what to do for Recharge and BigQuery.
+showTitle: true
+---
+The tools around a Shopify store keep their own data: Klaviyo its email revenue, Gorgias its support tickets, Recharge its subscriptions and BigQuery your exports. Klaviyo and Gorgias run their own MCP servers, so an owner or admin connects each one once as a [connector](/docs/skills/connectors), and everyone's agent reads it next to your nextanalytica data.
+
+Nothing is copied into nextanalytica. Your agent asks Klaviyo or Gorgias through the connector, asks nextanalytica for the visits and revenue, and puts the two side by side.
+
+> **Note:** Available in nextanalytica Cloud.
+
+## Which tools connect, and how?
+
+| Tool | How it connects | What your agent can do |
+| --- | --- | --- |
+| Klaviyo | A connector to Klaviyo's own MCP server, signed in with Klaviyo | Read campaign and flow performance, segments and profiles |
+| Gorgias | A connector to Gorgias's own MCP server, signed in with Gorgias | Read tickets, customers, satisfaction scores and support stats |
+| Recharge | Recharge has no MCP server of its own | Read renewals as Shopify orders: see [What about Recharge?](#what-about-recharge) |
+| BigQuery | Google's own MCP server, added to your agent rather than as a connector | Run read-only queries: see [What about BigQuery?](#what-about-bigquery) |
+
+## How do I connect Klaviyo or Gorgias?
+
+1. Open **Connections** and search for **Klaviyo** or **Gorgias**.
+2. Click **Connect Klaviyo** (or **Connect Gorgias**).
+3. Sign in to the tool if it asks, and approve the access it lists. Gorgias asks for your Gorgias subdomain first.
+4. Back in nextanalytica, the tool shows as connected, with its actions under **Can act**.
+
+Only the project's owners and admins connect tools. In Klaviyo, your role must be Owner, Admin or Manager. Gorgias lets anyone on any Helpdesk plan connect.
+
+> **Note:** A connector reads as the person who connected it, for everyone on the project: your agent sees what that person's Klaviyo or Gorgias role can see. Connect with an account whose access fits the whole team.
+
+> **Note:** Gorgias calls its MCP server a beta, so the actions it offers can change.
+
+## What can my agent ask?
+
+Ask in plain words; your agent calls `list_connectors` to see what it can read, then `call_connector` and nextanalytica's own tools.
+
+- "Compare last month's email revenue in Klaviyo with the revenue nextanalytica credits to the Email channel."
+- "Which Klaviyo campaigns last week got the most clicks, and how many visits did each bring to the site?"
+- "How many Gorgias tickets did we get each week this quarter, next to our revenue?"
+- "Did tickets about shipping go up in the week our checkout conversion fell?"
+
+Klaviyo and nextanalytica count a sale differently. Klaviyo credits an email when someone bought within its own window after opening or clicking it; nextanalytica credits the visits before each order (see [Attribution models](/docs/learn/attribution)). Expect the two numbers to differ, and ask your agent where the gap comes from.
+
+Klaviyo links show up as a campaign in nextanalytica only when Klaviyo adds UTM tags to them. See [UTM tags](/docs/learn/utm-tags).
+
+## What stays read only?
+
+Both connect read only:
+
+- **Klaviyo** is asked for its read-only server, which leaves out every tool that writes.
+- **Gorgias** has no read-only switch, so nextanalytica keeps only the actions Gorgias marks read only. Your agent has no other Gorgias action to call, so a reply to a customer, a macro or a rule change can't go out through it.
+
+Want your agent to draft a Klaviyo campaign or tag a Gorgias ticket? Add the tool by its address as well: **Connections** > **Connect any other tool**, with `https://mcp.klaviyo.com/mcp` or `https://mcp.gorgias.com/mcp`, under a name of its own such as "Klaviyo with writes". Then every action the tool doesn't mark read only waits for a person's yes, and after your agent has read outside text, a project owner's or admin's too. See [Agent steering](/docs/model-context-protocol/steering).
+
+> **Note:** In Gorgias, a reply or a macro reaches your customers the moment it runs. Keep the read-only connector unless your team needs those actions.
+
+## Where does the data go?
+
+- **It stays in Klaviyo and Gorgias.** Each call goes to the tool and its answer goes to your agent. We don't keep the answers.
+- **The sign-in is sealed** in our secrets store and opened only for one call at a time.
+- **Every call is logged** with who made it, the action, what it touched (an id or a name) and whether it worked, for **12 months**. See it in **Connections** > **What agents did in your tools**.
+- **Your agent's provider** gets what your agent reads, under that provider's terms.
+- **Disconnect** takes the sign-in back at the tool and deletes it here. Block the connector for the team with the **Can act** switch on its page.
+
+## What about Recharge?
+
+Recharge doesn't run an MCP server of its own, so it has no connector.
+
+Recharge places each subscription order in your Shopify store as an order, so the [Shopify source](/docs/sources/shopify) already counts renewals as revenue, tied to the customer. Your agent can ask `query` with kind `ltv` which channel brought customers who keep buying:
+
+- "Which channel's first-time buyers from last quarter are still paying after 90 days?"
+- "What's the repeat rate of customers whose first order came from paid social?"
+
+nextanalytica can't tell a renewal from a one-off order, and it doesn't see subscription status, skips or cancellations.
+
+Other companies sell MCP servers for Recharge. You can add one by its address with **Connect any other tool**, but your Recharge data then passes through that company too, so we don't list them.
+
+## What about BigQuery?
+
+Google runs an MCP server for BigQuery at `https://bigquery.googleapis.com/mcp`. It signs in only apps registered with Google beforehand, which connectors can't do yet, so add it to your agent itself, next to nextanalytica. Google's guide, [Use the BigQuery MCP server](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp), shows how for each client.
+
+Your agent then queries both and joins them in its answer: "Join last month's orders in our BigQuery export with nextanalytica's revenue by channel."
+
+- **Read only:** give the Google account the roles `roles/mcp.toolUser`, `roles/bigquery.jobUser` and `roles/bigquery.dataViewer`, and ask your agent to use `execute_sql_readonly`. Google's `execute_sql` can change data; block it with an IAM deny policy if you want it gone.
+- **Limits:** a query returns at most **3,000** rows and runs for at most **3** minutes.
+- **Not a connector:** calls to BigQuery go from your agent to Google, so nextanalytica doesn't log them and can't block them.
+
+## Next steps
+
+- [Connectors](/docs/skills/connectors)
+- [Agent steering](/docs/model-context-protocol/steering)
+- [Attribution models](/docs/learn/attribution)

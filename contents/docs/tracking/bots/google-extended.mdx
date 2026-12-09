@@ -1,0 +1,30 @@
+---
+title: Google-Extended
+seoTitle: What Is Google-Extended? Opting Out of Gemini Training
+description: Google-Extended is a robots.txt name, not a crawler: it controls whether Gemini trains on your pages. What it does and doesn't do for Google Search.
+showTitle: true
+---
+Google-Extended is a name you use in robots.txt to tell Google whether your pages may be used to train future Gemini models and to ground Gemini's answers. It isn't a crawler: nothing visits your site as Google-Extended. Google crawls with its usual user agents, such as Googlebot, and reads your Google-Extended rule to decide how the content may be used. Blocking it doesn't remove your site from Google Search and isn't a ranking signal.
+
+We checked Google's [common crawlers page](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) on November 29, 2026.
+
+## How do you block Google-Extended?
+
+Add this to your robots.txt:
+
+```text
+User-agent: Google-Extended
+Disallow: /
+```
+
+Your pages stay in Google Search, which Googlebot crawls for; this rule doesn't touch it.
+
+## Why does Gemini traffic look like search?
+
+Because Gemini reads pages through Google's search crawlers, a fetch for Gemini can't be told apart from a fetch for Google Search. So no analytics can show Gemini's page reads as their own. Visits from Gemini still show: nextanalytica counts a visit from `gemini.google.com` in the AI assistants channel, named Gemini. See [Why don't Gemini and Copilot show up?](/docs/tracking/ai-crawlers#why-dont-gemini-and-copilot-show-up).
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [Applebot and Applebot-Extended](/docs/tracking/bots/applebot)
+- [GPTBot](/docs/tracking/bots/gptbot)

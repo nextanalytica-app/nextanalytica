@@ -1,0 +1,51 @@
+---
+title: Claude-SearchBot
+seoTitle: What Is Claude-SearchBot? Anthropic's Search Crawler
+description: Claude-SearchBot crawls pages for Claude's search results. What it reads for, how to allow or block it in robots.txt and how to see it on your site.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Claude-SearchBot is Anthropic's crawler for search: it reads pages to improve the relevance and accuracy of Claude's search results. It isn't the training crawler; that's `ClaudeBot`. Blocking Claude-SearchBot may make your site less visible when people search with Claude.
+
+We checked Anthropic's [crawler page](https://support.claude.com/en/articles/8896518) on November 30, 2026.
+
+## How is Claude-SearchBot different from ClaudeBot and Claude-User?
+
+| Bot | What it's for | What blocking it does |
+| --- | --- | --- |
+| `ClaudeBot` | Training Claude | Your future pages are left out of training |
+| `Claude-SearchBot` | Claude's search results | May reduce your visibility in Claude's search |
+| `Claude-User` | A page a person asks Claude about | May reduce your visibility when people ask Claude |
+
+Each name is its own robots.txt setting, so you can block training and keep search.
+
+## How do you allow search but block training?
+
+```text
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+```
+
+Anthropic says its bots follow robots.txt, and also supports `Crawl-delay` to slow a crawler down instead of blocking it.
+
+## How do you know it's really Claude-SearchBot?
+
+Its requests come from the addresses at `https://claude.com/crawling/bots.json`, the same list as Anthropic's other bots. nextanalytica checks each hit against it and marks it `verified` or `unverified`.
+
+## Why watch Claude-SearchBot?
+
+It decides whether Claude can find you when a person searches. If it reads your pages and `Claude-User` fetches follow, your pages are reaching people through Claude. Ask your agent "Which pages did Claude-SearchBot read this month?" to see what Claude knows about your site.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [ClaudeBot](/docs/tracking/bots/claudebot)
+- [Claude-User](/docs/tracking/bots/claude-user)
+- [GEO and AI search](/docs/learn/geo)

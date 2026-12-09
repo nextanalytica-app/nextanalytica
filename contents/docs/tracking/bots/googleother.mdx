@@ -1,0 +1,45 @@
+---
+title: GoogleOther
+seoTitle: What Is GoogleOther? Google's Research Crawler
+description: GoogleOther is Google's generic crawler for one-off fetches by its product teams, apart from Search. Its user agents, robots.txt rules and how to verify it.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+GoogleOther is a generic crawler Google's product teams may use to fetch public pages, for example for one-off crawls for internal research and development. It isn't Googlebot: Google says rules for GoogleOther don't affect any specific product, so blocking it leaves your place in Google Search alone. It has two variants, GoogleOther-Image and GoogleOther-Video, for image and video URLs.
+
+We checked Google's [common crawlers page](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) on November 30, 2026.
+
+## What does GoogleOther's user agent look like?
+
+Google gives a mobile and a desktop string. `W.X.Y.Z` stands for the current Chrome version, so match it with a wildcard:
+
+```text
+Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; GoogleOther)
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36
+```
+
+The variants send `GoogleOther-Image/1.0` and `GoogleOther-Video/1.0`.
+
+## Does GoogleOther follow robots.txt?
+
+Yes: Google's common crawlers always obey robots.txt when they crawl on their own. A `GoogleOther` rule covers the image and video variants too, since they match that token as well. Google doesn't support `Crawl-delay`; to slow it for a few hours, Google says to answer with 500, 503 or 429.
+
+```text
+User-agent: GoogleOther
+Disallow: /
+```
+
+## How do you know it's really Google?
+
+Look up the address: its name ends in `googlebot.com` (`crawl-***-***-***-***.googlebot.com`), and looking that name up again returns the same address. Or match it against Google's list at `https://developers.google.com/static/crawling/ipranges/common-crawlers.json`. See Google's [verification page](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests).
+
+<SeeCrawler />
+
+## Next steps
+
+- [Googlebot](/docs/tracking/bots/googlebot)
+- [Google-Extended](/docs/tracking/bots/google-extended)
+- [Web crawlers list](/docs/tracking/crawlers-list)
+- [Bot traffic](/docs/learn/bot-traffic)

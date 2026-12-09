@@ -1,0 +1,43 @@
+---
+title: nextanalytica vs Google Analytics
+seoTitle: nextanalytica vs Google Analytics 4: GA4 for your agent
+description: nextanalytica vs Google Analytics 4: where each fits, how their MCP servers differ, and how to read GA4 next to our own data with your agent.
+showTitle: true
+---
+Google Analytics 4 is free analytics built for marketing, tied into Google Ads. nextanalytica is web analytics your agent reads. They answer different questions, and you can use both.
+
+## What's the main difference?
+
+Who reads the numbers, and what it takes to get there. Google Analytics is made for people working in its reports, with Ask Advisor (Gemini) built in. Its MCP server is open source: you run it on your own computer or host it yourself, with your own Google Cloud setup ([how it works](/docs/compare/google-analytics-mcp)). Ours is remote: each person adds one address to their agent and signs in.
+
+## How do they compare?
+
+| | nextanalytica | Google Analytics 4 |
+| --- | --- | --- |
+| Made for | Your agent, reading web analytics | Marketing reports, tied to Google Ads |
+| MCP server | Remote, each person signs in with OAuth | Open source; runs on your computer, or as a service you host with OAuth (since 1.0); reads, with a few writes you turn on |
+| AI on your data | None of ours | Ask Advisor (Gemini) |
+| Checks on a schedule | Skills your agent runs, and our daily rules | Automated and custom insights, scheduled report emails |
+| Cookies | None until a visitor agrees | The `_ga` cookie; consent needed in the EU |
+| Self-hosting | No | No |
+
+## When is Google Analytics the better choice?
+
+When you run Google Ads and want conversions to flow back into your campaigns, or need its audiences and the rest of Google's marketing tools.
+
+## When is nextanalytica the better choice?
+
+When you want answers instead of reports. Your agent asks, skills check the numbers on a schedule, and there's no cookie until a visitor agrees.
+
+## Can I use both?
+
+Yes, and we read it for you. Connect Google Analytics 4 as a source, and your agent reads its sessions and conversions next to the visits our tag counts. See [Google Analytics 4](/docs/sources/ga4).
+
+## Next steps
+
+- [Connect Google Analytics 4](/docs/sources/ga4)
+- [Compare all](/docs/compare)
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)
+- [Google Analytics scopes](/docs/learn/google-analytics-scopes)
+
+We checked Google's side on its own pages in November 2026: [the MCP server](https://github.com/googleanalytics/google-analytics-mcp), [Ask Advisor](https://support.google.com/analytics/answer/16675569) and [insights](https://support.google.com/analytics/answer/9443595).

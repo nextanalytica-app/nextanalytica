@@ -1,0 +1,342 @@
+Example prompts per MCP tool, for Reference > MCP tools (src/docs/gen/mcp-tools.ts). One `## tool_name` per listed tool;
+a test fails when a tool is missing here or a section names a tool the server doesn't list.
+
+## list_projects
+
+Example prompts:
+
+- "Which sites do I have in nextanalytica?"
+- "Is shop.example in my projects?"
+
+Returns each project's domain, region and your role on it.
+
+## create_project
+
+Example prompts:
+
+- "Set up nextanalytica for this app."
+
+Makes a project with a name and no domain needed yet, and returns its id and tag key. Asking again with the same name gives the same project.
+
+## add_domain
+
+Example prompts:
+
+- "The app is deployed at app.example.com. Add that address to nextanalytica."
+
+Gives the project the address the app is served from. Development addresses such as localhost are refused.
+
+## add_app
+
+Example prompts:
+
+- "Add the iOS and Android versions of this app to nextanalytica."
+
+Registers a mobile app in the project by its iOS bundle identifier or its Android application id, once per platform. Your agent then adds the React Native SDK. A project can have up to 10 apps.
+
+## make_server_key
+
+Example prompts:
+
+- "Make a server key so the backend can send events."
+
+Returns the key once. Your agent keeps it in an env variable, never in a committed file. A project that has a key already gets a new one only after you say yes.
+
+## go_live
+
+Example prompts:
+
+- "The app is in real use now. Start counting its events."
+
+Makes the project live, so its events count from then on. Your agent asks you first.
+
+## check_setup
+
+Example prompts:
+
+- "Has nextanalytica seen my app yet?"
+
+Returns each host that sent something, the project's domains, whether it is live and what to do next.
+
+## dev_report
+
+Example prompts:
+
+- "What errors did the browser show while I tested the app locally?"
+
+Returns, for each page seen on a development host, its errors, failed requests, error statuses and load times (vitals), newest page first. It covers the last 60 minutes by default, and signals are kept 48 hours.
+
+## check_release
+
+Example prompts:
+
+- "I deployed. Did I break anything?"
+
+Returns what changed between a release (by default the newest with **5** visits) and the one before it, from real visits over the last **14 days**. New errors are listed at any traffic, new failing requests and new 404 or 5xx paths once **2** visits hit them. Error rates, load times and conversion rates are compared once each release has enough visits (**100** page views, **30** load-time samples for a route, **200** visits); until then it says when to ask again. The first release is recorded as the baseline.
+
+## mark_release
+
+Example prompts:
+
+- "I deployed the app. Mark the release."
+
+Returns the marker it stored, for an app that can't put its version on the tag. Events without a release from that time on count as a new release, named `marker:` and the time, in check_release.
+
+## get_context
+
+Example prompts:
+
+- "How is shop.example doing?" (your agent calls it first, before any answer)
+
+Returns the project's facts (region, time zone, currency, kept days, tag status) and the instructions and memory your team set.
+
+## list_skills
+
+Example prompts:
+
+- "Which skills do I have on shop.example, and when do they run?"
+
+Returns your skills with their schedules, what your teammates use, and the built-in skills you haven't added.
+
+## get_skills_plugin
+
+Example prompts:
+
+- "Install my nextanalytica skills in Claude Code."
+
+Returns a private address that installs your skills on this project as a Claude Code plugin.
+
+## get_skill
+
+Example prompts:
+
+- "Run my weekly check-up on shop.example now."
+
+Returns one skill's instructions and your schedule for it, for your agent to follow.
+
+## list_connectors
+
+Example prompts:
+
+- "What can you change for me on shop.example?"
+
+Returns the tools your team connected to the project (Linear, HubSpot, Wix and others) and what each can do.
+
+## call_connector
+
+Example prompts:
+
+- "Which Linear issues are open for the checkout?"
+
+Returns the connector's answer to an action it marks read-only, such as a list of issues. Every call is logged with who made it. An action that can change something is refused here: your agent uses `act_with_connector` for it.
+
+## act_with_connector
+
+Example prompts:
+
+- "Open a Linear issue for the broken checkout form."
+
+Returns the connector's answer. Every call is logged with who made it. An action the connector doesn't mark read-only needs your yes: without `confirm: true` nothing changes, and your agent asks you first.
+
+## suggest_ideas
+
+Example prompts:
+
+- "Put the three fixes we talked about on my project page."
+
+Returns the ideas saved to the project page, up to six.
+
+## describe_data
+
+Example prompts:
+
+- "What can you measure on shop.example?"
+- "Which events does my site send?"
+
+Returns every metric and dimension with its meaning, the events and properties this project really sends, and its conversions.
+
+## get_dashboard
+
+Example prompts:
+
+- "Give me last week's overview for shop.example."
+- "How did mobile do this month?"
+- "Did ChatGPT send people to shop.example this month?"
+
+Returns the overview, top pages, referrers and UTM tags, countries, devices and conversions for the period, with the change against the period before. For the whole site it also returns a report for drawing the dashboard as a retrospective: where the numbers come from, the big facts, the goal, the latest weekly check-up, questions your agent should ask and what to set up next. A period with no visits says whether the site is collecting or the tag isn't there yet.
+
+The AI chain, the slowest part, is read on request: ask for AI assistants' fetches and visits and your agent calls `get_dashboard` with `detail` set to `ai_chain`. If one part can't be read, it says so in its own block and the rest of the dashboard is complete.
+
+## query
+
+Example prompts:
+
+- "Visitors from ChatGPT by landing page, last 30 days."
+- "Sign-up rate by channel this month against last month."
+- "Where do people drop between /pricing and /signup?"
+
+Returns the numbers for the question as a table, with the spec it ran, so the answer can be checked.
+
+## seo_queries
+
+Example prompts:
+
+- "Which Google searches almost reach page one?"
+
+Returns Google searches that showed the site, with clicks, impressions, click-through rate and average position (needs Search Console).
+
+## seo_pages
+
+Example prompts:
+
+- "Which pages rank in Google but get few clicks?"
+
+Returns the site's pages in Google Search with clicks, impressions, click-through rate and average position (needs Search Console).
+
+## find_changes
+
+Example prompts:
+
+- "Why did visits drop on Tuesday?"
+- "What moved sign-ups this week?"
+
+Returns the biggest contributors to the change, by channel, campaign, landing page, country and device.
+
+## get_timeline
+
+Example prompts:
+
+- "What happened around the drop on the 12th?"
+
+Returns dated events for the period: launches, campaigns, price changes, outages, site and tag changes.
+
+## list_insights
+
+Example prompts:
+
+- "Anything I should know about shop.example this week?"
+
+Returns signals from our rules and findings from your skills, newest first, with their numbers.
+
+## get_live
+
+Example prompts:
+
+- "Who's on the site right now?"
+
+Returns visitors and page views in the last five minutes, with their pages and channels.
+
+## check_event
+
+Example prompts:
+
+- "I'm signing up a test account now: check it sent one signup_completed with plan."
+
+Returns the event's rows since the time the test started, the values of only the keys asked, and a verdict: one, several, missing a property, none yet or which sender is yours.
+
+## get_person
+
+Example prompts:
+
+- "What did the user with id 4821 do before they upgraded?"
+
+Returns one person who consented or was identified: properties, ids, groups and visits.
+
+## find_people
+
+Example prompts:
+
+- "Who visited /pricing three times but never started a trial?"
+
+Returns the people who match, by what they did, didn't do, and how often.
+
+## get_tag
+
+Example prompts:
+
+- "Add nextanalytica to my Next.js site."
+
+Returns the project's tag line and where it goes in common frameworks. Your agent uses this line, never one written from memory.
+
+## set_conversions
+
+Example prompts:
+
+- "Count a sent contact form and a visit to /thank-you as conversions."
+- "Count clicks on Book a demo as a lead."
+
+Returns the project's new list of conversions. It replaces the old list.
+
+## set_survey
+
+Example prompts:
+
+- "Ask our buyers how they heard about us."
+- "Stop the how-did-you-hear question on the site."
+
+Returns whether the [post-conversion survey](/docs/tracking/conversion-survey) is on, and since when.
+
+## add_note
+
+Example prompts:
+
+- "Note that we raised prices on November 3."
+
+Returns the event as it was added to the project's timeline.
+
+## remember
+
+Example prompts:
+
+- "Remember that our busy season is December."
+
+Returns the note as it was saved to your team's memory, after you agreed to it.
+
+## set_goal
+
+Example prompts:
+
+- "Our goal is more bookings for a consultation by the end of December."
+- "What we want from the site now is more sign-ups."
+
+Returns the project's goal as saved. There is one: a new goal replaces the last one. Every agent on the project sees it first in `get_context`, and the weekly check-up looks at the week against it.
+
+## mark_insight
+
+Example prompts:
+
+- "Dismiss the bot traffic alert, we know about it."
+
+Returns the insight with its new state. A dismissed subject stays quiet for you for **30 days**.
+
+## link_campaign
+
+Example prompts:
+
+- "The Google Ads campaign Spring Sale uses utm_campaign spring_sale."
+
+Returns the link, so ad spend and visits of that campaign meet.
+
+## save_cohort
+
+Example prompts:
+
+- "Save the people who started checkout but didn't buy as a cohort."
+
+Returns the saved cohort and how many people are in it.
+
+## delete_cohort
+
+Example prompts:
+
+- "Delete the cohort Abandoned checkout."
+
+Returns what was deleted.
+
+## forget_person
+
+Example prompts:
+
+- "A visitor asked to be forgotten: erase user 4821."
+
+The first call erases nothing and returns what would go: how many events and ids. Called again with `confirm: true` after your yes, it erases the person and returns what was erased.

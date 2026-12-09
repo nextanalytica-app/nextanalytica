@@ -1,0 +1,27 @@
+---
+title: Connectors
+seoTitle: Connectors: let agents act in Linear, HubSpot and more
+description: Tools your team connects once, such as Linear, HubSpot, Notion or Sentry, that everyone's agent can act through, with every call logged.
+showTitle: true
+---
+A connector is a tool an owner or admin connects once for the project, so everyone's agent can act through it: open a Linear issue, update a HubSpot deal, change a page in Wix.
+
+## Add one
+
+Open **Connections**, find the tool (Linear, HubSpot, Notion, Sentry, Cloudflare and more) and click **Connect**. **Site** > **For developers** > **Connect any other tool** adds any remote MCP server of your own. Only owners and admins can add, disconnect or block connectors.
+
+## How do agents use them?
+
+- `list_connectors` shows what your agent may act through now.
+- `call_connector` runs an action the connector marks read-only: "Which Linear issues are open for the checkout?"
+- `act_with_connector` runs an action that changes something, after your yes: "Open a Linear issue for the broken checkout form."
+
+Every call is logged with who made it, in **Connections** under **What agents did in your tools**. Block a connector for the team in one click with the **Can act** switch on its page.
+
+Klaviyo and Gorgias are available in nextanalytica Cloud, and connect read only. See [Shopify stack](/docs/skills/shopify-stack-connectors) for what your agent can ask them, and for Recharge and BigQuery.
+
+> **Note:** Scheduled runs never act through connectors. A person asks their agent to.
+
+## Next step
+
+[Acting on a finding](/docs/skills/acting-on-findings)

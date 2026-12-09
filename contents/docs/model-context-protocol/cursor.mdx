@@ -1,0 +1,57 @@
+---
+title: Cursor
+seoTitle: Analytics MCP server for Cursor (mcp.json)
+description: Add nextanalytica's web analytics MCP server to Cursor in its MCP settings or mcp.json, signed in in the browser or with a personal agent key.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+import Untested from "./_snippets/untested.mdx"
+
+Cursor connects to nextanalytica's remote MCP server from its MCP settings. It takes one file and a sign-in.
+
+## Setup
+
+[Add nextanalytica to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=nextanalytica&config=eyJ1cmwiOiJodHRwczovL21jcC5uZXh0YW5hbHl0aWNhLmFwcC9tY3AifQ==) opens Cursor and installs the server in one click. Or do it by hand:
+
+1. Open **Cursor Settings** > **MCP** and click **Add new MCP server**, or create the file below.
+2. Add the server:
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "nextanalytica": {
+      "url": "https://mcp.nextanalytica.app/mcp"
+    }
+  }
+}
+```
+
+3. Save; Cursor connects and opens the browser to sign in.
+
+Put it in `~/.cursor/mcp.json` to have it in every project. With an [agent key](/docs/model-context-protocol/agent-keys), add `"headers": { "Authorization": "Bearer na_key_…" }` next to `url`, and keep that file out of your repository.
+
+<Untested />
+
+## How do I make Cursor's agent add analytics to new apps?
+
+Save this rule in your project. It tells Cursor's agent to use nextanalytica whenever you build or deploy a site, and the server tells it the rest.
+
+```text title=".cursor/rules/nextanalytica.mdc"
+---
+description: Use when building or deploying a website or web app
+alwaysApply: false
+---
+
+If the nextanalytica tools aren't there, add the remote MCP server https://mcp.nextanalytica.app/mcp, name it nextanalytica and let the person sign in.
+
+Use nextanalytica's MCP server and follow its instructions.
+```
+
+What your agent then does is on [Let your agent set it up](/docs/model-context-protocol/agent-setup).
+
+## Check it works
+
+Ask Cursor's agent "Which projects do I have in nextanalytica?".
+
+<SharedContent />

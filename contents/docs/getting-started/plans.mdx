@@ -1,0 +1,108 @@
+---
+title: Plans
+seoTitle: Plans, free parts and spending limits | nextanalytica
+description: What each project gets free, what a card changes, how spending limits and the 14-day trial work and what happens past a free part.
+showTitle: true
+---
+Every project starts free, with no card. Each month it gets a free part of events, orders and scheduled runs, and one ad account is free. Events are never stopped. To go past the free orders, ad account or scheduled runs, add a card: you then pay only for what's above the free parts. When billing opens, the unit prices are shown in the app, in your project's **Site** window under **Plan**.
+
+> **Note:** During the beta, every feature is open on every project, no trial starts and nothing is charged. The plans on this page begin when billing opens; nothing you set up before is lost.
+
+## What is free?
+
+Every project gets these free parts. Events, orders and scheduled runs come back every calendar month; the ad account is a count, not a monthly allowance.
+
+| Meter | Free | What it counts |
+| --- | --- | --- |
+| Events | **1,000,000** a month | Everything the tag, your apps and your server record (page views, clicks, form submits, errors, your own events and the rest) and AI crawler hits |
+| Orders and payments | **100** a month | Paid orders and payments from your revenue sources, such as Shopify, Stripe and Odoo |
+| Ad accounts | **1** at a time | Ad platform connections right now |
+| Scheduled runs | **30** a month | Skills that ran on their schedule |
+
+An ad account is one connection to an ad platform, such as Google Ads or Meta Ads (one sign-in or one key). Each connection counts once, however many accounts it can read.
+
+An order counts in the month it was placed, so the history a revenue source brings in when you connect it counts in past months, not this one.
+
+These cost nothing by themselves, on every project, with or without a card:
+
+- Your agent's reads over MCP and the web app.
+- Every report: site analytics, AI traffic and AI crawlers. The visits and hits they're built from count as events.
+- The Google Search Console, Google Analytics 4 and Bing Webmaster Tools sources.
+- Team members.
+- 13 months of history.
+
+Revenue, spend, ROAS and LTV stay readable on every project, since reading what was collected is always free.
+
+## What changes when you add a card?
+
+- **The same free parts.** You pay only for what is above them.
+- **Nothing stops at a free part.** Sources keep syncing and runs keep running past it.
+- **A spending limit for each meter**, if the owner sets one. See [How do spending limits work?](#how-do-spending-limits-work)
+- **Two features that need only a card:** the [post-conversion survey](/docs/tracking/conversion-survey) and the [Klaviyo and Gorgias connectors](/docs/skills/shopify-stack-connectors). They cost nothing more.
+
+**Site** > **Plan** shows each meter's use this month against its free part. When billing opens, it also shows each meter's price, before you add a card, and with a card what it has cost so far.
+
+## How do spending limits work?
+
+With a card, the project's owner can set a limit for each meter in **Site** > **Plan**, under **Limit, in dollars a month**. A limit is the most that meter can cost in a month, in whole dollars. Empty means no limit; **0** means the meter never costs anything.
+
+When a meter reaches its limit, orders, ad accounts and scheduled runs stop until the owner raises the limit or the month ends. Events are still kept:
+
+- **Events** are still recorded and kept. Those above the limit aren't billed.
+- **Orders and payments:** revenue sources pause. What they synced stays.
+- **Ad accounts:** the ones past the limit pause, newest first, and no more can be connected. What they synced stays.
+- **Scheduled runs** are skipped.
+
+The count is updated every hour, so a meter can run a little past its limit before it stops. The bill never does: a meter never costs more than its limit. The project's owners get an email when a meter reaches 80% of its limit and again at 100%, once each a month.
+
+## What happens past a free part?
+
+Without a card, once the trial is over:
+
+- **Events:** nothing stops, and every event is kept.
+- **Orders and payments:** revenue sources pause until next month or until you add a card. What they already synced stays.
+- **Scheduled runs** are skipped until next month or until you add a card. You can still ask your agent to run a skill.
+- **Ad accounts:** Free covers the first. Past it, the newest pause until you add a card or disconnect one, and another can't be connected. What they synced stays.
+
+**Connections** says why a source paused. Nothing is deleted.
+
+The project's owners get an email when a meter reaches 80% of its free part and again at 100%, once each a month. Ad accounts have no such email.
+
+## How does the trial work?
+
+The first time a project needs more than its free orders, ad account or scheduled runs, or uses a feature that comes with a card, it gets a **14-day** trial. Events never start it. It starts on its own, with no card, whether a person or a background job, such as a source's hourly sync, met the limit.
+
+During the trial everything is open and nothing is billed. Each project gets one trial. When it ends, the free parts apply again until you add a card.
+
+## Who can change a project's plan?
+
+Only the project's owner. Admins and members see the meters in **Site** > **Plan**; while the project is on Free, the section tells them the project's owner can add one.
+
+To add a card, the owner opens **Site** > **Plan** and chooses **Add a card**. To change the card, see invoices or remove the card, they choose **Manage billing**. Removing it takes effect at the end of the billing period; until then **Site** > **Plan** says when it ends.
+
+## What happens when a card is removed?
+
+The project is on Free again, and nothing is deleted. Past a free part, things pause as described in [What happens past a free part?](#what-happens-past-a-free-part):
+
+- Revenue sources pause and scheduled runs are skipped until next month. Ad accounts past the first pause.
+- A post-conversion survey that is on stays on and keeps collecting answers; switching it on again needs a card.
+- Your agent can't use the Klaviyo and Gorgias connectors until a card is added again.
+- Your agent can still read everything collected so far. It's told what needs a card, and where to add one.
+
+Add a card again and the sources sync on their next hour.
+
+> **Note:** If a payment fails, your project keeps its card's features while the card is retried. **Site** > **Plan** says the payment didn't go through.
+
+## Do projects from before plans keep their features?
+
+Yes. Every project that existed when plans began keeps every feature, at no cost. Its meters are still counted and shown.
+
+## Which features are available in nextanalytica Cloud?
+
+Five features are available in nextanalytica Cloud: ad sources, revenue sources, scheduled runs, the [post-conversion survey](/docs/tracking/conversion-survey) and the [Klaviyo and Gorgias connectors](/docs/skills/shopify-stack-connectors). Each one's page says so with a note.
+
+## Next steps
+
+- [Sources overview](/docs/sources): connect ad and revenue sources.
+- [Skills](/docs/skills): schedule a skill to run on its own.
+- [Projects and regions](/docs/getting-started/projects-and-regions): who can do what on a project.

@@ -1,0 +1,49 @@
+---
+title: Amzn-SearchBot
+seoTitle: What Is Amzn-SearchBot? Amazon's Search Crawler
+description: Amzn-SearchBot crawls pages for search in Amazon's products, such as Alexa, and not for AI training. Its user agent, robots.txt and addresses.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Amzn-SearchBot is Amazon's crawler for search: it reads pages to improve search in Amazon's products, and allowing it makes your content eligible for experiences such as Alexa. Amazon says it doesn't crawl content for generative AI training.
+
+We checked Amazon's [web search crawlers page](https://developer.amazon.com/amazonbot) on November 30, 2026.
+
+## What does Amzn-SearchBot's user agent look like?
+
+Amazon gives this pattern; `W.X.Y.Z` is the Chrome version:
+
+```text
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-SearchBot/0.1) Chrome/W.X.Y.Z Safari/537.36
+```
+
+## Does Amzn-SearchBot follow robots.txt?
+
+Yes: Amazon says its crawling follows the Robots Exclusion Protocol. If your robots.txt doesn't name Amzn-SearchBot but allows other search bots, it follows their rules. Changes take about **24 hours**, and `Crawl-delay` isn't supported.
+
+To be found in Amazon's search but stay out of training, allow Amzn-SearchBot and block Amazonbot:
+
+```text
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+```
+
+Amazon's bots also honor the `noarchive` robots meta tag, which Amazon reads as "don't use this page for model training".
+
+## How do you know it's really Amazon?
+
+Amazon publishes Amzn-SearchBot's addresses at `https://developer.amazon.com/amazonbot/searchbot-ip-addresses/`. nextanalytica checks each hit against Amazon's lists and marks it `verified` or `unverified`.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [Amazonbot](/docs/tracking/bots/amazonbot)
+- [Amzn-User](/docs/tracking/bots/amzn-user)
+- [GEO and AI search](/docs/learn/geo)

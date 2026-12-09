@@ -1,0 +1,9 @@
+<!--
+  The self-host's ClickHouse (infra/compose.selfhost.yaml mounts this into config.d): no crash reports. The image's own
+  config.xml sends them to crash.clickhouse.com, and on a customer's server nothing goes out that the customer didn't set.
+-->
+<clickhouse>
+    <send_crash_reports>
+        <enabled>false</enabled>
+    </send_crash_reports>
+</clickhouse>

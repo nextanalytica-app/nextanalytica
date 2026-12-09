@@ -1,0 +1,121 @@
+---
+title: AI crawlers list
+seoTitle: AI Crawlers List: GPTBot, ClaudeBot, PerplexityBot and More
+description: Every major AI crawler, who runs it and why it reads your pages, whether it follows robots.txt, and how to see which ones read your site.
+showTitle: true
+---
+AI crawlers are the bots AI companies send to read your pages. They come in three kinds: **training** crawlers collect pages to train models (GPTBot, ClaudeBot, CCBot), **search** crawlers build the index an assistant answers from (OAI-SearchBot, Claude-SearchBot, PerplexityBot), and **user-triggered** fetchers read a page right when a person asks an assistant about it (ChatGPT-User, Claude-User, Perplexity-User). The tables below name each one as you write it in robots.txt, its owner, why it reads and whether it follows robots.txt, from the owners' own pages.
+
+None of them runs your analytics tag, so Google Analytics 4 and other tag-based tools never see them. [nextanalytica](/) does: a small sender on your server passes their hits on, and your agent reads which bots came, which pages they read, whether each one is real, and which visits followed. See [AI crawlers](/docs/tracking/ai-crawlers).
+
+We checked each owner's page on November 29, 2026. In the tables, **robots.txt** is what the owner's page says about following it ("Not stated" when it doesn't say), and **nextanalytica** is whether a sender passes the bot's hits on. A star means the bot joined nextanalytica's list on November 29, 2026: a sender passes it from the sender's next release on, once you update it.
+
+## Which crawlers train AI models?
+
+| Bot | Owner and purpose | robots.txt | nextanalytica |
+| --- | --- | --- | --- |
+| [`GPTBot`](/docs/tracking/bots/gptbot) | OpenAI: training its models | Yes | Yes |
+| [`ClaudeBot`](/docs/tracking/bots/claudebot) | Anthropic: training its models | Yes | Yes |
+| [`Meta-ExternalAgent`](/docs/tracking/bots/meta-externalagent) | Meta: training, or indexing for its products | Not stated | Yes |
+| [`Amazonbot`](/docs/tracking/bots/amazonbot) | Amazon: its products; may train its models | Yes | Yes |
+| [`MistralAI-Training`](/docs/tracking/bots/mistralai) | Mistral: training its models | Can disallow | Yes* |
+| [`CCBot`](/docs/tracking/bots/ccbot) | Common Crawl: an open archive others train models on | Can disallow | Yes |
+
+## Which crawlers build AI search?
+
+| Bot | Owner and purpose | robots.txt | nextanalytica |
+| --- | --- | --- | --- |
+| [`OAI-SearchBot`](/docs/tracking/bots/oai-searchbot) | OpenAI: ChatGPT's search results | Yes | Yes |
+| [`Claude-SearchBot`](/docs/tracking/bots/claude-searchbot) | Anthropic: Claude's search results | Yes | Yes |
+| [`PerplexityBot`](/docs/tracking/bots/perplexitybot) | Perplexity: Perplexity's answers; not for training | Not stated | Yes |
+| [`Meta-WebIndexer`](/docs/tracking/bots/meta-webindexer) | Meta: Meta AI's search results | Not stated | Yes* |
+| [`Amzn-SearchBot`](/docs/tracking/bots/amzn-searchbot) | Amazon: Amazon's search; not for training | Yes | Yes* |
+| [`MistralAI-Index`](/docs/tracking/bots/mistralai) | Mistral: indexing; not for training | Not stated | Yes* |
+| [`Bytespider`](/docs/tracking/bots/bytespider) | ByteDance: Toutiao Search, by its own page; public lists call it a training crawler | Not stated | Yes |
+
+## Which bots fetch a page when a person asks?
+
+These fetch a page in the moment, because a person asked an assistant about it. They're the closest thing to a visit: the page was read for a real question.
+
+| Bot | Owner and when it reads | robots.txt | nextanalytica |
+| --- | --- | --- | --- |
+| [`ChatGPT-User`](/docs/tracking/bots/chatgpt-user) | OpenAI: asked in ChatGPT or a GPT | May not apply | Yes |
+| [`Claude-User`](/docs/tracking/bots/claude-user) | Anthropic: asked in Claude | Yes | Yes |
+| [`Perplexity-User`](/docs/tracking/bots/perplexity-user) | Perplexity: asked in Perplexity | Generally ignored | Yes |
+| [`Meta-ExternalFetcher`](/docs/tracking/bots/meta-externalfetcher) | Meta: a person asks for a link | May bypass | Yes |
+| [`MistralAI-User`](/docs/tracking/bots/mistralai-user) | Mistral: asked in Mistral's assistant | Not stated | Yes |
+| [`DuckAssistBot`](/docs/tracking/bots/duckassistbot) | DuckDuckGo: AI answers, live; not for training | Can disallow, in **72 hours** | Yes |
+| [`Amzn-User`](/docs/tracking/bots/amzn-user) | Amazon: a person's request, like Alexa | May not follow all | Yes* |
+
+## What are Google-Extended and Applebot-Extended?
+
+They're robots.txt names, not bots. Nothing visits your site as `Google-Extended` or `Applebot-Extended`: Google and Apple crawl with Googlebot and Applebot, and these names only say what the content may be used for.
+
+| Name | What disallowing it does | What it doesn't do |
+| --- | --- | --- |
+| [`Google-Extended`](/docs/tracking/bots/google-extended) | Keeps your pages out of training future Gemini models and out of grounding Gemini's answers | It doesn't remove you from Google Search or change your ranking |
+| [`Applebot-Extended`](/docs/tracking/bots/applebot) | Keeps your pages out of training Apple's foundation models | Your pages still appear in Apple's search results |
+
+The same is why Gemini and Copilot never show up by name: they read your pages through Googlebot and Bingbot, which also crawl for plain search. See [Why don't Gemini and Copilot show up?](/docs/tracking/ai-crawlers#why-dont-gemini-and-copilot-show-up).
+
+## How do you know a crawler is real?
+
+Anyone can write `GPTBot` in a request. To check, compare the request's IP address with the addresses the owner publishes:
+
+| Owner | Published addresses |
+| --- | --- |
+| OpenAI | `openai.com/gptbot.json`, `openai.com/searchbot.json`, `openai.com/chatgpt-user.json` |
+| Anthropic | `claude.com/crawling/bots.json` |
+| Perplexity | `perplexity.ai/perplexitybot.json`, `perplexity.ai/perplexity-user.json` |
+| Common Crawl | `index.commoncrawl.org/ccbot.json` |
+| DuckDuckGo | `duckduckgo.com/duckassistbot.json` |
+| Mistral | `mistral.ai/mistralai-user-ips.json`, `mistral.ai/mistralai-index-ips.json` |
+| Amazon | Pages under `developer.amazon.com/amazonbot` |
+| ByteDance | Reverse DNS to `.bytedance.com`, and ranges on its [Bytespider page](https://zhanzhang.toutiao.com/docs/intro/26899) |
+| Meta | None published |
+
+nextanalytica does this for you. It checks hits from OpenAI, Anthropic, Perplexity, Amazon, Mistral, DuckDuckGo and Common Crawl against their lists and marks each one `verified` or `unverified`, then drops the IP. A Bytespider hit inside ByteDance's published ranges is `verified`, and one outside them `unknown`, since ByteDance's own test is reverse DNS. Hits from Meta, and from `MistralAI-Training`, are marked `unknown`. See [How does nextanalytica know a crawler is real?](/docs/tracking/ai-crawlers#how-does-nextanalytica-know-a-crawler-is-real).
+
+## Should you block AI crawlers?
+
+Decide by kind, and look at your own numbers first:
+
+- **Training crawlers** don't send anyone to your site. Blocking them (and `Google-Extended` and `Applebot-Extended`) keeps your pages out of future models and doesn't touch your search results.
+- **Search crawlers** decide whether an assistant can find and cite you. Blocking `OAI-SearchBot`, `Claude-SearchBot` or `PerplexityBot` takes you out of those answers.
+- **User-triggered fetchers** read a page because a person asked about it. Some don't follow robots.txt at all, and blocking the rest means the assistant answers about you without reading your page.
+
+This robots.txt blocks the training crawlers and leaves search and people's questions alone:
+
+```text
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /
+```
+
+Before you block anything, see what each bot reads and whether visits follow. In nextanalytica, ask your agent:
+
+- "Which AI crawlers read my site this month, and which pages?"
+- "Which pages did ChatGPT fetch because a person asked, and did anyone visit after?"
+- "Are any of the GPTBot hits fake?"
+
+See [Traffic from ChatGPT](/docs/tracking/chatgpt-traffic) for the visits and orders that follow a fetch.
+
+## How do you see AI crawlers on your site?
+
+Add a sender to the server your site runs on: a Cloudflare Worker, Next.js middleware or the WordPress plugin. It passes one hit for each request from an AI crawler on nextanalytica's list, after your site has answered, and sends nothing about people. Your agent can add it for you. See [AI crawlers](/docs/tracking/ai-crawlers).
+
+## Next steps
+
+- [AI visibility checker](/tools/ai-visibility-check): what robots.txt says to each of these bots on your site
+- [AI crawlers](/docs/tracking/ai-crawlers)
+- Each bot on its own page: start with [GPTBot](/docs/tracking/bots/gptbot)
+- [Web crawlers list](/docs/tracking/crawlers-list): search engines, SEO tools, link previews and monitors
+- [Custom events](/docs/tracking/custom-events)
+- [Let your agent set it up](/docs/model-context-protocol/agent-setup)
+- [Traffic from ChatGPT](/docs/tracking/chatgpt-traffic)
+- [AI traffic analytics](/docs/tracking/ai-traffic)
+- [Bot traffic](/docs/learn/bot-traffic)
+- [GEO and AI search](/docs/learn/geo)

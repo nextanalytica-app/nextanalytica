@@ -1,0 +1,48 @@
+---
+title: Bot traffic
+seoTitle: Bot Traffic: How to Spot Fake Visits in Your Analytics
+description: How to tell bot traffic from real visitors, the signs to look for, and how nextanalytica keeps crawlers, scripts and datacenter traffic out of your numbers.
+showTitle: true
+---
+Bot traffic is visits made by software instead of people: search and AI crawlers, uptime monitors, link previews, scrapers, scripted browsers and "traffic bots" that fake visits on purpose. Left in your analytics, it inflates visits and drags down conversion rates. [nextanalytica](/) keeps it out at the edge: every hit is checked by its user agent, the browser's automation flag and the network it comes from, and bots are stored apart, so no report counts them as visits.
+
+## What are the signs of bot traffic?
+
+- **A spike with no source:** a jump in Direct or Referral visits you can't explain.
+- **One page, one second:** visits that see one page and leave at once, in bulk.
+- **Odd places and devices:** many visits from one country or one old browser version.
+- **Datacenter networks:** visits from cloud and hosting providers, where people rarely browse from.
+- **No conversions:** a channel that grows in visits and never converts.
+
+## How does nextanalytica tell a bot from a person?
+
+Each hit gets one of four reasons when it's a bot:
+
+| Reason | What it means |
+| --- | --- |
+| Crawler | The user agent names a known crawler or tool: search engines, AI crawlers, SEO tools, link previews, uptime monitors, HTTP libraries, or anything calling itself a bot, crawler or spider |
+| Automation | The browser says it's driven by a script (`navigator.webdriver`) |
+| Datacenter | The request comes from a network that only serves servers: cloud and hosting providers |
+| No user agent | The request names no browser at all |
+
+Networks people also browse through, such as the big providers' main networks and the ones VPNs and Apple's Private Relay exit from, aren't treated as datacenters. The IP address is never kept.
+
+Bots are stored with their name and reason, so every report leaves them out, and your agent still sees how many arrived: the dashboard says how many hits from automated browsers or bots came and weren't counted as visits.
+
+The [web crawlers list](/docs/tracking/crawlers-list) names the search engines, SEO tools, link previews and monitors it recognizes, each with its own page.
+
+## What about AI crawlers?
+
+AI crawlers such as GPTBot and ClaudeBot don't run your tag at all, so they never reach your visits. nextanalytica counts them separately, from your server, because they matter on their own: they decide what AI assistants know about you. See [AI crawlers](/docs/tracking/ai-crawlers) and the [AI crawlers list](/docs/tracking/ai-crawlers-list).
+
+## Should you buy traffic from a traffic bot?
+
+No. Fake visits don't buy or sign up, and they make your own numbers useless for deciding anything. With nextanalytica they're filtered out anyway.
+
+## Next steps
+
+- [AI visibility checker](/tools/ai-visibility-check): what your robots.txt tells each AI bot
+- [How to check your website traffic](/docs/learn/check-website-traffic)
+- [AI crawlers](/docs/tracking/ai-crawlers)
+- [Web crawlers list](/docs/tracking/crawlers-list)
+- [Why did my website traffic drop?](/docs/troubleshooting/traffic-drop)

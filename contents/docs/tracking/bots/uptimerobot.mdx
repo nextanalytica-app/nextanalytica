@@ -1,0 +1,36 @@
+---
+title: UptimeRobot
+seoTitle: What Is UptimeRobot's User Agent? Uptime Checks Explained
+description: UptimeRobot checks your site from several regions to see it's up. Its user agent, the address lists to allow and why checks fail behind a firewall challenge.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+UptimeRobot is an uptime monitor: it requests the address its customer set up, from several regions, to check the site answers. It isn't a crawler: it follows no links, and its pages say nothing about robots.txt, since it checks only the address its customer set up. Its HTTP checks send `HEAD` first and try `GET` when that fails.
+
+We checked UptimeRobot's [locations page](https://uptimerobot.com/help/locations/) and its [Cloudflare help](https://help.uptimerobot.com/en/articles/17679682-how-to-monitor-websites-behind-cloudflare) on November 30, 2026.
+
+## What does UptimeRobot's user agent look like?
+
+```text
+Mozilla/5.0+(compatible; UptimeRobot/2.0; http://www.uptimerobot.com/)
+```
+
+The `+` after `Mozilla/5.0` is part of the string, UptimeRobot says.
+
+## Why do UptimeRobot's checks fail behind a firewall?
+
+A check can't pass a "Checking your browser" challenge, so a firewall that challenges it marks your site down. UptimeRobot advises allowing its addresses rather than its user agent, since any client can send that text. Allow all of them: checks come from North America, Europe, Asia and Oceania, and a partial list causes false alerts on and off.
+
+## How do you know it's really UptimeRobot?
+
+Match the address against UptimeRobot's lists: `https://api.uptimerobot.com/meta/ips` (always current), `https://cdn.uptimerobot.com/api/IPv4.txt` and `https://cdn.uptimerobot.com/api/IPv4andIPv6.txt`.
+
+<SeeCrawler />
+
+## Next steps
+
+- [Pingdom](/docs/tracking/bots/pingdom)
+- [Web crawlers list](/docs/tracking/crawlers-list)
+- [Did my deploy break anything?](/docs/answers/did-my-deploy-break-anything)

@@ -1,0 +1,38 @@
+---
+title: nextanalytica vs Lodd
+seoTitle: nextanalytica vs Lodd: two analytics MCP servers compared
+description: nextanalytica vs Lodd: both are web analytics built for an agent over MCP. How their servers, checks on a schedule and other data differ.
+showTitle: true
+---
+Lodd is web analytics delivered as an MCP server, made for developers who work in AI agents. nextanalytica starts from the same idea, and adds checks on a schedule and the other data your site lives on.
+
+## What's the main difference?
+
+What happens when nobody asks. Lodd answers when your agent asks it; its site suggests a weekly check that your agent runs. nextanalytica runs skills on a schedule on your team's Claude Code, and our own rules watch the numbers every day, so a drop is reported before anyone looks. It also reads your sources next to the visits.
+
+## How do they compare?
+
+| | nextanalytica | Lodd |
+| --- | --- | --- |
+| MCP server | Remote, each person signs in with OAuth or an agent key | Remote with OAuth (email and code), or local with an API key |
+| What the tools write | Your team's notes, memory, conversions and cohorts; changes to your site only through connectors an owner or admin added | Lodd's own account data: sites, keys, annotations, members |
+| Checks on a schedule | Skills on your team's Claude Code, and our daily rules | None built in; your agent runs a check when asked |
+| Other data | Search Console, GA4, Bing, ChatGPT Ads and Odoo as sources | Its script, UTM links, server-side events |
+| Cookies | None until a visitor agrees | None |
+| Team | Roles per project: owner, admin, member | Members per site |
+
+## When is Lodd the better choice?
+
+When you want a local MCP server inside your coding agent, and campaign links your agent can create for you.
+
+## When is nextanalytica the better choice?
+
+When the site has a team and other data around it: roles per project, sources such as Search Console and GA4 read next to the visits, and skills that report what changed without being asked.
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Compare all](/docs/compare)
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)
+
+We checked Lodd's side on [lodd.dev](https://lodd.dev) and its [docs](https://lodd.dev/docs) in November 2026.

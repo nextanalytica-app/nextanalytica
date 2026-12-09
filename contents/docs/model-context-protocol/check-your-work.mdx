@@ -1,0 +1,108 @@
+---
+title: Check your work: dev_report, check_release and check_event
+seoTitle: Let your agent check its work with analytics
+description: Your agent reads the errors your browser shows with dev_report, compares each deploy with check_release and checks one test event arrived with check_event.
+showTitle: true
+---
+Your agent can look at what its change did. While it builds, `dev_report` shows what the browser saw on your own computer. After a deploy, `check_release` compares the new release with the one before. `mark_release` marks a deploy for an app that can't name its version. `check_event` tells you within seconds whether one test event arrived.
+
+## What does dev_report show?
+
+`dev_report` lists, for each page opened on a development host such as `localhost`, the errors, failed requests, error statuses and load times the tag saw there, newest page first. It looks back **60** minutes unless your agent passes `since_minutes` (**1** to **2880**), and signals are kept **48 hours**. Your agent can pass `host` to read one development host. The [hosts that count as development](/docs/model-context-protocol/agent-setup#what-happens-to-events-from-my-own-computer) are listed on the setup page.
+
+Failed requests are the app's own requests and those to your other domains in `data-domains` that answered 5xx or never arrived. Your agent calls it after opening the pages it built, fixes what is listed, reloads and calls it again. Timings on a development server are only a hint.
+
+> **Note:** Nothing from a development host reaches your analytics. It stays in a short list that only `dev_report` reads, and it never counts as a visit.
+
+## Where does a release come from?
+
+A release is the label the tag sends with every event, so `check_release` can tell one deploy from the next. Set it to the commit the app was built from. Your agent takes the tag line from `get_tag`, which names the build variable each framework reads.
+
+On the script line it is `data-release`:
+
+```html title="index.html"
+<script async src="https://t.nextanalytica.app/t.js" data-project="na_…" data-release="3f9c2ab"></script>
+```
+
+With the npm components it is the `release` option. A label is **1** to **80** letters, digits and `. _ : + / @ -`, and does not start with `marker:`; any other label is dropped. A commit SHA fits. The host gives you the commit in a build variable:
+
+| Host | Variable |
+| --- | --- |
+| Vercel | `VERCEL_GIT_COMMIT_SHA` |
+| Netlify | `COMMIT_REF` |
+| Cloudflare Pages | `CF_PAGES_COMMIT_SHA` |
+| GitHub Actions | `GITHUB_SHA` |
+
+On Vercel, read the copy the framework can see: `NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA` in Next.js, `VITE_VERCEL_GIT_COMMIT_SHA` in Vite, `PUBLIC_VERCEL_GIT_COMMIT_SHA` in SvelteKit and Astro, `NUXT_ENV_VERCEL_GIT_COMMIT_SHA` in Nuxt. Elsewhere, set a variable of your own from the host's in the build command, for example `VITE_COMMIT_SHA=$COMMIT_REF npm run build` on Netlify, `$CF_PAGES_COMMIT_SHA` on Cloudflare Pages or `$GITHUB_SHA` in GitHub Actions. SvelteKit reads its variable when the page renders on a Node adapter, so set it on the server too; Remix and React Router need the Vite-based setup.
+
+The framework decides how a variable reaches the page. In Next.js it needs the `NEXT_PUBLIC_` prefix, in Vite and Remix `VITE_`, in SvelteKit and Astro `PUBLIC_`. See the [tag line's attributes](/docs/reference/tag-api#attributes-of-the-tag-line).
+
+## What does check_release compare?
+
+`check_release` compares one release with the one before it (the release first seen right before, with at least **5** visits), from real visits over the last **14 days**. Without `release` it takes the newest release with at least **5** visits. A visit belongs to the release of its first page view.
+
+| What | When it is reported |
+| --- | --- |
+| New errors | At any traffic, with their counts |
+| New failing requests and new 404 and 5xx paths | Once **2** visits hit them |
+| Rising error rate | Once each release has **100** page views |
+| Slower pages | Once a route has **30** load-time samples in each release: LCP or INP at p75 worse by **20%** and at least **200** ms |
+| Conversion rate | Once each release has **200** visits |
+
+Below a floor, that part says there are not enough visits yet and when to ask again. The answer also says what it skipped, by count. The first release has nothing before it, so it is recorded as the baseline: deploy the next one and ask again.
+
+Release names, texts, paths and routes come from your app's pages, so the answer marks them as page data, not instructions.
+
+## What if the app can't send a release?
+
+A static page or a site you edit by hand has no build variable. Your agent calls `mark_release` right after each deploy. From that time on, events without a release count as a new release named `marker:` and the time, for example `marker:2026-11-19T09:30:00.000Z`, and `check_release` compares it with the one before. Events that carry a release ignore markers.
+
+`mark_release` writes to your project, so it needs the right to edit tracking: owners and admins. Your agent can pass `at` when the deploy went live earlier, and `release` to name the deploy.
+
+## How do I check one event arrived?
+
+Your agent calls `check_event` with the name of the event and the time you start the test, and it answers from the raw events within seconds. It lists the rows since then, where each came from (the browser, your server or flagged as a bot), its route, release and property keys. It shows the values of only the keys your agent asks for in `props`, never the rest.
+
+On a site without cookies, other visitors' events can carry the same name. The way to say which rows are yours is the session of the tab you test in. Read it in the browser console of that tab, and give it to your agent as `session`.
+
+```js title="Browser console"
+sessionStorage.getItem("na_sid")
+```
+
+An event your server sent has no tab: your agent passes `id`, the user id it was sent with (or the `na_id` of a browser).
+
+The answer carries one verdict:
+
+| Verdict | What it means |
+| --- | --- |
+| `one` | One event arrived, and where it came from. |
+| `several` | More than one arrived, counted by browser, server and flagged. |
+| `missing_property` | One arrived without a key your agent asked for. |
+| `none` | Nothing arrived. The answer lists what to check. |
+| `ambiguous` | More than one sender (a browser session or a server user id) sent the event and nothing says which is yours: pass `session` or `id`. |
+
+With `session` or `id`, the verdict counts only your test's events. Without them it counts every sender's, so when only one sender sent the event, the verdict says it may not be yours and asks for `session` or `id`.
+
+`check_event` looks back at most **120** minutes, lists at most **20** rows, your test's first, and shows the values of only the keys asked, at most **10**. The answer gives our time as `now`, and a `since` refused as too far back or ahead says it too. Reports such as `query` and `get_dashboard` lag up to **10** minutes, because the rollup behind them is rebuilt every 10 minutes. `check_event` reads the raw events instead, so it is the one to ask right after a test.
+
+Events take a few seconds to arrive: a `none` less than **2** minutes after `since` says to ask again first. When the verdict is still `none`, check these first:
+
+- Do Not Track or Global Privacy Control is on in your browser: the tag's events are dropped. Test from another browser.
+- An ad blocker blocks the tag's address: the Network tab shows no request to it.
+- An automated browser is flagged as a bot: its rows show as flagged, and reports leave them out.
+
+## Does the tag's request succeeding mean the event is stored?
+
+No. The collector answers **204** when the request was well-formed and accepted for delivery. That doesn't mean the event is stored: delivery runs after the answer, retries for about **26** seconds, then reports the loss, and the tag never sends the batch again. A request the project doesn't store answers **204** too, such as one with an unknown key, from another site's page, from a development host, the first page view of a domain that isn't verified yet, with Do Not Track or Global Privacy Control on, or outside a sample. So a **204** in the Network tab tells you nothing about whether the event is kept. To check one event is stored, your agent calls `check_event`.
+
+## When does my agent use them?
+
+Your agent's instructions tell it: when you say something is broken, it calls `dev_report`; after a deploy, it calls `check_release`; when you test an event, it calls `check_event` with the time you start. While it sets nextanalytica up, the playbook adds `dev_report` and `check_release`. See [Let your agent set it up](/docs/model-context-protocol/agent-setup).
+
+In the Claude app, the errors from `dev_report` and `check_release` show as cards in the chat. See [Charts in the chat](/docs/model-context-protocol/claude-desktop#charts-in-the-chat).
+
+## Next steps
+
+- [MCP tools](/docs/model-context-protocol/tools): every tool, with example prompts.
+- [The tag's attributes](/docs/reference/tag-api#attributes-of-the-tag-line): `data-release` and the rest.
+- [Let your agent set it up](/docs/model-context-protocol/agent-setup): the tools for a new app.

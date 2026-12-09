@@ -1,0 +1,49 @@
+---
+title: Lovable
+seoTitle: Add analytics to a Lovable app, cookieless
+description: Add nextanalytica to a Lovable app with one prompt in Lovable's chat, then ask your own agent about visits, sign-ups and AI traffic.
+showTitle: true
+---
+
+import Prompt from "./_snippets/prompt.mdx"
+import BuilderMcp from "./_snippets/builder-mcp.mdx"
+import AfterTheTag from "./_snippets/after-the-tag.mdx"
+
+Lovable builds web apps from a chat and hosts them on a `lovable.app` address. To count your app's visits with nextanalytica, ask Lovable's chat to add the tag to every page, then publish.
+
+## How do you add nextanalytica to Lovable?
+
+<Prompt />
+
+Lovable has no setting for code in the `<head>`, so the chat is the way in. Apps made since May 2026 use TanStack Start, where the head is set in the root route; older apps use React with Vite, where it's `index.html`. The prompt works for both. See Lovable's [site metadata](https://docs.lovable.dev/features/site-metadata) docs.
+
+## Can you edit the code yourself?
+
+Yes, on a paid Lovable plan, in [Code mode](https://docs.lovable.dev/features/code-mode). On any plan, connect the project to GitHub and add the line there: Lovable syncs both ways. In an older Vite app, the line goes in `index.html`:
+
+```html title="index.html"
+<head>
+  <!-- the rest of your head -->
+  <script async src="https://t.nextanalytica.app/t.js" data-project="na_…"></script>
+</head>
+```
+
+In a TanStack Start app, follow [TanStack Start](/docs/platforms/tanstack).
+
+## Can Lovable's chat connect to nextanalytica?
+
+Lovable adds remote MCP servers as [chat connectors](https://docs.lovable.dev/integrations/custom-mcp) on every plan.
+
+<BuilderMcp />
+
+## What about Lovable's own analytics?
+
+Lovable counts visits, pages, sources and devices for published apps on its own. Keep it if you like. Add nextanalytica when you want conversions, AI assistants as their own channel and your own agent reading the numbers. See [Why not the builder's own analytics?](/docs/tracking/ai-app-builders#why-not-the-builders-own-analytics)
+
+<AfterTheTag />
+
+## Next steps
+
+- [AI app builders](/docs/tracking/ai-app-builders)
+- [Custom events](/docs/tracking/custom-events)
+- [Analytics for apps built with AI](/docs/answers/analytics-for-apps-built-with-ai)

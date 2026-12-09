@@ -1,0 +1,37 @@
+{
+  "name": "@nextanalytica/mcp-bridge",
+  "private": true,
+  "version": "0.1.1",
+  "mcpName": "app.nextanalytica/mcp",
+  "description": "nextanalytica's web analytics for MCP clients that run only local servers: a stdio bridge to https://mcp.nextanalytica.app/mcp, signed in with an agent key or in the browser.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://nextanalytica.app/docs/model-context-protocol/other-clients",
+  "bin": {
+    "nextanalytica-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "prepublishOnly": "npm run build && vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "express": "5.3.0",
+    "@types/express": "^5.0.6",
+    "zod": "4.6.7"
+  }
+}

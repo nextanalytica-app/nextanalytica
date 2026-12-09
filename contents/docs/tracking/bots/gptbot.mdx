@@ -1,0 +1,55 @@
+---
+title: GPTBot
+seoTitle: What Is GPTBot? OpenAI's Crawler Explained
+description: GPTBot is OpenAI's training crawler. Its user agent, how it differs from OAI-SearchBot and ChatGPT-User, how to block it, and how to see it on your site.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+GPTBot is OpenAI's web crawler for training: it collects pages that may be used to train OpenAI's generative AI models. It's one of three OpenAI bots, and the only one for training. Blocking it in robots.txt keeps your pages out of future training without taking you out of ChatGPT search, which `OAI-SearchBot` handles.
+
+We checked OpenAI's [bots page](https://developers.openai.com/api/docs/bots) on November 29, 2026.
+
+## What does GPTBot's user agent look like?
+
+OpenAI gives this example; the version number changes:
+
+```text
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot
+```
+
+Its requests come from the addresses OpenAI publishes at `https://openai.com/gptbot.json`. A request that says GPTBot from any other address isn't OpenAI.
+
+## How is GPTBot different from OAI-SearchBot and ChatGPT-User?
+
+| Bot | What it's for | robots.txt |
+| --- | --- | --- |
+| `GPTBot` | Training OpenAI's models | Follows it |
+| `OAI-SearchBot` | Showing your site in ChatGPT's search results | Follows it |
+| `ChatGPT-User` | Opening a page because a person asked ChatGPT | May not apply |
+
+Each setting is independent of the others, so you can block GPTBot and still allow OAI-SearchBot. When both are allowed, OpenAI says it may use one crawl for both. See [OAI-SearchBot](/docs/tracking/bots/oai-searchbot) and [ChatGPT-User](/docs/tracking/bots/chatgpt-user).
+
+## How do you block GPTBot?
+
+Add this to your robots.txt:
+
+```text
+User-agent: GPTBot
+Disallow: /
+```
+
+That stops GPTBot from crawling your site. To stay in ChatGPT search, leave `OAI-SearchBot` allowed.
+
+## Should you block GPTBot?
+
+GPTBot never sends you a visitor: it reads for training, not for an answer someone is waiting for. Blocking it costs you no traffic today. Allowing it means your pages may shape what future models know about your field and your product. Look at what it reads before you decide.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [OAI-SearchBot](/docs/tracking/bots/oai-searchbot)
+- [ChatGPT-User](/docs/tracking/bots/chatgpt-user)

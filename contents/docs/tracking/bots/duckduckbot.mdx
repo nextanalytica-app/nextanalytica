@@ -1,0 +1,34 @@
+---
+title: DuckDuckBot
+seoTitle: What Is DuckDuckBot? DuckDuckGo's Search Crawler
+description: DuckDuckBot crawls the web to improve DuckDuckGo's search results. Its user agent, whether it follows robots.txt and the address list to verify it by.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+DuckDuckBot is DuckDuckGo's web crawler: it reads pages to improve DuckDuckGo's search results. It's a different bot from [DuckAssistBot](/docs/tracking/bots/duckassistbot), which fetches pages for DuckDuckGo's AI answers.
+
+We checked DuckDuckGo's [DuckDuckBot page](https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot) on November 30, 2026.
+
+## What does DuckDuckBot's user agent look like?
+
+```text
+DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)
+```
+
+## Does DuckDuckBot follow robots.txt?
+
+Yes: DuckDuckGo says it respects the robots.txt standard. Its page names no token and doesn't say whether it reads `Crawl-delay`; `DuckDuckBot`, the name in its user agent, is the one to use.
+
+## How do you know it's really DuckDuckGo?
+
+Match the address against DuckDuckGo's full list at `https://duckduckgo.com/duckduckbot.json`.
+
+<SeeCrawler />
+
+## Next steps
+
+- [DuckAssistBot](/docs/tracking/bots/duckassistbot)
+- [Bingbot](/docs/tracking/bots/bingbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

@@ -1,0 +1,47 @@
+{
+  "status": "live since 2026-11-01",
+  "local": [],
+  "domains": [
+    {
+      "domain": "northwind.io",
+      "status": "live since 2026-11-01"
+    }
+  ],
+  "script": "<script async src=\"https://t.nextanalytica.app/t.js\" data-project=\"<key>\"></script>",
+  "where": "In the <head> of every page. Single-page navigation is counted on its own. The same line works on subdomains; an extra domain is verified by its own first page view.",
+  "release": "Set the line's data-release to the build's commit, so check_release can compare this deploy with the one before. The host gives the commit in a build variable: VERCEL_GIT_COMMIT_SHA on Vercel, COMMIT_REF on Netlify, CF_PAGES_COMMIT_SHA on Cloudflare Pages, GITHUB_SHA in GitHub Actions. On Vercel, read the framework-prefixed copy directly: NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA (Next.js), VITE_VERCEL_GIT_COMMIT_SHA (Vite), PUBLIC_VERCEL_GIT_COMMIT_SHA (SvelteKit, Astro), NUXT_ENV_VERCEL_GIT_COMMIT_SHA (Nuxt). Elsewhere, set the variable the framework line names from the host's in the build command, for example VITE_COMMIT_SHA=$COMMIT_REF npm run build on Netlify, $CF_PAGES_COMMIT_SHA on Cloudflare Pages, $GITHUB_SHA in GitHub Actions. A label is up to 80 letters, digits and . _ : + / @ -; a commit fits.",
+  "release_note": "No build variables here: call mark_release after each deploy.",
+  "frameworks": {
+    "html": "Paste the script line into the <head> of every page, or of the shared layout or template.",
+    "next": "app/layout.tsx: import Script from \"next/script\", then <Script src=\"https://t.nextanalytica.app/t.js\" data-project=\"<key>\" data-release={process.env.NEXT_PUBLIC_COMMIT_SHA} strategy=\"afterInteractive\" /> inside <body>. Pages Router: the same in pages/_app.tsx. On Vercel, read NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA instead.",
+    "react_vite_vue_svelte": "index.html: the script line inside <head>, with data-release=\"%VITE_COMMIT_SHA%\"; set VITE_COMMIT_SHA to the commit when you build.",
+    "nuxt": "nuxt.config.ts: app: { head: { script: [{ src: \"https://t.nextanalytica.app/t.js\", async: true, \"data-project\": \"<key>\", \"data-release\": process.env.COMMIT_SHA }] } }; set COMMIT_SHA to the commit when you build.",
+    "sveltekit": "src/app.html: the script line inside <head>, with data-release=\"%sveltekit.env.PUBLIC_COMMIT_SHA%\"; set PUBLIC_COMMIT_SHA to the commit when you build; on a Node adapter it is read when the page renders, so set it on the server too.",
+    "astro": "The shared layout's <head> (for example src/layouts/Layout.astro): the script line, with is:inline and data-release={import.meta.env.PUBLIC_COMMIT_SHA}; set PUBLIC_COMMIT_SHA to the commit when you build.",
+    "remix_react_router": "app/root.tsx: the script line inside <head> in the Layout or root component, with data-release={import.meta.env.VITE_COMMIT_SHA}; set VITE_COMMIT_SHA to the commit when you build. Needs the Vite-based setup."
+  },
+  "package": {
+    "install": "npm install @nextanalytica/tag (or yarn add, pnpm add, bun add). The components add the same script line; use one or the other, not both.",
+    "next": "app/layout.tsx: import { Analytics } from \"@nextanalytica/tag/next\", then <Analytics project=\"<key>\" /> inside <body>. Pages Router: pages/_app.tsx.",
+    "react_remix_react_router": "The app root (app/root.tsx in Remix and React Router): import { Analytics } from \"@nextanalytica/tag/react\", then <Analytics project=\"<key>\" />.",
+    "vue": "src/main.ts: import { nextanalytica } from \"@nextanalytica/tag/vue\", then createApp(App).use(nextanalytica, { project: \"<key>\" }).",
+    "nuxt": "nuxt.config.ts: modules: [\"@nextanalytica/tag/nuxt\"], nextanalytica: { project: \"<key>\" }.",
+    "sveltekit": "src/routes/+layout.svelte: import { inject } from \"@nextanalytica/tag/sveltekit\"; inject({ project: \"<key>\" }).",
+    "astro": "The base layout's <head>: import Analytics from \"@nextanalytica/tag/astro\", then <Analytics project=\"<key>\" />.",
+    "gatsby": "gatsby-config.js: plugins: [{ resolve: \"@nextanalytica/tag/gatsby\", options: { project: \"<key>\" } }].",
+    "other": "import nextanalytica from \"@nextanalytica/tag\"; nextanalytica.init(\"<key>\").",
+    "release": "Each component and init take a `release` option: the same build variable as the framework lines above, for example release={process.env.NEXT_PUBLIC_COMMIT_SHA}."
+  },
+  "crawlers": {
+    "why": "AI crawlers (ChatGPT, Claude, Perplexity and others) never run the tag, so without a sender they aren't counted at all. A sender on the site's server or CDN passes each AI crawler's request to nextanalytica after the site has answered; people's requests are never sent.",
+    "key": "It needs a server key: call make_server_key and keep it in an env variable or a secret, never in a committed file.",
+    "pick": "Use one sender per site, or every hit counts twice. Pick by where the site is served from: a Cloudflare Worker works for any site whose DNS record Cloudflare proxies; a Next.js app can use its middleware; WordPress uses the plugin. Ask the person before you deploy it.",
+    "cloudflare": "A Worker in its own folder: pnpm add @nextanalytica/tag wrangler; src/worker.ts holds the one line export { default } from \"@nextanalytica/tag/cloudflare/crawlers\"; wrangler.toml has the Worker's name, main = \"src/worker.ts\" and today's compatibility_date. Run pnpm wrangler deploy, then pnpm wrangler secret put NEXTANALYTICA_SERVER_KEY. The person then adds the route example.com/* (their domain) in the Cloudflare dashboard, under Workers & Pages, the Worker, Settings, Domains & Routes, and sets it to fail open, so the free plan's daily request limit can never take the site down.",
+    "next": "middleware.ts: import { sendCrawlerHit } from \"@nextanalytica/tag/next/crawlers\", then in middleware(req, event) call sendCrawlerHit(req, event, { serverKey: process.env.NEXTANALYTICA_SERVER_KEY }) before returning. Read the key in the app's own middleware.ts, as written, so Next.js passes it. Set NEXTANALYTICA_SERVER_KEY on the host. An existing middleware keeps what it does: add the call at its top. A page served from a CDN cache never reaches middleware.",
+    "wordpress": "The nextanalytica plugin, 1.2.0 or later: Settings, nextanalytica, Server key, or wp nextanalytica server-key <key>. A page served from a full-page cache never reaches WordPress: for a cached site, use the Cloudflare Worker.",
+    "check": "After it is deployed, call check_setup: crawlers.senders names the sender once its first hit arrives, which can take hours or days, since crawlers come when they come.",
+    "docs": "https://nextanalytica.app/docs/tracking/ai-crawlers"
+  },
+  "consent": "Without consent the tag counts page views cookieless: no cookie, nothing kept across visits, nobody identified. After the visitor agrees, call nextanalytica.consent(true) to recognise returning visitors; then identify(userId, properties) when someone signs in, and reset() on sign-out. To count nothing until consent, add data-cookieless=\"off\" to the line.",
+  "next_step": "After adding it and deploying, open the site once, then call get_tag again: the domain turns live within about a minute. Visits are stored from the next page view on."
+}

@@ -1,0 +1,52 @@
+---
+title: Meta Ads
+seoTitle: Meta Ads spend and ROAS for your agent | nextanalytica
+description: Read your Facebook and Instagram ad spend, clicks and purchases by campaign and ad, next to your own orders. Read-only, never changes your ads.
+showTitle: true
+---
+## Requirements
+
+- A Meta ad account in a business portfolio, and a Facebook account that can see it.
+- An owner or admin of the nextanalytica project, to connect it.
+
+## What access do we ask for?
+
+Only the `ads_read` permission: read-only access to the reports of the ad accounts you share. We don't ask for `ads_management` or `business_management`. Everything we call is a read:
+
+| Call | What we read |
+| --- | --- |
+| `/me/adaccounts` | The ad accounts you shared: id, name and currency |
+| `/act_<id>/insights` | Spend, impressions, clicks, purchases and purchase value, by campaign and by ad, each day |
+| `/act_<id>/ads` | Each ad's name, status, campaign and URL parameters |
+
+We never create, change, pause or delete an ad, a budget or a URL parameter.
+
+## Which ad accounts do we read?
+
+The ones you share when you connect, up to **10**. Facebook's dialog asks which ad accounts nextanalytica may read. To change them later, connect again.
+
+## What does it sync, and how often?
+
+Spend, impressions, clicks, purchases and purchase value by campaign and by ad, each day, in the ad account's currency. Purchases are Meta's `omni_purchase`, the purchases Meta counts across your site, app and shops.
+
+We sync **every hour** and read the last **30** days again each time, since Meta restates recent days. We keep the copy for **13 months**, like your visits.
+
+## ROAS by ad
+
+A visit names its Meta ad through its `utm_content`, which needs one line on every ad. Your agent then gives ROAS by campaign, ad set and ad, and lists the ads still missing the line. See [ROAS by ad](/docs/learn/ad-roas).
+
+## What happens when I disconnect?
+
+**Disconnect** stops the copy at once. A background job then deletes the sign-in and every row we copied from Meta, and a daily check runs it again if it failed. To also remove our access on Meta's side, remove nextanalytica from the connected apps in your business portfolio's settings.
+
+## Troubleshooting
+
+### "Meta refused our access: connect it again"
+
+The access was removed in your business portfolio, or the person who connected left it. Click **Sign in again** on the source's page.
+
+## Next steps
+
+- [ROAS by ad](/docs/learn/ad-roas)
+- [UTM tags](/docs/learn/utm-tags)
+- [All sources](/docs/sources)

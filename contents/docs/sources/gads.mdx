@@ -1,0 +1,60 @@
+---
+title: Google Ads
+seoTitle: Google Ads spend and ROAS for your agent | nextanalytica
+description: Read your Google Ads spend, clicks and conversions by campaign, ad group and ad, next to your own orders. Read-only, never changes your ads.
+showTitle: true
+---
+## Requirements
+
+- A Google Ads account, and a Google account that can see it.
+- An owner or admin of the nextanalytica project, to connect it.
+
+## What access do we ask for?
+
+Google's `https://www.googleapis.com/auth/adwords` scope. The Google Ads API has no read-only scope, so it is the narrowest one. We only call two of its methods, both reads:
+
+| Method | What we read |
+| --- | --- |
+| `CustomerService.ListAccessibleCustomers` | The ad accounts your sign-in can see |
+| `GoogleAdsService.SearchStream` | Reports: campaigns, ads and `click_view` |
+
+We never create, change, pause or delete anything in your account.
+
+## Which ad accounts do we read?
+
+Every ad account your Google sign-in can see directly, up to **10**. A manager account has no spend of its own, so we skip it: sign in with a Google account that can see the ad accounts themselves.
+
+## What does it sync, and how often?
+
+- **Spend, impressions, clicks, conversions and conversion value**, by campaign and by ad, each day, in the ad account's currency and days.
+- **The ad behind each click** that landed on your site. The tag records the click id (`gclid`) of a visit from an ad, and we ask Google which campaign, ad group and ad it was. Only clicks from visits to your own site are kept; other people's clicks are never stored.
+
+We sync **every hour** and read the last **30** days again each time, since Google restates recent days. Click ids resolve up to **90** days back. We keep the copy for **13 months**, like your visits.
+
+## ROAS by ad
+
+Your agent sets each ad's spend against the orders and revenue on your own site and gives ROAS by campaign, ad group and ad. Google needs no setup for it. See [ROAS by ad](/docs/learn/ad-roas).
+
+## What happens when I disconnect?
+
+**Disconnect** stops the copy at once. A background job then deletes the sign-in and every row we copied from Google Ads, and a daily check runs it again if it failed. To also remove our access on Google's side, open your Google account's **Security** page and remove nextanalytica from your third-party connections.
+
+## Troubleshooting
+
+### "Google refused our access: connect it again"
+
+The sign-in was removed in your Google account, or its password changed. Click **Sign in again** on the source's page.
+
+### "Google Ads refused our access: connect it again"
+
+The Google account lost its access to the ad accounts. Sign in again with an account that can see them.
+
+### Some of my campaigns have no ads
+
+Performance Max and other campaigns without ads show their spend at campaign level. App campaigns don't give click ids, so their visits stay at campaign level too.
+
+## Next steps
+
+- [ROAS by ad](/docs/learn/ad-roas)
+- [UTM tags](/docs/learn/utm-tags)
+- [All sources](/docs/sources)

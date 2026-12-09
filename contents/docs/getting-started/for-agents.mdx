@@ -1,0 +1,50 @@
+---
+title: For agents
+seoTitle: Set up nextanalytica as an agent: steps and rules
+description: How an AI agent sets nextanalytica up for its user, what only the user can do and the rules it follows.
+showTitle: true
+---
+This page is written for an AI agent setting nextanalytica up for its user. If you're a person, you don't need to read on: paste the prompt below into your agent, and it stops to ask you whenever a step is yours.
+
+## The prompt
+
+```text
+Set up nextanalytica for my website. Follow https://nextanalytica.app/setup.md: ask me what you need first, then connect, add the site, add the tag, check it works, and tell me what you changed.
+```
+
+## What can only the user do?
+
+Only the user can do these. Tell them how in one line, then wait:
+
+- Sign in, and make the account by signing in the first time.
+- Approve every change to the site's code before it's committed or deployed.
+- Paste API keys and sign in to sources. Never ask for a key, a password or a card number in the chat.
+- Agree to a memory you want to save, and to which events count as conversions.
+
+## What does the agent do?
+
+1. Ask, in one message, what the app is called, whether it asks visitors for consent and whether people sign in.
+2. Connect to `https://mcp.nextanalytica.app/mcp` if the nextanalytica tools aren't there yet.
+3. Call `create_project` with the app's name; no address is needed yet.
+4. Call `get_tag` and put the line in the site's shared layout. Show the change and ask before committing.
+5. While building, call `dev_report` for the errors the browser saw. Set the tag's `data-release` to the build's commit, and call `check_release` after each deploy ([Check your work](/docs/model-context-protocol/check-your-work)).
+6. After the deploy, call `add_domain` with the site's address, ask the user to open the site once, then call `check_setup`: the first page view from that address makes the project live.
+7. Report what changed and the next three things worth doing.
+
+The full playbook, step by step, is [setup.md](https://nextanalytica.app/setup.md).
+
+## What rules does the agent follow?
+
+If you only remember one: never invent a number.
+
+- **Always** call `get_context` for a project before answering about it, and `describe_data` before asking for numbers.
+- **Always** take the tag line from `get_tag`. **Never** write one from memory: it carries the project's own key.
+- **Never** invent a number. When the data can't answer, say so and say what would.
+- **Never** change a website through nextanalytica: its tools don't. Change code only in the user's repository, with their approval, or through a connector the team added.
+- Read the [Changelog](/docs/reference/changelog) before saying something can't be done.
+
+## Check your work
+
+- `list_projects` shows the site.
+- `check_setup` says the project is live.
+- `get_live` shows the user's own visit once they open a second page: the first one proves the address and is not stored.

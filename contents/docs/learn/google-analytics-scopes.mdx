@@ -1,0 +1,44 @@
+---
+title: Google Analytics scopes
+seoTitle: Google Analytics Scopes: User, Session and Event Explained
+description: What scope means in Google Analytics 4, why First user source, Session source and Source give different numbers, and how nextanalytica credits a visit.
+showTitle: true
+---
+In Google Analytics 4, a dimension's **scope** says what it describes: a user, a session or an event. That's why the same visit can show three different sources: **First user source** is where the person first came from and never changes, **Session source** is where this visit came from, and **Source** (no prefix) is the source GA4 credits for a key event under your attribution model. Pick the one that answers your question, and don't compare numbers across them.
+
+We checked Google's [scopes of traffic-source dimensions](https://support.google.com/analytics/answer/11080067) page on November 29, 2026.
+
+## What are the three scopes?
+
+GA4 describes a hierarchy: a **user** has **sessions**, and a session has **events**.
+
+| Scope | Example dimension | What it says | Where GA4 shows it |
+| --- | --- | --- | --- |
+| User | First user source / medium | Where the person came from the first time; stays the same when they return | User acquisition |
+| Session | Session source / medium | Where this visit came from; new for each visit | Traffic acquisition |
+| Event | Source / medium | Which source gets credit for a key event | Model comparison, key event paths |
+
+## Why do the numbers differ?
+
+- **First user** counts a returning visitor under their very first source, even if today they came from an email.
+- **Session** counts each visit under the source of that visit.
+- **Event-scoped** source and medium are set only for key events; other events show `(not set)`. They follow the attribution model you choose, data-driven by default, while user and session scopes use a last-click model that changing the attribution setting doesn't touch.
+
+So, for example, "Organic search brought 400 users" (first user) and "Organic search brought 650 sessions" (session) can both be true.
+
+## How does nextanalytica credit a visit?
+
+nextanalytica keeps it to one rule your agent can explain: each visit gets one channel, from its ad click id, its UTM tags and its referrer when it lands, and its conversions and orders count under that channel. There's no attribution model to choose, so "which channel converts best?" has one answer, and your agent can still split by campaign, landing page or UTM source.
+
+Ask your agent:
+
+- "Which channel brought the visits that converted this month?"
+- "Do visitors from ChatGPT convert better than visitors from Google?"
+
+See [UTM tags](/docs/learn/utm-tags) for how channels are set, and [Google Analytics 4](/docs/sources/ga4) to read GA4's own numbers next to yours.
+
+## Next steps
+
+- [UTM tags](/docs/learn/utm-tags)
+- [nextanalytica vs Google Analytics](/docs/compare/google-analytics)
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)

@@ -1,0 +1,34 @@
+---
+title: OAI-AdsBot
+seoTitle: What Is OAI-AdsBot? OpenAI's Crawler for ChatGPT Ads
+description: OAI-AdsBot checks the pages submitted as ads on ChatGPT for safety. What it does, why it visits your landing pages, and why it isn't used for training.
+showTitle: true
+---
+OAI-AdsBot is the crawler OpenAI uses to check the safety of web pages submitted as ads on ChatGPT. If you run ChatGPT Ads, it visits the landing pages of your ads; if you don't, you shouldn't see it. OpenAI says what it collects isn't used to train its generative AI models.
+
+We checked OpenAI's [bots page](https://developers.openai.com/api/docs/bots) on November 29, 2026.
+
+## How is it different from OpenAI's other bots?
+
+| Bot | What it's for |
+| --- | --- |
+| `OAI-AdsBot` | Checks pages submitted as ChatGPT ads for safety |
+| `GPTBot` | Training OpenAI's models |
+| `OAI-SearchBot` | ChatGPT's search results |
+| `ChatGPT-User` | A page a person asks ChatGPT about |
+
+Its requests come from the addresses OpenAI publishes at `https://openai.com/adsbot.json`, so a request that names OAI-AdsBot from any other address isn't OpenAI.
+
+## Should you block OAI-AdsBot?
+
+Not if you run ChatGPT Ads: it's how OpenAI checks the pages your ads lead to. OpenAI's page doesn't say how it treats robots.txt.
+
+## Does nextanalytica count it?
+
+Not today: nextanalytica's sender passes AI crawlers and fetchers acting for people, and OAI-AdsBot is neither. What nextanalytica does count from ChatGPT Ads is the ad clicks on your site, by OpenAI's click id `oppref`, next to the campaign's spend. See [ChatGPT Ads conversion tracking](/docs/tracking/chatgpt-ads-conversion-tracking).
+
+## Next steps
+
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [ChatGPT Ads](/docs/sources/chatgpt-ads)

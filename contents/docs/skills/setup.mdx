@@ -1,0 +1,43 @@
+---
+title: Run skills on a schedule
+seoTitle: Run analytics skills on a schedule with Claude Code
+description: Allow scheduled skills on your Claude Code once: a cloud routine with a token, or a one-line hourly check.
+showTitle: true
+---
+We run no AI on your data, so your scheduled skills run on your own Claude Code, once you allow it. Runs use your Claude limits. A teammate's skill never runs on your Claude Code, and yours never runs on theirs.
+
+This is the one-time part. Once it's done, skills run on their own and write when they find something.
+
+> **Note:** Available in nextanalytica Cloud.
+
+## Before you start
+
+- **Required:** the tag on your site, and your agent connected. See [Quickstart](/docs/getting-started/quickstart).
+- **Required:** a skill with a schedule in **Agent**. The Weekly check-up runs on Mondays at 09:00 once added.
+
+## 1. Allow schedules on your Claude Code (Required)
+
+Open **Agent**, open a skill that has a schedule and click **Allow schedules**, then click **Allow**. Until you allow it and set it up, your scheduled skills say **Paused**.
+
+## 2. Set up the routine (Required)
+
+Choose one. We recommend the token:
+
+| Way | How it runs |
+| --- | --- |
+| **With a token (Recommended)** | A routine in Claude's cloud, on time, with your laptop closed |
+| **Quick setup** | Checks for work once an hour; a run starts within the hour after it's due |
+
+**With a token:** open Routines in Claude, make a routine named nextanalytica with our prompt and the nextanalytica connector, add an API trigger and paste its address and token under **Allow schedules**, then click **Connect and test**. A test run checks it.
+
+**Quick setup:** in **Allow schedules**, choose **Quick setup**, paste the line it shows into Claude Code in the terminal or at claude.ai/code. There it becomes a routine in the cloud. In the Claude desktop app the same line makes a task on that computer, which runs only while the app is open.
+
+Either way, your nextanalytica connection must be **Read and set up**, since runs save what they find. If you chose **Read only**, connect it again and choose **Read and set up**: see [Can my agent only read?](/docs/model-context-protocol/agent-keys#can-my-agent-only-read).
+
+## 3. Watch the first run
+
+**Allow schedules** says **Your schedules run on your Claude Code** once the routine works. The first finding comes when a skill finds something worth your attention. A quiet week writes nothing, and that's normal.
+
+## Next step
+
+[How a run works](/docs/skills/how-a-run-works), or what the Weekly check-up sends you: [Automatic weekly website report](/docs/skills/weekly-website-report).

@@ -1,0 +1,17 @@
+{
+  "name": "@nextanalytica/site-crawlers",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@nextanalytica/tag": "1.1.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
+  }
+}

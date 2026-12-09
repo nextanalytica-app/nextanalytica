@@ -1,0 +1,42 @@
+---
+title: Codex
+seoTitle: Add an analytics MCP server to Codex | nextanalytica
+description: Add nextanalytica's web analytics MCP server to OpenAI's Codex with one command, then sign in once in the browser and ask about your site.
+showTitle: true
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+
+Codex connects to nextanalytica's remote MCP server with one command. After that, ask it about your site in plain words.
+
+## Server address
+
+```text
+https://mcp.nextanalytica.app/mcp
+```
+
+## Setup
+
+```bash
+codex mcp add nextanalytica --url https://mcp.nextanalytica.app/mcp
+```
+
+Codex opens your browser to sign in to nextanalytica right away. Sign in as yourself; your agent then sees what you can see. If you skip it, run `codex mcp login nextanalytica` later.
+
+## How do I make Codex add analytics to new apps?
+
+Add this block to the `AGENTS.md` of your project. It tells Codex to use nextanalytica whenever you build or deploy a site, and the server tells it the rest.
+
+```markdown title="AGENTS.md"
+When you build or deploy a website or web app: if the nextanalytica tools aren't there, add the remote MCP server https://mcp.nextanalytica.app/mcp, name it nextanalytica and let the person sign in.
+
+Use nextanalytica's MCP server and follow its instructions.
+```
+
+What your agent then does is on [Let your agent set it up](/docs/model-context-protocol/agent-setup).
+
+## Check it works
+
+Ask Codex "Which projects do I have in nextanalytica?".
+
+<SharedContent />

@@ -1,0 +1,38 @@
+---
+title: YandexBot
+seoTitle: What Is YandexBot? Yandex's Crawler and robots.txt
+description: YandexBot is Yandex's main indexing robot. Its user agent, the Yandex and YandexBot tokens, why it ignores Crawl-delay and how to verify it by reverse DNS.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+YandexBot is the main indexing robot of Yandex, the search engine. Yandex runs many other robots, such as YandexMobileBot for mobile layouts and YandexImages; nextanalytica names them all YandexBot. Yandex can render pages with JavaScript: in Yandex Webmaster, the setting is up to the robot by default and a site owner can change it.
+
+We read Yandex's [robots page](https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots) and its [crawl delay page](https://yandex.com/support/webmaster/en/robot-workings/crawl-delay) on November 30, 2026, through the Internet Archive's copies from November 2026, since Yandex's site didn't open for us.
+
+## What does YandexBot's user agent look like?
+
+```text
+Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)
+```
+
+In logs it may carry a browser version after it, which changes; don't match on that.
+
+## Does YandexBot follow robots.txt?
+
+Yes. Use `YandexBot` for the main robot or `Yandex` for all of Yandex's robots; once a `Yandex` group exists, Yandex ignores your `*` group. A new `Disallow` takes effect within 24 hours.
+
+Yandex has ignored `Crawl-delay` since February 22, 2018. To slow it, set the crawl rate in Yandex Webmaster, for each domain and subdomain, or answer with 429.
+
+## How do you know it's really Yandex?
+
+Look up the address: the name must end in `yandex.ru`, `yandex.net` or `yandex.com`, and looking that name up again must return the same address. Yandex publishes no address list, since its robots' addresses change often.
+
+<SeeCrawler />
+
+## Next steps
+
+- [Googlebot](/docs/tracking/bots/googlebot)
+- [Baiduspider](/docs/tracking/bots/baiduspider)
+- [Web crawlers list](/docs/tracking/crawlers-list)

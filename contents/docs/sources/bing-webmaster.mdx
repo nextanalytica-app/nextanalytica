@@ -1,0 +1,28 @@
+---
+title: Bing Webmaster Tools
+seoTitle: Bing Webmaster Tools API data in nextanalytica
+description: Read the Bing searches that show your site, with clicks, impressions and position, by query and page.
+showTitle: true
+---
+## Requirements
+
+- Your site is verified in [Bing Webmaster Tools](https://www.bing.com/webmasters). If it's already in Google Search Console, **Import from Google Search Console** there is the fastest way.
+- An API key from Bing Webmaster Tools: **Settings** > **API access**.
+
+## What does it sync, and how often?
+
+Clicks, impressions and average position, by search query and by page. Bing gives **weekly** points, updated once a week, so a row's day is the start of Bing's week: don't look for daily ups and downs here. We sync every hour and read the last **30 days** again each time. We keep the copy for **13 months**. A row is a query or a page: sum one or the other, never both.
+
+## Which site does it read?
+
+The key can see every site in your Bing account. When one of them is your project's domain, we read it on our own; otherwise **Connections** > **Bing Webmaster Tools** asks you to choose.
+
+## Troubleshooting
+
+### "Bing didn't accept this key"
+
+Copy the key again from **Settings** > **API access** in Bing Webmaster Tools, with no space before or after it.
+
+### "Bing refused the API key: connect it again with a new key"
+
+The key was regenerated or removed in Bing. Make a new one and paste it in the source's page.

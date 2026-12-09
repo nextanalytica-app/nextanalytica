@@ -1,0 +1,21 @@
+**/node_modules
+**/dist
+**/.turbo
+.git
+.github
+.claude
+infra/prod.env
+infra/selfhost.env*
+infra/selfhost-backups
+**/*.log
+# Not read by any image at build or run time (the node services run apps/ and packages/, migrate reads
+# services/ingest/schema.sql, the caddy image builds apps/web from contents/docs): notes, reports, plans, prototypes,
+# the runbooks and specs, the Claude Code plugin and the WordPress plugin.
+spikes
+prototype
+reports
+research_notes
+docs
+plugins
+integrations/wordpress
+/*.md

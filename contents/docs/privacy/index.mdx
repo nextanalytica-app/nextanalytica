@@ -1,0 +1,52 @@
+---
+title: Data and privacy
+seoTitle: Analytics data privacy: what's stored, where, how long
+description: What nextanalytica stores, for how long, where and who can see it. Short answers, with links to the policies.
+showTitle: true
+---
+nextanalytica keeps your visitors' data for you, as your processor, and only to answer you and your agent. If you only read one line here: we run no AI model on your data and never use it to train one.
+
+## What do we store?
+
+- Page views, clicks, form steps (never what was typed), errors, failed requests (method and path, never the query) and page speed, with the page address, device, browser, country, region and city.
+- From a React Native or Expo app: screens, the app's version, the operating system version and the device model, JavaScript errors and failed requests to the hosts you name. Before consent the phone keeps no id; after it, a random device id. See [React Native and Expo](/docs/tracking/react-native).
+- Your own events and orders and, after consent, who a signed-in person is, as your site tells us.
+- With the [post-conversion survey](/docs/tracking/conversion-survey) on, what a visitor answers to "How did you hear about us?", with emails and phone numbers taken out of anything typed. It's off until you switch it on.
+- Copies of the daily numbers from the sources you connect. For Shopify orders, also the visit the order happened in, the Shopify customer id and a hash of the email, never the email itself.
+- Your account, your team and your settings, instructions and memory, plus a log of what is done.
+
+No IP addresses are stored, and emails and tokens are cleaned out of page addresses.
+
+## What do you keep about where a visitor is?
+
+The country, region (a state or province) and city, read from the visitor's IP address at our edge. The address is then dropped. We keep no postal code and no coordinates, and server events carry no place.
+
+Every place is shown, however few visitors it has. A person's card and the people lists show no region or city. Visits made before region and city were kept have none and show as "(not set)".
+
+## How long is data kept?
+
+| Data | Kept |
+| --- | --- |
+| Own visits and events | **13 months** |
+| Daily numbers from Google Analytics 4 and Search Console (aggregates, no personal data) | **While the project exists** |
+| Other sources' copies | **13 months** |
+| Logs | Up to **12 months** |
+| A deleted project or account | Gone within **30 days**, backups included |
+
+## Where is data kept?
+
+Each project's data stays in the region chosen when it was added: the EU (Nuremberg, Germany) today. Account details are kept in the EU.
+
+## Who can see it?
+
+Only the people in the project's **Access**, each with their own sign-in, and their own agents. Each project's data is kept apart from every other's.
+
+## How do you erase a person?
+
+An owner or admin asks their agent to erase a visitor who asked for it: `forget_person` removes the person and every id they had, for good. Your agent first says what would go, how many events and ids, and erases only after your yes.
+
+## The full text
+
+- [Security](https://nextanalytica.app/security)
+- [Privacy](https://nextanalytica.app/privacy)
+- [Terms](https://nextanalytica.app/terms)

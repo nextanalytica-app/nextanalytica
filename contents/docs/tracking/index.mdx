@@ -1,0 +1,61 @@
+---
+title: What the tag collects
+seoTitle: What a cookieless analytics tag collects
+description: Page views, clicks, forms, scroll, errors and page speed, counted without code. What never leaves the page.
+showTitle: true
+---
+The tag counts what most sites need without any code from you. Here's what it counts, and what it never touches.
+
+## What does the tag count on its own?
+
+| What | Details |
+| --- | --- |
+| Page views | Every page, also on single-page navigation, with its title and HTTP status. |
+| Where visits came from | The referrer, UTM tags and ad click ids (Google, Microsoft, Meta, TikTok, LinkedIn, X, ChatGPT Ads). AI assistants such as ChatGPT, Claude and Perplexity are their own channel: see [AI traffic analytics](/docs/tracking/ai-traffic). |
+| Time on page and scroll | How long the page was in front, and how far it was read. |
+| Clicks | Outbound links, `tel:` and `mailto:` links (never the number or address), downloads and anything marked `data-na-event`. |
+| Forms | Started, each field reached (its name or label, **never what was typed**), sent or abandoned. |
+| JavaScript errors | Uncaught errors and failed promises, with the file and line. |
+| Failed requests | Your site's own requests that answered 5xx or failed, with method and path (no query), at most **5** a page view. |
+| Page speed | Web Vitals (LCP, INP, CLS, FCP, TTFB) on one page view in ten. |
+| Device | Desktop, mobile or tablet; browser; operating system. |
+| Place | Country, region and city, read from the IP address, which is then dropped. See [Where are visitors?](#where-are-visitors) |
+| Crawler requests | Requests by AI crawlers such as GPTBot and ChatGPT-User, from your server. Not the tag: see [AI crawlers](/docs/tracking/ai-crawlers). |
+| Google's dataLayer | Events your site already pushes for Google Tag Manager. See [Events from Google's dataLayer](/docs/tracking/datalayer). |
+| How people heard of you | Only when you switch it on: one question right after a conversion, and the answer. See [Post-conversion survey](/docs/tracking/conversion-survey). |
+
+## What does an app collect?
+
+A React Native or Expo app sends its own counts with `@nextanalytica/react-native`; see [React Native and Expo](/docs/tracking/react-native).
+
+| What | Details |
+| --- | --- |
+| Screens | Each screen is a page view: its route is the path, its name the title, the app's id the host. |
+| App version | The release, `version+build` (`1.4.0+57`), with `.ota-` and 8 characters after an Expo over-the-air update. |
+| Device | Platform (iOS or Android), operating system version and device model. |
+| Errors | JavaScript errors and unhandled rejections, with a scrubbed stack. |
+| Failed requests | Requests to the hosts you name that answer 5xx or fail, with method and path (no query), at most **5** a screen. |
+
+Visitors before consent are approximate in apps: people on one network with the same phone model can merge. Sessions are exact. Development builds are never stored.
+
+## Where are visitors?
+
+Each visit keeps its country, region and city. The place comes from the IP address when the visit reaches our edge, and browser visits and app visits both have it. It never includes a postal code or coordinates, and server events have no place.
+
+Ask your agent for visits, visitors, page views, bounce rate, conversions, conversion rate and conversion value by `region` or `city`; see [Metrics](/docs/reference/metrics). Funnels can break down by region and city, and `find_changes` tries them with the other contributors.
+
+- A region reads as its name and country: "Lviv, UA".
+- A city reads as its name, region and country: "Portland, Oregon, US", so the two Portlands of the US are two rows. When the region is empty or has the city's name, it reads "Lviv, UA".
+- A visit with no place reads "(not set)". So does a conversion a server sends, such as a WooCommerce order the plugin sends with its server key: it counts in conversions and conversion value by place, never in visits.
+- A filter takes the label, the bare name ("Portland" is every Portland) or, for a city, its name and country ("Portland, US"). For a region it also takes the ISO code (`UA-46`). Case doesn't matter.
+- Region and city are recorded from the release that added them. An answer over earlier days says "Region and city are recorded from" the first day that has them, and earlier visits show "(not set)".
+
+## What does the tag never collect?
+
+- What a visitor types into a field, passwords, card numbers.
+- IP addresses: used to find the country, region and city and, before consent, to make the day's visitor code, then dropped. Never stored.
+- Emails, tokens and long ids in page addresses: cleaned out before they leave the page.
+
+## How do you count your own events?
+
+Sign-ups, demo requests and purchases mean something only to your site, so the tag can't guess them. Send them with one line each: [Custom events](/docs/tracking/custom-events).

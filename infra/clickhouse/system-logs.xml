@@ -1,0 +1,28 @@
+<!--
+  ClickHouse's own logs on one small server (2026-12-05): only what we read by hand, kept briefly.
+  Left on, they cost more than our events: in a week trace_log reached 9 GB (491M rows, mostly the memory profiler's
+  samples) and text_log 1.2 GB, and their merges kept ClickHouse at its 2 GiB cap, so inserts failed and the ingest
+  restarted (Sentry NEXTANALYTICA-SERVER-D, 2026-12-04). Nothing of ours reads them.
+  Kept, 7 days: query_log and part_log (for looking into a slow query or a merge by hand), error_log, and backup_log 30.
+  A changed TTL makes ClickHouse keep the old table as <name>_0; a removed log leaves its table behind. Both are dropped
+  once by hand (docs/RUNBOOK.md "ClickHouse's own logs").
+-->
+<clickhouse>
+  <logger><level>warning</level></logger>
+  <trace_log remove="1"/>
+  <text_log remove="1"/>
+  <metric_log remove="1"/>
+  <asynchronous_metric_log remove="1"/>
+  <query_thread_log remove="1"/>
+  <query_views_log remove="1"/>
+  <query_metric_log remove="1"/>
+  <processors_profile_log remove="1"/>
+  <!-- the server-wide memory profiler wrote a stack trace to trace_log at every 4 MiB step -->
+  <total_memory_profiler_step>0</total_memory_profiler_step>
+  <!-- ClickHouse refreshes these every second by default; our /metrics reads none of them -->
+  <asynchronous_metrics_update_period_s>60</asynchronous_metrics_update_period_s>
+  <query_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl><flush_interval_milliseconds>7500</flush_interval_milliseconds></query_log>
+  <part_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></part_log>
+  <error_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></error_log>
+  <backup_log><ttl>event_date + INTERVAL 30 DAY DELETE</ttl></backup_log>
+</clickhouse>

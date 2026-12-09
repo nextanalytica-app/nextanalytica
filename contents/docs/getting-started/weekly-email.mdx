@@ -1,0 +1,52 @@
+---
+title: Weekly email
+seoTitle: Weekly website analytics report by email | nextanalytica
+description: Each Monday at 08:00, last week's visits, channels, AI traffic and money by email, for the people on your team who don't ask an agent.
+showTitle: true
+---
+The weekly email is last week's numbers in one short email, sent each Monday at 08:00 in the project's time zone. It's for the people on a project who don't ask an agent: an owner who wants the headline, or an agency's client.
+
+It goes only to the people on the project. There is no public link to it, and every link in it opens the project for someone signed in.
+
+## What's in it?
+
+Last week, Monday to Sunday, against the week before:
+
+| Part | What it shows |
+| --- | --- |
+| Visitors and visits | Both totals, with the change from the week before. |
+| Top channels | The three channels that brought the most visits. |
+| AI | Visits from AI assistants, and AI crawler fetches once a crawler sender is set up. Without one it says crawlers aren't counted yet, never zero. See [AI crawlers](/docs/tracking/ai-crawlers). |
+| Money | Each of the first three conversions and revenue, with the channels behind them. With an ad account connected: spend and ROAS, the best and the weakest campaign, or the cost per conversion when no revenue source is connected. With the [post-conversion survey](/docs/tracking/conversion-survey) on: the three most given answers to "How did you hear about us?". |
+| What changed | Up to three lines on what moved most. |
+| Links | Open the project, and a question to ask your agent. |
+
+A campaign with fewer than **3** attributed orders is marked too early to judge, never good or bad. Small numbers don't make a "What changed" line.
+
+## Where do the numbers come from?
+
+From the same catalog your agent's `query` reads, so each number in the email is the one your agent gets when it asks. Money is in the project's currency. ROAS is last click over **28 days**, as in [Ad ROAS](/docs/learn/ad-roas).
+
+"What changed" comes from fixed rules, not from a model. Revenue that moved a fifth or more comes first, then conversions, then all visits, then the channel that gained or lost the most visits.
+
+## Who gets it?
+
+Owners and admins get it unless they turn it off. Members don't, until they turn it on. Each person chooses for themselves, project by project.
+
+A project with no visits in either week gets no email.
+
+## How do I turn it on or off?
+
+1. Open the project and go to **Agent**.
+2. Under **Weekly email**, select **Turn on** or **Turn off**.
+
+Every email also has a **Turn it off** link at the bottom. It works without signing in, and only for you.
+
+## Which language is it in?
+
+English or Ukrainian. Each person picks theirs under **Weekly email** in **Agent**. Until you pick one, a project in the Kyiv time zone or on a `.ua` domain gets Ukrainian, and every other project English.
+
+## Next steps
+
+- [Connect your agent](/docs/model-context-protocol) to ask follow-up questions about the week.
+- [Projects and regions](/docs/getting-started/projects-and-regions): roles and who can see a project.

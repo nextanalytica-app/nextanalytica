@@ -1,0 +1,123 @@
+---
+title: Best analytics MCP servers
+seoTitle: Best Web Analytics MCP Servers in 2026 (Compared)
+description: Which analytics tools your agent can read over MCP: nextanalytica, Google Analytics, PostHog, Plausible, Umami and more, compared on setup and access.
+showTitle: true
+---
+An analytics MCP server lets your agent (Claude, Cursor, Codex) read your site's numbers and answer questions about them. Most analytics tools now have one, but they differ in three ways that matter: whether you host it, how each person signs in, and whether anything runs when nobody asks. [nextanalytica](/) is the one built for the agent first: a hosted server with OAuth, your site's visits next to AI traffic and your other sources, and skills that check the numbers on a schedule.
+
+We checked every server on its maker's own pages on November 29 and 30, 2026, and the tools for your own MCP server on December 1.
+
+## Which analytics MCP servers are there?
+
+| Server | Kind | Where it runs | Sign-in | What it can do |
+| --- | --- | --- | --- | --- |
+| nextanalytica | Web analytics | Hosted | OAuth, or an agent key | Reads; writes team notes, memory, conversions and cohorts |
+| Google Analytics | Web analytics | Your computer, or a server you host | Google credentials, or OAuth on your server | Reads; three writes you turn on |
+| PostHog | Product analytics | Hosted | PostHog sign-in | Reads and writes |
+| Plausible | Web analytics | Hosted | OAuth | Reads, two tools |
+| Umami | Web and product analytics | Hosted, self-hosted or local | API key | Reads |
+| Simple Analytics | Web analytics | Hosted | OAuth | Reads and writes; no deletes |
+| Mixpanel | Product analytics | Hosted (US, EU, India) | OAuth, or a service account | Reads and writes |
+| Amplitude | Product analytics | Hosted (US, EU) | OAuth, or a service account | Reads and writes |
+| Lodd | Web analytics | Hosted or local | Email code | Reads; writes its own account data |
+| mcp-analytics | Web analytics | Hosted | OAuth | Mostly reads |
+| Clerion | Web analytics | Hosted | OAuth, or a key | Reads; can add a site |
+| Databuddy | Product analytics | Hosted | Browser sign-in | Reads and writes, asking first |
+| DataFast | Web analytics | Hosted | OAuth, or an API token | Reads and writes, asking first for what can't be undone |
+
+Fathom and Matomo have APIs, but we found no MCP server on their sites.
+
+## How did we compare them?
+
+- **Where it runs.** A hosted (remote) server is one address you add to your agent. A local server runs on each person's computer, with its own setup and credentials. See [Remote vs local MCP servers](/docs/model-context-protocol/remote-vs-local).
+- **Sign-in.** OAuth lets each person sign in as themselves. An API key is one secret that has to be kept somewhere.
+- **Reads and writes.** A read-only server can't break anything. A server that writes can change dashboards, flags or settings, so it should ask first.
+- **Checks on a schedule.** Most servers answer only when asked. A few also watch the numbers and report on their own.
+- **What else it reads.** Your site's visits alone, or search, ads and sales next to them.
+
+## nextanalytica
+
+Web analytics built for your agent: there's no dashboard to learn, the MCP server is the way in.
+
+- **One address, one sign-in.** Each person adds `https://mcp.nextanalytica.app/mcp` and signs in with OAuth; a server with no browser uses an agent key. Owners can limit an agent to reading.
+- **Checks on a schedule.** Skills run on your team's Claude Code and report what changed and what to fix, and daily rules watch the numbers too.
+- **AI traffic, end to end.** ChatGPT, Claude and Perplexity visits are their own channel, AI crawlers are counted from your server, and each assistant visit is joined to the page it fetched before and the conversions after.
+- **Your other sources.** Search Console, GA4, Bing Webmaster Tools, ChatGPT Ads and Odoo, read next to your visits.
+- **Your team's context.** Instructions and memory your agent reads before every answer.
+
+Not the right pick if you need product analytics (feature flags, experiments, session replay) or want to host analytics yourself.
+
+## Google Analytics
+
+Google's official server reads GA4 through the Data API and Admin API: any report, funnels, conversions with ad costs, realtime data. It's open source and you run it yourself, on each computer with Python and Google Cloud credentials, or as an HTTP service you host. It reads by default; three tools that create annotations, custom dimensions and key events work when you turn them on. See [Google Analytics MCP server](/docs/compare/google-analytics-mcp).
+
+## PostHog
+
+A hosted server into PostHog's whole product: analytics, feature flags, experiments, surveys, error tracking and SQL. It reads and writes, with a read-only option, and has alert tools. The best fit when you build a product and want your agent to manage flags and experiments too. See [PostHog MCP server](/docs/compare/posthog-mcp).
+
+## Plausible
+
+A hosted, read-only server with two tools: list your sites and query your stats. Each person signs in with OAuth. A good fit when your team already reads Plausible's dashboard and wants the same numbers in their agent. See [nextanalytica vs Plausible](/docs/compare/plausible).
+
+## Umami
+
+An official, read-only server with about two dozen tools, including funnels, journeys, retention and revenue. It runs on Umami Cloud, on your own instance once you turn it on, or locally from npm, and signs in with an API key. The pick when you host Umami yourself. See [nextanalytica vs Umami](/docs/compare/umami).
+
+## Simple Analytics
+
+A hosted server with 53 tools that reads and writes: it can add websites, goals and scheduled email reports. It can't delete or reset anything except saved filters; deletions and access changes go through a confirmation link. See [nextanalytica vs Simple Analytics](/docs/compare/simple-analytics).
+
+## Mixpanel and Amplitude
+
+Both are product analytics with hosted servers that read and write: queries, dashboards, cohorts and events, and in Amplitude monitors and alerts. Each person signs in with OAuth, and both have servers in the EU. The fit for product teams that already track events in them, not for web analytics on its own.
+
+## Lodd, mcp-analytics and Clerion
+
+Small tools built, like nextanalytica, for an agent rather than a dashboard. Lodd signs in with an email code and can run locally; mcp-analytics is hosted in Germany with 26 tools, mostly reads; Clerion is hosted, with 28 tools, mostly reads. None runs checks on a schedule by itself. See [nextanalytica vs Lodd](/docs/compare/lodd) and [nextanalytica vs mcp-analytics](/docs/compare/mcp-analytics).
+
+## Databuddy
+
+Product analytics for founders, with a hosted server of 58 tools. Anything that changes your data shows a preview and waits for your yes. On some plans it checks your metrics every day or week and posts changes to Slack.
+
+## DataFast
+
+Revenue-first web analytics, with a hosted server of 63 tools and a CLI. Sign in with OAuth or send an API token; tools that can't be undone, or that issue a key, show a preview first. Its alerts are emails when a goal is completed. See [nextanalytica vs DataFast](/docs/compare/datafast).
+
+## Which one should you pick?
+
+- Your agent reads your site's analytics, your team works with it, and you want checks on a schedule: **nextanalytica**.
+- You want to see what AI assistants send you and what it leads to: **nextanalytica**.
+- You live in GA4 and need its full depth: **Google's server**, or nextanalytica reading GA4 as a source.
+- You build a product and need flags, experiments or replay: **PostHog**, **Mixpanel** or **Amplitude**.
+- You host analytics yourself: **Umami**.
+- You want a simple dashboard and the same numbers in your agent: **Plausible** or **Simple Analytics**.
+- Revenue from your payment provider is the main thing you track, in a dashboard: **DataFast**.
+
+## Which tools show how agents use your own MCP server, session by session?
+
+AgentCat is the one built to group an agent's calls to your server into sessions, so you see the use case, not single calls; Sentry and Shinzo show each call. That's a different job from the servers above, which read a website's analytics. nextanalytica counts the AI assistants and crawlers that visit your site, not the calls agents make to your MCP server. Tools made for that:
+
+- **AgentCat** (formerly MCPcat): analytics for MCP servers, Claude Connectors and ChatGPT Apps. It groups tool calls into sessions and sessions into goals, so you see what agents were trying to do, with errors grouped by impact. Its SDKs are open source; it runs hosted or on your own servers.
+- **Sentry**: MCP monitoring in its Node and Python SDKs. It shows the most used, slowest and failing tools, traffic by client and latency per tool, request by request rather than by session.
+- **Shinzo**: observability for MCP servers through a TypeScript or Python SDK, with a trace of each tool call.
+
+PostHog's AI observability ties model calls into one trace per conversation and user, but it's built for apps that call a model, not for MCP servers.
+
+This command adds nextanalytica to Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+## Next steps
+
+- [What is an analytics MCP server?](/docs/model-context-protocol/analytics-mcp-server)
+- [Connect your agent](/docs/model-context-protocol/agent-setup)
+- [Compare all](/docs/compare)
+- [Google Analytics MCP server](/docs/compare/google-analytics-mcp)
+- [Google Search Console MCP](/docs/compare/google-search-console-mcp)
+- [Web analytics tools](/docs/compare/web-analytics-tools)
+- [MCP servers for Claude](/docs/model-context-protocol/claude-mcp-servers)
+
+We checked the other servers on their own pages: [Google](https://developers.google.com/analytics/devguides/MCP), [PostHog](https://posthog.com/docs/model-context-protocol), [Plausible](https://plausible.io/docs/mcp), [Umami](https://docs.umami.is/docs/mcp), [Simple Analytics](https://docs.simpleanalytics.com/mcp), [Mixpanel](https://docs.mixpanel.com/docs/mcp), [Amplitude](https://amplitude.com/docs/amplitude-ai/amplitude-mcp), [Lodd](https://lodd.dev/docs), [mcp-analytics](https://mcp-analytics.com/mcp/tools), [Clerion](https://getclerion.com/docs/mcp) and [Databuddy](https://databuddy.cc/mcp). For your own server: [AgentCat](https://agentcat.com/), [Sentry](https://docs.sentry.io/product/mcp-servers/), [Shinzo](https://docs.shinzo.ai/) and [PostHog](https://posthog.com/docs/ai-observability).

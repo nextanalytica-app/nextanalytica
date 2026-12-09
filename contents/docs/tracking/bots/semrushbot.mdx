@@ -1,0 +1,55 @@
+---
+title: SemrushBot
+seoTitle: What Is SemrushBot? Semrush's Crawlers and robots.txt
+description: SemrushBot collects links for Semrush, and nine more Semrush tokens serve its other tools. Each token, how to block or slow them and how to spot Site Audit.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+SemrushBot is Semrush's crawler: it finds new and updated pages and the links between them for Backlink Analytics and many other Semrush tools. Semrush runs more bots under their own robots.txt tokens, the best known being SiteAuditBot, which crawls a site when someone runs a Semrush Site Audit on it.
+
+We checked Semrush's [bot page](https://www.semrush.com/bot/) on November 30, 2026.
+
+## Which Semrush bots are there?
+
+| robots.txt token | What it's for |
+| --- | --- |
+| `SemrushBot` | The link graph behind Backlink Analytics |
+| `SiteAuditBot` | Site Audit: SEO and technical issues |
+| `SemrushBot-BA` | Backlink Audit |
+| `SemrushBot-SI` | On Page SEO Checker and similar tools |
+| `SemrushBot-SWA` | SEO Writing Assistant's URL checks |
+| `SplitSignalBot` | SplitSignal's SEO A/B tests |
+| `SemrushBot-OCOB` | Content Toolkit |
+| `SemrushBot-FT` | Plagiarism Checker and similar tools |
+| `RyteBot` | Ryte's tools |
+| `SemrushBot-ESI` | Enterprise Site Intelligence |
+
+Semrush's page doesn't print the full user agent strings; each one contains its token.
+
+## Does SemrushBot follow robots.txt?
+
+Yes: block each token on its own. Semrush says a change can take up to an hour, or 100 requests, to be noticed, and each subdomain needs its own robots.txt. SemrushBot keeps a `Crawl-delay` of up to **10** seconds; a higher value counts as 10.
+
+```text
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: SiteAuditBot
+Disallow: /
+```
+
+SiteAuditBot keeps your crawl delay only when the person running the audit chooses to respect robots.txt, and it may skip your rules only once that person has verified they own the site.
+
+## How do you know it's really Semrush?
+
+For SemrushBot, Semrush names no address list and no host name, and it asks you not to block it by address, since it uses no consecutive blocks. SiteAuditBot is different: Semrush's [Site Audit help](https://www.semrush.com/kb/681-site-audit-troubleshooting) says it comes from `85.208.98.128/25`, a subnet used by Site Audit only.
+
+<SeeCrawler />
+
+## Next steps
+
+- [AhrefsBot](/docs/tracking/bots/ahrefsbot)
+- [MJ12bot](/docs/tracking/bots/mj12bot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

@@ -1,0 +1,50 @@
+---
+title: Why did my website traffic drop?
+seoTitle: Why Did My Website Traffic Drop? A Step-by-Step Check
+description: A step-by-step check for a traffic drop: tracking first, then the calendar, then the channel, page and campaign behind it, and what changed there.
+showTitle: true
+---
+When website traffic drops, check in this order: first that your tracking still works, then whether the calendar explains it, then which channel, page or campaign lost the visits, and finally what changed there. Most drops come down to one of those. With [nextanalytica](/), your agent runs the whole check: ask "Why did visits drop on Tuesday?" and it splits the change until one part explains most of it.
+
+## 1. Is the tracking still working?
+
+A drop to near zero is usually tracking, not traffic.
+
+- **The tag is gone or broken.** A deploy removed it, or an error stops it loading. Ask "Check my nextanalytica setup" (`check_setup`), which says whether your site is still sending.
+- **A release broke something.** Ask "I deployed. Did I break anything?" (`check_release`): new errors, failing requests, 404s and slower pages, release against release.
+- **Consent changed.** A new cookie banner that blocks analytics until a yes drops every visitor who doesn't answer. nextanalytica counts without cookies until an answer, so this shows up only if the tag waits for consent.
+
+## 2. Does the calendar explain it?
+
+Compare like with like: a Tuesday with the Tuesday before, not with Monday. A holiday, the end of a campaign, a launch last week or a newsletter that didn't go out moves the numbers on its own. Ask "What happened around the drop on the 12th?" (`get_timeline`) for the launches, campaigns, outages and site changes your team noted.
+
+## 3. Which channel lost the visits?
+
+Split the drop by channel, then by page, then by campaign, until one part explains most of it. Ask "Why did visits drop on Tuesday?" (`find_changes`): it returns the biggest contributors by channel, campaign, landing page, country and device.
+
+| If it's | Look at |
+| --- | --- |
+| Organic search | Search Console: which queries and pages lost clicks or position |
+| Paid search or social | The campaign: paused, out of budget, or a changed landing page |
+| AI assistants | Which pages assistants fetch and send people to |
+| Referral | The site that linked to you: did the link change or go |
+| Direct | Links that lost their referrer, or returning visitors who stopped coming |
+| One country or device | A slow page, a broken layout on phones, or a local holiday |
+
+## 4. What changed there?
+
+Once you know where, look at what changed: the page's title or content, a redirect, a price, the ad, a competitor's new page for the same search. In Search Console, the newest two or three days aren't complete yet, so a dip there may fill in.
+
+## Can something watch for drops?
+
+Yes. nextanalytica's daily rules notice when a day falls well below the same weekday before, and the **Traffic drop detective** skill then runs the check above on your Claude Code and writes what's behind it in one paragraph. See [Built-in skills](/docs/skills/built-in) and [Automatic weekly website report](/docs/skills/weekly-website-report).
+
+## Next steps
+
+- [Troubleshooting](/docs/troubleshooting)
+- [Google Search Console](/docs/sources/gsc)
+- [Check your work](/docs/model-context-protocol/check-your-work)
+- [How to check your website traffic](/docs/learn/check-website-traffic)
+- [AI traffic analytics](/docs/tracking/ai-traffic)
+- [Bounce rate](/docs/learn/bounce-rate)
+- [Bot traffic](/docs/learn/bot-traffic)

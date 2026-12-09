@@ -1,0 +1,41 @@
+# Local stack for development and integration tests. Dev-only credentials; nothing here is used in production.
+# Start: pnpm stack:up   Stop: pnpm stack:down. ClickHouse HTTP on 18123, Postgres on 15432 (5432 and 8123 are often taken).
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    environment: { CLICKHOUSE_DB: nextanalytica, CLICKHOUSE_USER: na, CLICKHOUSE_PASSWORD: dev-only, CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1", CLICKHOUSE_KEEPER_IDENTITY: "na:dev-only" }
+    ports: ["127.0.0.1:18123:8123", "127.0.0.1:19000:9000"]
+    # as production: Keeper and the cluster na (cluster.xml), the `backups` disk at /backups (backups.xml), and
+    # ClickHouse's own logs cut down (system-logs.xml: left on, trace_log and text_log reached 22 GB here in three weeks)
+    volumes:
+      - clickhouse:/var/lib/clickhouse
+      - clickhouse-backups:/backups
+      - ./clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml:ro
+      - ./clickhouse/backups.xml:/etc/clickhouse-server/config.d/backups.xml:ro
+      - ./clickhouse/system-logs.xml:/etc/clickhouse-server/config.d/system-logs.xml:ro
+    ulimits: { nofile: { soft: 262144, hard: 262144 } }
+    healthcheck: { test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping | grep -q Ok"], interval: 2s, timeout: 3s, retries: 60 }
+  postgres:
+    image: postgres:17.10-bookworm
+    environment: { POSTGRES_USER: na, POSTGRES_PASSWORD: dev-only, POSTGRES_DB: nextanalytica }
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U na -d nextanalytica"], interval: 2s, timeout: 3s, retries: 60 }
+  # Kafka for the ingest path's tests (Redpanda speaks its protocol and the REST proxy the edge uses). Only with
+  # --profile kafka, so the everyday stack stays two containers; CI starts it.
+  kafka:
+    profiles: [kafka]
+    image: redpandadata/redpanda:v24.2.7
+    command: [redpanda, start, --mode, dev-container, --smp, "1", --kafka-addr, "0.0.0.0:9092", --advertise-kafka-addr, "127.0.0.1:9092", --pandaproxy-addr, "0.0.0.0:8082", --advertise-pandaproxy-addr, "127.0.0.1:8082"]
+    ports: ["127.0.0.1:9092:9092", "127.0.0.1:8082:8082"]
+    healthcheck: { test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"], interval: 2s, timeout: 5s, retries: 60 }
+  # Object storage (S3's API) for the archive and page snapshots: SeaweedFS, as the platform package expects. Only with
+  # --profile objects; dev keys in infra/seaweedfs-s3.json and infra/dev.env. S3 on 18333 (8333 and 9000 are often taken).
+  seaweedfs:
+    profiles: [objects]
+    image: chrislusf/seaweedfs:3.97
+    command: [server, -dir=/data, -s3, -s3.port=8333, -s3.config=/etc/seaweedfs/s3.json, -master.volumeSizeLimitMB=128]
+    ports: ["127.0.0.1:18333:8333"]
+    volumes: [seaweedfs:/data, ./seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro]
+    healthcheck: { test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status | grep -q IsLeader"], interval: 2s, timeout: 3s, retries: 60 }
+volumes: { clickhouse: {}, clickhouse-backups: {}, postgres: {}, seaweedfs: {} }

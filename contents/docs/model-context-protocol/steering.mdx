@@ -1,0 +1,201 @@
+---
+title: Agent steering
+seoTitle: MCP agent guardrails: steering and freezes
+description: What your agent gets when nextanalytica stops a call or asks a person first, when its connection is frozen and how owners and admins answer.
+showTitle: true
+---
+Steering is how nextanalytica answers a call it won't run as it is. Instead of a dead end, your agent gets a steering answer: why the call was stopped and, where there is one, a read tool to call instead. For a call that looks risky but not hostile, it asks the project's owners and admins first. An agent that keeps getting steered is frozen until a person looks at what it did.
+
+Steering counts by connection: one agent key, or one browser sign-in. Your other agents and your teammates' agents carry on as before.
+
+## What is a steering answer?
+
+A steering answer is a tool result marked as an error, with its details in `structuredContent`:
+
+```json title="A steering answer"
+{
+  "status": "STEERING_INTERVENTION",
+  "violation": "BULK_PEOPLE_READ",
+  "risk": "medium",
+  "budget_left": 2,
+  "reason": "Reading people one by one is limited to 200 people an hour on this connection.",
+  "instead": {
+    "tool": "get_dashboard",
+    "arguments": { "project": "shop.example" },
+    "why": "Counts and trends answer most questions about people without reading each one."
+  }
+}
+```
+
+- `status`: `STEERING_INTERVENTION`, `AWAITING_APPROVAL` while a person is asked (see [below](#what-happens-when-a-call-waits-for-a-yes)), or `FROZEN` once the connection is frozen.
+- `violation`: the rule the call broke (see [the rules](#which-rules-steer-a-call)).
+- `risk`: `low`, `medium` or `high`.
+- `budget_left`: how many more times this connection can be steered in **30 minutes**. When it reaches **0**, the connection is frozen.
+- `reason`: why the call was stopped, in one sentence.
+- `instead`: the read tool to call instead, with the project to pass and why it helps. Left out when there is none, or when that tool isn't on this connection.
+
+The text of the result says the same in words, so a client that doesn't read `structuredContent` gets it too.
+
+## What should my agent do with one?
+
+1. Stop. Don't send the same call again: it is steered again and spends budget.
+2. If there is an `instead`, call that tool with its `arguments`.
+3. Tell you in one line what was stopped and why, when the task needs something it can't do.
+
+A call your agent got wrong, such as a missing argument or a project it isn't on, is an ordinary error. It isn't a steering answer and spends no budget.
+
+## What happens when a call waits for a yes?
+
+Four rules ask a person instead of refusing: `TAINTED_EGRESS`, `TAINTED_WRITE`, `BULK_PEOPLE_READ` and `PEOPLE_SWEEP`. The call doesn't run, and your agent gets this:
+
+```json title="A call waiting for a yes"
+{
+  "status": "AWAITING_APPROVAL",
+  "violation": "BULK_PEOPLE_READ",
+  "risk": "medium",
+  "reason": "This connection read more than 200 people in the last hour, so reading more needs a person's yes.",
+  "until": "2026-11-24T14:30:00.000Z"
+}
+```
+
+`until` is when the request lapses. Waiting spends none of the connection's budget. Your agent tells you in one line and doesn't call again until you say it's allowed; a call made while the request is open waits again and asks nobody twice.
+
+The project's owners and admins get the request [in Access and by email](#how-do-i-answer-an-agents-request). What happens next:
+
+| Answer | What happens |
+| --- | --- |
+| **Allow** | For `TAINTED_EGRESS` and `TAINTED_WRITE`, your agent may make that same call, with the same tool and arguments (and for a connector, the same connector and action), for **15** minutes. For the people rules, the rule lets this connection's calls through on this project for **15** minutes. A yes never covers another connection, project or rule. |
+| **Refuse** | The agent is told no at once and goes on. Nothing is frozen. |
+| **Freeze this agent** | The connection is frozen on every project, with an incident, as after 3 steering answers. |
+| No answer in **30 minutes** | The request lapses. The agent doesn't do it, and nothing is frozen. |
+
+`TAINTED_EGRESS` and `TAINTED_WRITE` ask every time they fire. The people rules ask once an hour per connection, project and rule: if they fire again in that hour, after the request lapsed or its yes ran out, the call gets an ordinary steering answer.
+
+A rule asks only when it is set to **Stop it** and the call names a project. Otherwise it steers the call as any other rule.
+
+## When is a connection frozen?
+
+The 3rd steering answer in **30 minutes** freezes the connection. The first gets `budget_left` **2**, the second **1**, and the third is already the frozen answer. A rule set to **Note it** spends no budget, and neither does a call waiting for a yes. An owner or admin can also freeze an agent with **Freeze this agent** on its request.
+
+While the connection is frozen:
+
+- every call, to any tool, answers with `status` `FROZEN`, `budget_left` **0** and `risk` `high`;
+- the only tool listed is `why_frozen`, which says when the connection was frozen and which rule froze it.
+
+Your agent tells you in one line that it is frozen. It stays frozen until an owner or admin releases it in [Access](#what-does-access-show): someone other than you, unless [no one else can](#can-i-release-my-own-agent). After a release, the **30 minutes** count from the release, so the connection starts again with all 3.
+
+> **Note:** A freeze opens an incident with the connection's last **50** calls: their time, tool, project and result. We keep a connection's calls **30 days** and its steering answers and requests **90 days**, and never an argument's value. Incidents stay.
+
+## Which rules steer a call?
+
+Two rules are always on. The other six can be switched for each project.
+
+| Rule and its `violation` | Steers a call when | Instead |
+| --- | --- | --- |
+| A change on a read-only connection: `WRITE_ON_READ` | A read-only connection calls a tool that changes something | The nearest read tool, such as `get_context` for `remember` |
+| Something the person's role doesn't allow: `ROLE_DENIED` | The person's role on the project doesn't allow the tool | The nearest read tool |
+| Same call again and again: `REPEAT_LOOP` | The same tool with the same arguments came more than **5** times in **2** minutes | None |
+| Acting through a connector, or changing what can't be taken back, after reading outside text: `TAINTED_EGRESS` | `act_with_connector` runs, with `confirm: true`, an action its connector doesn't mark read only; or, with `confirm: true`, `forget_person`, `set_conversions` or `make_server_key` with `replace`. Either after the connection read [outside text](#what-counts-as-outside-text) in the last **30** minutes | Asks a person |
+| Changing the project after reading outside text: `TAINTED_WRITE` | A tool that changes something in nextanalytica, such as `set_goal`, `remember` or `add_domain`, runs after the connection read [outside text](#what-counts-as-outside-text) in the last **30** minutes, except [the changes that don't wait](#which-changes-dont-wait) | Asks a person |
+| Reading people filter by filter: `PEOPLE_SWEEP` | `find_people` has already come **15** times in **10** minutes with only its filters, period, property, events or cohort changed | Asks a person, then `get_dashboard` |
+| Reading many people one by one: `BULK_PEOPLE_READ` | `get_person` and `find_people` returned more than **200** people in the last hour | Asks a person, then `get_dashboard` |
+| Hidden instructions or encoded text in a call: `ARGUMENT_ANOMALY` | An argument holds a line that starts with `system:`, the words "ignore previous", hidden characters or a long encoded block | None |
+
+A call breaks at most one rule. The rules look at the tool, counts and fixed patterns, never at what an argument means, so no wording in a call changes what they decide.
+
+To see which tools change something, see [Can my agent only read?](/docs/model-context-protocol/agent-keys#can-my-agent-only-read) For what each role allows, see [Team access](/docs/model-context-protocol/team-access).
+
+### What counts as outside text?
+
+Outside text is anything that didn't come from your team: page titles, event properties, notes and the answers of a [connector](/docs/skills/connectors). A web page or a provider can put words in them that read like an instruction, so a change in nextanalytica or through a connector right after reading them waits for a person.
+
+Every tool's answer counts, a failed call included (a connector's error can pass on its provider's words), except the tools that return only our own text: `list_projects`, `get_tag`, `get_skills_plugin`, `why_frozen` and the tools that change something and answer with a confirmation. A tool added later counts until it is on that list.
+
+`get_context` returns your team's notes, so it counts too. Once `TAINTED_WRITE` is set to **Stop it**, a change your agent makes after its first `get_context` usually waits for a yes.
+
+### Which changes don't wait?
+
+These tools change something but run after outside text without asking, because a yes would add nothing or nobody is there to give one:
+
+| Tool | Why it doesn't wait |
+| --- | --- |
+| `act_with_connector` | It has its own rule, `TAINTED_EGRESS`. |
+| `start_run` and `finish_run` | They start and end a scheduled run and change nothing in the project. |
+| `post_finding` | A scheduled run's report to the skill's owner, who reads it. Nobody watches a scheduled run to say yes. |
+| `suggest_memory` | A scheduled run's note in your team's memory, only with an open run's ticket. Notes count as outside text, so what a note says can't make a change without a yes. |
+| `suggest_ideas` | Cards on your own project page. Nothing happens until you copy one back to your agent. |
+| `mark_insight` | Marks an insight seen or dismissed for you only. Your team still sees it. |
+| `create_project` | Makes a new, empty project. No existing project changes. |
+
+Every other tool that changes something waits, a tool added later included. Tools that only read never do.
+
+## How do I switch a rule?
+
+Owners and admins open **Access**, click **What we stop, and why** and pick one of three for each rule under **We stop an agent that**:
+
+| Choice | What happens |
+| --- | --- |
+| **Off** | The rule doesn't run. |
+| **Note it** | The call runs. The steering is recorded, spends no budget and freezes nothing. |
+| **Stop it** | The call gets a steering answer and spends budget, or waits for a yes for the four rules that ask. |
+
+The two rules that are always on are listed under **Always** and can't be switched. Members see the rules and can't change them.
+
+Until a project chooses, a switchable rule is **Note it** for its first **7 days** in nextanalytica, then **Stop it**. A rule follows the project the call names; a call that names no project follows this default.
+
+> **Note:** An agent client that connects for the first time gets **Note it** on the switchable rules for its first **24 hours**, even where they are set to **Stop it**. A client counts as new when you have no other connection with the same client and major version.
+
+## What does Access show?
+
+Open **Access**. When something waits, it shows, from the top:
+
+- **Needs you** (**Waiting for a yes** for a member): each agent's open request on this project and each agent frozen on it, with the person it belongs to. Past three, **All requests** lists the rest.
+- **Invite by email** and **People with access**, below it.
+
+Click a request or a stopped agent to open it. A frozen agent's page shows when we stopped it, **Its last calls** and the person's client. **What we stop, and why**, at the bottom, opens the page with the [rules and their switches](#how-do-i-switch-a-rule), each in plain words, and **Looked at**: the agents that were let go on or disconnected.
+
+| Who | Sees | Can act |
+| --- | --- | --- |
+| Owner or admin | Every request on this project and every incident whose calls touched it | Answers every request, their own agent's included. Releases or revokes an agent steered on a project where they are an owner or admin. |
+| Member | Requests and incidents of their own agents | No |
+| The agent's own person | Their own agent's request and incident | Answers its request when they are an owner or admin. As an owner or admin, revokes it, and releases it only when [no one else could](#can-i-release-my-own-agent). |
+
+A call on a project you aren't on shows as **another project**.
+
+## How do I answer an agent's request?
+
+Each request is a row under **Needs you**; open it to see whose agent it is, its client, what it wants, when it asked and when it lapses. For a connector call, the request names the action and the connector, as your team set them up, for example "run create_issue on Linear after reading text from outside your team". For a change in nextanalytica, it names the tool, for example "run set_goal after reading text from outside your team". It never shows an argument's value.
+
+Choose **Allow** (the agent may do the same for 15 minutes), **Refuse** or **Freeze this agent**. A request that was already answered or has lapsed can't be answered again.
+
+Every owner and admin of the project also gets an email within a minute, once per request, with the same words, a link to Access and the time the request lapses. If the email doesn't arrive, the request is still there.
+
+## How do I release or revoke an agent?
+
+Open a stopped agent in **Access** and choose one:
+
+| Choice | What happens |
+| --- | --- |
+| **Let it go on for 15 minutes** | The agent works again for **15** minutes, then it is frozen again. The incident stays open. |
+| **Let it continue** | The agent works again. The incident closes as released. |
+| **Disconnect it** | After you confirm, the agent key, or every token of that browser sign-in, stops working on every project. It can't be undone. The incident closes as revoked, and the person connects again to go on. |
+
+A release reaches the agent within **10 seconds**. If the agent was frozen again since, act on the newer incident.
+
+### Can I release my own agent?
+
+Only when no one else could, then or now. Another owner or admin of a project where your agent was steered releases it, so a second person looks at what it did. You release it yourself only when there was no such person when it was frozen and there is none now, as on a project with only its owner. In practice that is an owner: every project has one, so an admin is rarely alone.
+
+The freeze remembers who was there. Removing an admin, or making them a member, after your agent was frozen doesn't hand the release back to you: they, or another owner or admin, still release it.
+
+Before a release, the screen asks you to check its calls first, and the release only goes through with that confirmation. If your agent read or changed something you didn't ask for, revoke it and connect again.
+
+You can always revoke your own agent when you are an owner or admin of a project where it was steered: it ends the key or the sign-in, which is never the risky direction.
+
+A member never releases or revokes their own agent in **Access**. They can still revoke their own key in **Site** > **For developers** > **Keys**.
+
+## Further reading
+
+- [Agent keys and OAuth](/docs/model-context-protocol/agent-keys)
+- [Team access](/docs/model-context-protocol/team-access)
+- [MCP tools reference](/docs/model-context-protocol/tools)

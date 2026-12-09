@@ -1,0 +1,31 @@
+---
+title: Skills troubleshooting
+seoTitle: Skills troubleshooting: paused, stopped, quiet
+description: Why scheduled skills say Paused, why a routine stopped running, why findings don't arrive and what to do when a finding is wrong, answered step by step.
+showTitle: true
+---
+Most problems here are one of two things: a schedule nobody allowed, or a week where nothing happened. Here's how to tell which.
+
+## Why do my scheduled skills say Paused?
+
+Your scheduled skills run only on your own Claude Code, and it isn't set up yet. Click **Allow schedules** on a scheduled skill's page in **Agent**, allow it and set up the routine. [Run skills on a schedule](/docs/skills/setup).
+
+## Why did the routine stop running?
+
+- **With a token:** **Allow schedules** shows **Reconnect Claude** when the trigger's token stopped working. Make a new token in the routine and paste it.
+- **Quick setup in the Claude desktop app:** it runs only while the app is open. Paste the line into Claude Code in the terminal or at claude.ai/code instead, to run it in the cloud.
+
+## Why don't any findings arrive?
+
+1. A quiet week is normal: a run that finds nothing posts nothing.
+2. Check the skill has a schedule on its page in **Agent**.
+3. Ask your agent "Run my weekly check-up now" and read what it says.
+4. Skills that need a source (an ad account, Search Console) find nothing until it's connected.
+
+## What if a finding is wrong?
+
+Tell your agent what's wrong and ask it to remember: "Remember that /old-pricing is retired." Or dismiss it: `mark_insight`.
+
+## Next step
+
+[Skills FAQ](/docs/skills/faq)

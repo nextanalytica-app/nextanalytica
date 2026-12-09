@@ -1,0 +1,89 @@
+{
+  "name": "@nextanalytica/react-native",
+  "version": "0.1.0",
+  "description": "nextanalytica for React Native and Expo apps: screens, events, versions, JavaScript errors and failed requests.",
+  "license": "MIT",
+  "private": false,
+  "sideEffects": false,
+  "homepage": "https://nextanalytica.app",
+  "keywords": [
+    "analytics",
+    "nextanalytica",
+    "react-native",
+    "expo",
+    "mobile"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "react-native": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "react-native": "./dist/index.js",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.72",
+    "@react-native-async-storage/async-storage": ">=1.17",
+    "expo-application": ">=5",
+    "expo-constants": ">=14",
+    "expo-device": ">=5",
+    "expo-updates": ">=0.18",
+    "@react-navigation/native": ">=6",
+    "expo-router": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-async-storage/async-storage": {
+      "optional": true
+    },
+    "expo-application": {
+      "optional": true
+    },
+    "expo-constants": {
+      "optional": true
+    },
+    "expo-device": {
+      "optional": true
+    },
+    "expo-updates": {
+      "optional": true
+    },
+    "@react-navigation/native": {
+      "optional": true
+    },
+    "expo-router": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepack": "node build.mjs"
+  },
+  "devDependencies": {
+    "@nextanalytica/tracker": "workspace:*",
+    "@react-native-async-storage/async-storage": "link:test/stubs/async-storage",
+    "@react-navigation/native": "link:test/stubs/react-navigation-native",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.2.7",
+    "esbuild": "0.28.2",
+    "expo-application": "link:test/stubs/expo-application",
+    "expo-constants": "link:test/stubs/expo-constants",
+    "expo-device": "link:test/stubs/expo-device",
+    "expo-router": "link:test/stubs/expo-router",
+    "expo-updates": "link:test/stubs/expo-updates",
+    "react": "19.3.1",
+    "react-native": "link:test/stubs/react-native",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "directory": "dist"
+  }
+}

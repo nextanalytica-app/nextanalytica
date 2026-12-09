@@ -1,0 +1,47 @@
+---
+title: Amzn-User
+seoTitle: What Is Amzn-User? Amazon's Live Fetcher for Alexa
+description: Amzn-User fetches live web pages to answer a person's Alexa question. Its user agent, robots.txt, published addresses and how to see it on your site.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Amzn-User is Amazon's bot for people's requests: it fetches live information from the web, for example to answer a question asked of Alexa. Amazon says it doesn't crawl content for generative AI training. Because a person can start it, it may not follow every robots.txt rule.
+
+We checked Amazon's [web search crawlers page](https://developer.amazon.com/amazonbot) on November 30, 2026.
+
+## What does Amzn-User's user agent look like?
+
+Amazon gives this pattern; `W.X.Y.Z` is the Chrome version:
+
+```text
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-User/0.1) Chrome/W.X.Y.Z Safari/537.36
+```
+
+## Does Amzn-User follow robots.txt?
+
+Not entirely: Amazon says that because a person can start it, Amzn-User may not follow all robots.txt directives. Amazon caches robots.txt for up to **30 days**, but says changes take about **24 hours**. It doesn't support `Crawl-delay`.
+
+## How is it different from Amazonbot and Amzn-SearchBot?
+
+| Bot | What it's for | Used for AI training |
+| --- | --- | --- |
+| `Amazonbot` | Amazon's products and services | May be |
+| `Amzn-SearchBot` | Search in Amazon's products, such as Alexa | No |
+| `Amzn-User` | Live answers to a person's request | No |
+
+## How do you know it's really Amazon?
+
+Amazon publishes Amzn-User's addresses at `https://developer.amazon.com/amazonbot/live-ip-addresses/`. nextanalytica checks each hit against Amazon's lists and marks it `verified` or `unverified`.
+
+nextanalytica counts Amzn-User's hits, but Alexa answers don't send a visit it can join to them.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [Amazonbot](/docs/tracking/bots/amazonbot)
+- [Amzn-SearchBot](/docs/tracking/bots/amzn-searchbot)
+- [AI traffic analytics](/docs/tracking/ai-traffic)

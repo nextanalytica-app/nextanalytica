@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.nextanalytica/mcp",
+  "title": "nextanalytica",
+  "description": "Web analytics your agent sets up and reads: tag, people, revenue, SEO, insights.",
+  "version": "1.1.0",
+  "websiteUrl": "https://nextanalytica.app/docs/model-context-protocol/agent-setup",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.nextanalytica.app/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@nextanalytica/mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "NEXTANALYTICA_KEY",
+          "description": "An agent key (na_key_…). Without it, the first start signs in in the browser.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

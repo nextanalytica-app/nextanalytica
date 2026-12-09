@@ -1,0 +1,36 @@
+Your week on northwind.example
+Nov 23–29, 2026, against the week before
+
+Visitors: 1,240 (+12%)
+Visits: 1,580 (+22%)
+
+Top channels
+- Organic search: 620 visits (+41%)
+- Direct: 410 visits (−4%)
+- AI assistants: 90 visits (+50%)
+
+AI
+- AI assistants: 90 visits (+50%)
+- AI crawlers: 1,204 fetches (+23%)
+
+Money
+- Purchase: 24 (+100%). Organic search 10, Paid search 8, Direct 6
+- Revenue: €3,420 (+15%). Organic search €1,500, Paid search €1,200, Direct €720
+- Ads: €800 spent, ROAS 2.4
+  Best: Spring sale, ROAS 4.1 on 12 orders
+  Weakest: Brand search, ROAS 0.6 on 5 orders
+  Too early to judge: Retargeting (1 order)
+- Asked after a conversion how they heard of you: Google search 6, ChatGPT or another AI assistant 4, A friend or colleague 2
+
+What changed
+- Purchase: 24, from 12 (+100%).
+- Visits rose 22%: 1,580, from 1,295.
+- Visits from Organic search rose 41%: 620, from 440.
+
+Open northwind.example: https://eu.nextanalytica.app/projects/0192f1a2-7c3e-7000-8000-00000000a001
+Ask your agent: "How did northwind.example do last week, and what should I do next?"
+No agent yet? Connect one: https://nextanalytica.app/docs/model-context-protocol
+
+You get this because the weekly email is on for you on northwind.example.
+Turn it off: https://eu.nextanalytica.app/api/projects/0192f1a2-7c3e-7000-8000-00000000a001/weekly-email/unsubscribe?m=0192f1a2-7c3e-7000-8000-00000000b001&t=1.sample
+Change the language or turn it back on in Agent: https://eu.nextanalytica.app/projects/0192f1a2-7c3e-7000-8000-00000000a001?w=agent

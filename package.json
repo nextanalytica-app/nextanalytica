@@ -1,0 +1,25 @@
+{
+  "name": "nextanalytica",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "build": "turbo build",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck",
+    "lint": "biome lint",
+    "test:integration": "turbo test:integration --concurrency=1",
+    "stack:up": "docker-compose -f infra/compose.yaml up -d --wait",
+    "stack:down": "docker-compose -f infra/compose.yaml down"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "turbo": "^2.11.13",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.0.3"
+}

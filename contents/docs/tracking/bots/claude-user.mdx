@@ -1,0 +1,52 @@
+---
+title: Claude-User
+seoTitle: What Is Claude-User? Anthropic's Fetcher Explained
+description: Claude-User is the bot that opens a page when a person asks Claude about it. What it does, how robots.txt applies, how to check it's real and how to see it.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Claude-User is Anthropic's bot for people's questions: when someone asks Claude something that needs a web page, Claude-User fetches it. It doesn't crawl for training; that's `ClaudeBot`. Unlike some other assistants' fetchers, Anthropic says its bots follow robots.txt, and Claude-User is one of them.
+
+We checked Anthropic's [crawler page](https://support.claude.com/en/articles/8896518) on November 30, 2026.
+
+## What does Claude-User do?
+
+It reads a page in the moment because a person asked Claude about it. Anthropic says the `Claude-User` setting lets you control which sites these user-initiated requests can reach. It's the closest of Anthropic's three bots to a visit: a real question was behind each fetch.
+
+| Bot | What it's for |
+| --- | --- |
+| `ClaudeBot` | Training Claude |
+| `Claude-SearchBot` | Claude's search results |
+| `Claude-User` | A page a person asks Claude about |
+
+## Does Claude-User follow robots.txt?
+
+Yes. Anthropic says its bots honor robots.txt and don't bypass CAPTCHAs. To keep Claude from opening your pages for people's questions:
+
+```text
+User-agent: Claude-User
+Disallow: /
+```
+
+That may reduce your visibility when people ask Claude, so most sites leave it allowed and block only `ClaudeBot`, the training crawler.
+
+## How do you know it's really Claude-User?
+
+Anthropic publishes the addresses its bots come from at `https://claude.com/crawling/bots.json`, one list for all three bots. It warns that blocking by IP can stop a bot from reading your robots.txt. nextanalytica checks each hit against that list and marks it `verified` or `unverified`.
+
+Anthropic's page gives the name only, not a full user agent string. Browsers that Anthropic hosts for agents are separate again: they say `Claude-Agent`.
+
+## Does a Claude-User fetch lead to a visit?
+
+Sometimes: Claude may link your page in its answer. When a person then clicks through, nextanalytica counts the visit in the AI assistants channel, named Claude, and joins it to a Claude-User fetch of the same page in the 30 minutes before. See [Did a fetch lead to a visit?](/docs/tracking/ai-crawlers#did-a-fetch-lead-to-a-visit).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [ClaudeBot](/docs/tracking/bots/claudebot)
+- [Claude-SearchBot](/docs/tracking/bots/claude-searchbot)
+- [AI traffic analytics](/docs/tracking/ai-traffic)

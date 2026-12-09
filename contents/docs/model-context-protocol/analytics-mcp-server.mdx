@@ -1,0 +1,43 @@
+---
+title: What is an analytics MCP server?
+seoTitle: Analytics MCP server: web analytics your agent reads
+description: An analytics MCP server lets your agent read your site's visits and answer questions about them. What it is, what it can do and how to connect one.
+showTitle: true
+---
+An analytics MCP server is web analytics your agent reads through the Model Context Protocol (MCP). Instead of opening a dashboard, you ask Claude, Cursor or Codex "What changed on the site this week?", and the agent calls the server's tools, reads the numbers and answers with them.
+
+nextanalytica is one: a remote MCP server at `https://mcp.nextanalytica.app/mcp`, with a tag that collects your site's visits.
+
+## How is it different from a dashboard?
+
+A dashboard shows the charts someone chose in advance. An agent with an analytics MCP server asks the question you have now, follows up on its own (which page, which channel, since when) and explains the answer in a sentence. It can also read your team's decisions and memory, so the answer fits your business.
+
+## What can your agent do with it?
+
+- Read visits, pages, channels and conversions by day with `query` and `get_dashboard`.
+- Find what changed and why with `find_changes` and `get_timeline`.
+- Read the signals our daily rules found with `list_insights`.
+- Look at people and cohorts with `find_people` and `get_person`.
+- Add the tag to your site with `get_tag`.
+
+Every tool is listed in the [MCP tools reference](/docs/model-context-protocol/tools).
+
+## Does it run on a schedule?
+
+Yes. Skills are instructions your agent runs for you on a schedule, on your own Claude Code once you allow it. They write a finding only when something is worth your time. See [Skills](/docs/skills).
+
+## How do I connect one?
+
+Add the address to your agent and sign in. In Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+Other clients: [Claude Desktop](/docs/model-context-protocol/claude-desktop), [Cursor](/docs/model-context-protocol/cursor), [Codex](/docs/model-context-protocol/codex) and [more](/docs/model-context-protocol/other-clients).
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)
+- [Remote vs local MCP servers](/docs/model-context-protocol/remote-vs-local)

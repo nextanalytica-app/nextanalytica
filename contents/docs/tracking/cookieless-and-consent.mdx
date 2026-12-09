@@ -1,0 +1,63 @@
+---
+title: Cookieless counting and consent
+seoTitle: Cookieless analytics and consent (GDPR) | nextanalytica
+description: The tag counts without cookies until a visitor agrees. How consent works, from your banner or your code.
+showTitle: true
+---
+By default, the tag doesn't wait for your cookie banner to start counting, and it doesn't need cookies to do it. Until a visitor agrees, it counts **cookieless**: it sends page views and events, but keeps nothing on the device across visits and identifies nobody. A visitor is counted with a code that changes every day.
+
+Here's what changes when they say yes, and how to tell the tag.
+
+## What changes after consent?
+
+| | Before consent | After a yes |
+| --- | --- | --- |
+| Page views and events | Sent | Sent |
+| Kept on the device | Nothing across visits (the visit lives in the tab only) | A first-party id, `na_id`, on your site's domain, for 13 months ([subdomains, domains and Safari](/docs/tracking/cross-domain)); with the [post-conversion survey](/docs/tracking/conversion-survey) on, when they were last asked, `na_q`, for 90 days |
+| Same person on two days | Counted twice | Counted once |
+| `identify`, `group`, `setPersonProperties` | Do nothing | Work |
+
+A no removes everything the tag kept in the tab, on the device and in its cookie. A browser sending Global Privacy Control always counts as no.
+
+## Are forms counted without cookies?
+
+Yes. Before consent, the tag counts each form started, each field reached, and each form sent or abandoned, the same as after a yes. It records a field by its name or label, never what was typed, and keeps nothing on the device. Your agent can then find the field where people give up: see [Find the form field where people give up](/docs/answers/form-drop-off).
+
+## What about Shopify?
+
+On a Shopify shop with nextanalytica's Shopify line (see [Shopify](/docs/sources/shopify)), Shopify's own consent setting gives the answer. Where Shopify shows a banner, such as in the EU and the UK, the tag counts cookieless until the visitor says yes. Where Shopify asks for no banner, its setting allows tracking by default, and the tag takes that as a yes.
+
+## How is the daily visitor code made?
+
+Before consent, a visitor is counted with a code made at our edge for each request: the first 64 bits of a SHA-256 hash of a secret salt for the day, your project, the visitor's IP address and the browser's user agent string.
+
+- The salt is random, made fresh each day and deleted after two days, so a day's codes can't be recomputed later, by us or anyone.
+- The IP address is used for that hash in memory and never stored. The country, region and city are read from the address too; only those are kept.
+- The code differs between projects and between days, so a visitor can't be followed from one site to another or from one day to the next.
+
+## What about Do Not Track and Global Privacy Control?
+
+A visitor whose browser sends **Do Not Track** or **Global Privacy Control** isn't recorded at all, even after `consent(true)`. Their visits don't appear in your numbers.
+
+## How do you tell the tag the answer?
+
+From your code, where your banner's answer is handled:
+
+```js
+window.nextanalytica.consent(true);   // the visitor agreed
+window.nextanalytica.consent(false);  // the visitor said no
+```
+
+The tag knows the answer only for the page it's on, so pass the saved answer on every page load too, not only when the visitor clicks. With a yes, you can put `data-consent="granted"` on the tag line instead. See [Next.js](/docs/tracking/nextjs-cookie-consent) and [React](/docs/tracking/react-cookie-consent).
+
+## Can the tag wait for consent instead?
+
+Yes. To send nothing at all until a yes, add `data-cookieless="off"` to the line:
+
+```html
+<script async src="https://t.nextanalytica.app/t.js" data-project="na_…" data-cookieless="off"></script>
+```
+
+Events then wait in memory, never on the device, and go when the visitor agrees.
+
+> **Note:** Whether you need consent depends on where your visitors are and what you do with the data. You decide; the [Privacy](https://nextanalytica.app/privacy) page says what we do.

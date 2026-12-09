@@ -1,0 +1,65 @@
+---
+title: How to check your website traffic
+seoTitle: How to Check Your Website Traffic (and What It Means)
+description: Four ways to check your website's traffic, from analytics to Search Console and server logs, what each one counts, and how to ask your agent instead.
+showTitle: true
+---
+To check your own website's traffic, use the analytics on your site: it counts visits, visitors, pages and where people came from. Search Console adds the Google searches that showed your site, and your server's logs show every request, bots included. For someone else's site you can only get estimates. With [nextanalytica](/), you don't open a report at all: ask your agent "How many people visited last week, and from where?"
+
+## What are the ways to check traffic?
+
+| Way | What it counts | Good for |
+| --- | --- | --- |
+| Web analytics (a tag on your site) | Visits, visitors, pages, channels, conversions | Your own site, day to day |
+| Google Search Console | Clicks, impressions and position in Google Search | How people find you in Google |
+| Server or CDN logs | Every request, people and bots | Bots, AI crawlers, errors |
+| Traffic estimators | An estimate from outside data | Sizing up someone else's site |
+
+## Which numbers matter?
+
+- **Visits:** one person's time on your site, from arriving to leaving. The number most people mean by "traffic".
+- **Visitors:** the people behind the visits. Without cookies, a person on two days counts twice.
+- **Page views:** every page loaded. Higher than visits.
+- **Channel:** where a visit came from: organic search, paid search, social, email, referral, AI assistants, direct.
+- **Conversions:** visits that did what you want: a sign-up, an order, a demo request.
+- **Bounce rate:** the share of visits that saw one page. See [Bounce rate](/docs/learn/bounce-rate).
+
+Traffic on its own says little. Read it with where it came from and what it led to.
+
+## How do you check traffic with nextanalytica?
+
+1. Add the tag to your site: one script line, or ask your agent "Add nextanalytica to my site". See [Add the tag](/docs/tracking/installation).
+2. Connect your agent:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+3. Ask:
+
+- "How many visits did we have last week, against the week before?"
+- "Where did visitors come from this month, by channel?"
+- "Which pages did people land on from Google, and did they sign up?"
+- "How much traffic came from ChatGPT and other AI assistants?"
+- "Why did visits drop on Tuesday?"
+
+The tag counts without cookies until a visitor agrees, so people who ignore your cookie banner still count. Connect Search Console to read your Google searches next to your visits, and add a sender on your server to see AI crawlers. See [Google Search Console](/docs/sources/gsc) and [AI crawlers](/docs/tracking/ai-crawlers).
+
+## Why do tools show different numbers?
+
+- **Consent:** a tool that waits for a cookie banner misses everyone who doesn't click yes.
+- **Ad blockers:** some block analytics tags.
+- **Bots:** analytics leaves known bots out; logs keep them. See [Bot traffic](/docs/learn/bot-traffic).
+- **Definitions:** a "session" in one tool isn't a "visit" in another, and Search Console counts clicks, not visits.
+
+So compare a tool with itself over time, rather than one tool with another.
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Why did my website traffic drop?](/docs/troubleshooting/traffic-drop)
+- [UTM tags](/docs/learn/utm-tags)
+- [AI traffic analytics](/docs/tracking/ai-traffic)
+- [Automatic weekly website report](/docs/skills/weekly-website-report)
+- [How to track website traffic](/docs/learn/track-website-traffic)
+- [Bot traffic](/docs/learn/bot-traffic)

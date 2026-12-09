@@ -1,0 +1,42 @@
+---
+title: AI app builders
+seoTitle: Add analytics to apps built with Lovable, Bolt, v0 or Replit
+description: Add nextanalytica's tag to an app built with Lovable, Bolt, v0 or Replit: one prompt in the builder's chat, then your own agent reads the numbers.
+showTitle: true
+---
+import Prompt from "./_snippets/prompt.mdx"
+import AfterTheTag from "./_snippets/after-the-tag.mdx"
+
+An AI app builder writes and hosts your app from a chat: Lovable, Bolt, v0 and Replit are the best known. To count the app's visits, add nextanalytica's tag once, in the layout every page shares. The fastest way is to ask the builder's chat to do it, with your own tag line.
+
+## Where does the tag go in each builder?
+
+| Builder | What it builds | Where the tag goes |
+| --- | --- | --- |
+| [Lovable](/docs/tracking/ai-app-builders/lovable) | TanStack Start; older apps React with Vite | Ask in chat. Older apps: `index.html` |
+| [Bolt](/docs/tracking/ai-app-builders/bolt) | Most often React with Vite | `index.html`, inside `<head>` |
+| [v0](/docs/tracking/ai-app-builders/v0) | Next.js with React | `app/layout.tsx` |
+| [Replit](/docs/tracking/ai-app-builders/replit) | Any stack Replit Agent chose | Depends on the stack: ask in chat |
+
+## How do you add it from the chat?
+
+<Prompt />
+
+## Why not the builder's own analytics?
+
+Lovable, Bolt and Replit count visits to apps they host, and v0 apps can use Vercel's. They answer "how many people came". nextanalytica adds what that leaves out:
+
+- **Your own agent reads it.** Claude, Cursor or Codex answers in chat, over MCP, instead of a dashboard you open.
+- **Conversions and revenue:** sign-ups and orders by channel, page and campaign.
+- **AI assistants as their own channel:** visits from ChatGPT, Perplexity and Claude, apart from search.
+- **It stays when you move:** the same project keeps counting if you leave the builder's hosting.
+
+You can keep both.
+
+<AfterTheTag />
+
+## Next steps
+
+- [Add the tag](/docs/tracking/installation) to any other site
+- [Analytics for apps built with AI](/docs/answers/analytics-for-apps-built-with-ai)
+- [Custom events](/docs/tracking/custom-events)

@@ -1,0 +1,306 @@
+# nextanalytica on your own server: the whole stack in one compose project (self-host design 2026-12-06).
+#   scripts/selfhost.sh install        # writes infra/selfhost.env once (generated passwords and keys), builds, starts
+# The script runs this file with `-p` and `--env-file infra/selfhost.env`; every secret below comes from that file,
+# never from here. The images are built from this checkout without ee/, the closed part (NA_IMAGE_PREFIX and NA_VERSION name them).
+# Nothing in it calls us: no error tracker, no off-site copy, no billing, no Shopify app; capture runs on this server
+# and the front door gets its own certificates. One region (REGIONS=eu), one App API (API_ROLE=all).
+# No backups: they are part of our cloud. Keeping copies of the volumes (postgres, clickhouse) is yours to do; the only
+# dump it makes is the one `scripts/selfhost.sh upgrade` takes of Postgres before it moves the install forward.
+# Memory: each service has a mem_limit, about 6.7 GiB in all, for a server with 8 GB. The services that run at start
+# only (migrate, redpanda-init) aren't counted. Each service's log is capped at 50 MB (x-logging).
+# Point A records only at the server, no AAAA: Docker's proxy would make every IPv6 visitor look like one address.
+# Put no proxy or CDN in front of it either: every visitor would look like the proxy's address.
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+x-node: &node
+  build: { context: .., dockerfile: infra/docker/node.Dockerfile, args: { WITHOUT_EE: "1" } }
+  image: "${NA_IMAGE_PREFIX:-nextanalytica-selfhost}-node:${NA_VERSION:-local}"
+  restart: unless-stopped
+  logging: *logging
+  networks: [internal]
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+
+services:
+  # Postgres 17, the official image that production's is built on, with no WAL archive (production's goes to R2 for
+  # point-in-time recovery)
+  postgres:
+    image: postgres:17.10-bookworm
+    restart: unless-stopped
+    mem_limit: 768m
+    logging: *logging
+    environment:
+      POSTGRES_USER: na
+      POSTGRES_PASSWORD: "${PG_OWNER_PASSWORD:?set in infra/selfhost.env}"
+      POSTGRES_DB: na_global
+    volumes: [postgres:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U na -d na_global"], interval: 3s, timeout: 3s, retries: 60 }
+
+  # ClickHouse, the one-node cluster as in production (infra/clickhouse). The image's `backups` disk (backups.xml) points
+  # at /backups inside the container, on no volume: ClickHouse starts without one, and nothing here backs up to it.
+  clickhouse:
+    build: { context: .., dockerfile: infra/docker/clickhouse.Dockerfile }
+    image: "${NA_IMAGE_PREFIX:-nextanalytica-selfhost}-clickhouse:${NA_VERSION:-local}"
+    restart: unless-stopped
+    # its own cap is 2 GiB (infra/clickhouse/memory.xml); half a core of two always left for the rest
+    mem_limit: 2560m
+    logging: *logging
+    cpus: 1.5
+    environment: { CLICKHOUSE_DB: nextanalytica, CLICKHOUSE_USER: na, CLICKHOUSE_PASSWORD: "${CH_OWNER_PASSWORD:?set in infra/selfhost.env}", CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1",
+      CLICKHOUSE_KEEPER_IDENTITY: "na:${CH_OWNER_PASSWORD:?set in infra/selfhost.env}" }
+    # no crash reports to crash.clickhouse.com (infra/clickhouse/no-crash-reports.xml)
+    volumes: [clickhouse:/var/lib/clickhouse, "./clickhouse/no-crash-reports.xml:/etc/clickhouse-server/config.d/no-crash-reports.xml:ro"]
+    ulimits: { nofile: { soft: 262144, hard: 262144 } }
+    networks: [internal]
+    # by its name on the network, not 127.0.0.1: on a first start the entrypoint's setup server answers there alone, and
+    # then restarts, so a check on 127.0.0.1 can pass while the services can't connect yet
+    healthcheck: { test: ["CMD-SHELL", "wget -qO- http://clickhouse:8123/ping | grep -q Ok"], interval: 3s, timeout: 3s, retries: 60 }
+
+  # Kafka between capture and the ingest, on the kafka network alone (see `networks` at the end)
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    restart: unless-stopped
+    mem_limit: 1280m # --memory 1G below (Redpanda refuses to start under 1G), and Redpanda's own overhead
+    logging: *logging
+    cpus: 1 # --smp 1
+    # developer mode off, as in production: an event acknowledged to capture is on disk (infra/redpanda/init.sh)
+    entrypoint: ["sh", "-c", "rpk redpanda config set redpanda.developer_mode false && exec /entrypoint.sh \"$$@\"", "--"]
+    command: [redpanda, start, --smp, "1", --memory, 1G, --reserve-memory, 0M, --overprovisioned, --check=false,
+      --kafka-addr, "0.0.0.0:9092", --advertise-kafka-addr, "redpanda:9092",
+      --pandaproxy-addr, "0.0.0.0:8082", --advertise-pandaproxy-addr, "redpanda:8082"]
+    volumes: [redpanda:/var/lib/redpanda/data]
+    networks: [kafka]
+    healthcheck: { test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"], interval: 3s, timeout: 5s, retries: 60 }
+  redpanda-init:
+    image: redpandadata/redpanda:v24.2.7
+    mem_limit: 256m
+    logging: *logging
+    # the shared settings (infra/redpanda/init.sh), then the usage reporter off: this network has no way out, and the
+    # reporter stays off if that ever changes. Both can run again on every up; the service exits 0 only if both did.
+    entrypoint: ["sh", "-c", "sh /opt/na-redpanda/init.sh && rpk cluster config set enable_metrics_reporter false"]
+    environment:
+      RPK_BROKERS: "redpanda:9092"
+      RPK_ADMIN_HOSTS: "redpanda:9644"
+    volumes: ["./redpanda:/opt/na-redpanda:ro"]
+    depends_on: { redpanda: { condition: service_healthy } }
+    networks: [kafka]
+
+  # The schema and the roles, as the owner: Postgres (global, EU) and ClickHouse, each service's password set here.
+  migrate:
+    image: "${NA_IMAGE_PREFIX:-nextanalytica-selfhost}-node:${NA_VERSION:-local}"
+    mem_limit: 512m
+    logging: *logging
+    build: { context: .., dockerfile: infra/docker/node.Dockerfile, args: { WITHOUT_EE: "1" } }
+    working_dir: /app/packages/db
+    command: ["node_modules/.bin/tsx", "scripts/migrate.ts"]
+    environment:
+      REGIONS: eu
+      MIGRATE_PG_GLOBAL_URL: "postgres://na:${PG_OWNER_PASSWORD:?set in infra/selfhost.env}@postgres:5432/na_global"
+      MIGRATE_PG_EU_URL: "postgres://na:${PG_OWNER_PASSWORD:?set in infra/selfhost.env}@postgres:5432/na_eu"
+      MIGRATE_CLICKHOUSE_EU_URL: "http://na:${CH_OWNER_PASSWORD:?set in infra/selfhost.env}@clickhouse:8123/nextanalytica"
+      PG_PASSWORD_APP_API: "${PG_PASSWORD_APP_API:?set in infra/selfhost.env}"
+      PG_PASSWORD_CONNECTOR: "${PG_PASSWORD_CONNECTOR:?set in infra/selfhost.env}"
+      PG_PASSWORD_SCHEDULER: "${PG_PASSWORD_SCHEDULER:?set in infra/selfhost.env}"
+      PG_PASSWORD_SYNC: "${PG_PASSWORD_SYNC:?set in infra/selfhost.env}"
+      PG_PASSWORD_RETENTION: "${PG_PASSWORD_RETENTION:?set in infra/selfhost.env}"
+      PG_PASSWORD_CAPTURE: "${PG_PASSWORD_CAPTURE:?set in infra/selfhost.env}"
+      CH_PASSWORD_NA_AGENT: "${CH_PASSWORD_NA_AGENT:?set in infra/selfhost.env}"
+      CH_PASSWORD_NA_REPORT: "${CH_PASSWORD_NA_REPORT:?set in infra/selfhost.env}"
+      CH_PASSWORD_NA_INGEST: "${CH_PASSWORD_NA_INGEST:?set in infra/selfhost.env}"
+      CH_PASSWORD_NA_WORKER: "${CH_PASSWORD_NA_WORKER:?set in infra/selfhost.env}"
+      CH_PASSWORD_NA_MCP: "${CH_PASSWORD_NA_MCP:?set in infra/selfhost.env}"
+    depends_on:
+      postgres: { condition: service_healthy }
+      clickhouse: { condition: service_healthy }
+    networks: [internal]
+    restart: "no"
+
+  ingest:
+    build: { context: .., dockerfile: infra/docker/ingest.Dockerfile }
+    image: "${NA_IMAGE_PREFIX:-nextanalytica-selfhost}-ingest:${NA_VERSION:-local}"
+    restart: unless-stopped
+    mem_limit: 256m
+    logging: *logging
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+      CLICKHOUSE_URL: "http://na_ingest:${CH_PASSWORD_NA_INGEST:?set in infra/selfhost.env}@clickhouse:8123/nextanalytica"
+      INGEST_SCHEMA: check
+      GOMEMLIMIT: 200MiB # the Go runtime collects before the container's 256m
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redpanda-init: { condition: service_completed_successfully }
+    networks: [internal, kafka]
+
+  # The App API, one for everything (API_ROLE=all): sign-in, the projects and the EU's data, under /api on NA_DOMAIN.
+  # No site address and no region hosts of its own: /api/config answers this install's origin for the site and the app.
+  api:
+    <<: *node
+    mem_limit: 512m
+    working_dir: /app/apps/api
+    command: ["node_modules/.bin/tsx", "src/main.ts"]
+    environment:
+      NODE_ENV: production
+      SELF_HOSTED: "on"
+      TAG_PACKAGE_PUBLISHED: "1" # @nextanalytica/tag is on npm; its lines carry this install's tag host
+      PORT: "8790"
+      API_ROLE: all
+      REGIONS: eu
+      PUBLIC_URL: "${APP_ORIGIN:?set in infra/selfhost.env}"
+      APP_URL: "${APP_ORIGIN:?set in infra/selfhost.env}"
+      TAG_HOST: "${TAG_HOST:?set in infra/selfhost.env}"
+      MCP_URL: "${MCP_ORIGIN:?set in infra/selfhost.env}/mcp"
+      COOKIE_DOMAIN: "${COOKIE_DOMAIN:?set in infra/selfhost.env}"
+      PG_GLOBAL_URL: "postgres://app_api:${PG_PASSWORD_APP_API:?set in infra/selfhost.env}@postgres:5432/na_global"
+      PG_EU_URL: "postgres://app_api:${PG_PASSWORD_APP_API:?set in infra/selfhost.env}@postgres:5432/na_eu"
+      CLICKHOUSE_EU_READ_URL: "http://na_report:${CH_PASSWORD_NA_REPORT:?set in infra/selfhost.env}@clickhouse:8123/nextanalytica"
+      SECRETS_KEY: "${SECRETS_KEY:?set in infra/selfhost.env}"
+      METRICS_TOKEN: "${METRICS_TOKEN:?set in infra/selfhost.env}"
+      EDGE_VERIFY_TOKEN: "${EDGE_VERIFY_TOKEN:?set in infra/selfhost.env}"
+      # capture's admin door, inside the network (SELF_HOSTED=on allows http:// here)
+      EDGE_ADMIN_URL: http://capture:8080
+      EDGE_ADMIN_TOKEN: "${EDGE_ADMIN_TOKEN:?set in infra/selfhost.env}"
+      # the MCP server acts as a person through /api/internal (inside the network only; Caddy answers 404 to it)
+      MCP_SERVICE_TOKEN: "${MCP_SERVICE_TOKEN:?set in infra/selfhost.env}"
+      # log: each email (the sign-in links among them) is a line in this service's log; or postmark or resend
+      MAILER: "${MAILER:-log}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+      POSTMARK_TOKEN: "${POSTMARK_TOKEN:-}"
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      # who may make an account (and whoever they invite)
+      SIGNUP_EMAILS: "${SIGNUP_EMAILS:?set in infra/selfhost.env}"
+      # sign in with Google and GitHub, and the sources' apps: each your own; unset, no button
+      GOOGLE_SIGNIN_CLIENT_ID: "${GOOGLE_SIGNIN_CLIENT_ID:-}"
+      GOOGLE_SIGNIN_CLIENT_SECRET: "${GOOGLE_SIGNIN_CLIENT_SECRET:-}"
+      GITHUB_CLIENT_ID: "${GITHUB_CLIENT_ID:-}"
+      GITHUB_CLIENT_SECRET: "${GITHUB_CLIENT_SECRET:-}"
+      GOOGLE_OAUTH_CLIENT_ID: "${GOOGLE_OAUTH_CLIENT_ID:-}"
+      GOOGLE_OAUTH_CLIENT_SECRET: "${GOOGLE_OAUTH_CLIENT_SECRET:-}"
+      META_APP_ID: "${META_APP_ID:-}"
+      META_APP_SECRET: "${META_APP_SECRET:-}"
+      META_LOGIN_CONFIG_ID: "${META_LOGIN_CONFIG_ID:-}"
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8790/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 5s, timeout: 3s, retries: 60 }
+
+  mcp:
+    <<: *node
+    mem_limit: 512m
+    working_dir: /app/apps/mcp
+    command: ["node_modules/.bin/tsx", "src/main.ts"]
+    environment:
+      NODE_ENV: production
+      SELF_HOSTED: "on"
+      TAG_PACKAGE_PUBLISHED: "1"
+      PORT: "8787"
+      REGIONS: eu
+      PUBLIC_URL: "${MCP_ORIGIN:?set in infra/selfhost.env}"
+      APP_URL: "${APP_ORIGIN:?set in infra/selfhost.env}"
+      TAG_HOST: "${TAG_HOST:?set in infra/selfhost.env}"
+      MCP_URL: "${MCP_ORIGIN:?set in infra/selfhost.env}/mcp"
+      COOKIE_DOMAIN: "${COOKIE_DOMAIN:?set in infra/selfhost.env}"
+      PG_GLOBAL_URL: "postgres://connector:${PG_PASSWORD_CONNECTOR:?set in infra/selfhost.env}@postgres:5432/na_global"
+      PG_EU_URL: "postgres://connector:${PG_PASSWORD_CONNECTOR:?set in infra/selfhost.env}@postgres:5432/na_eu"
+      CLICKHOUSE_EU_URL: "http://na_mcp:${CH_PASSWORD_NA_MCP:?set in infra/selfhost.env}@clickhouse:8123/nextanalytica"
+      CLICKHOUSE_EU_READ_URL: "http://na_agent:${CH_PASSWORD_NA_AGENT:?set in infra/selfhost.env}@clickhouse:8123/nextanalytica"
+      SECRETS_KEY: "${SECRETS_KEY:?set in infra/selfhost.env}"
+      METRICS_TOKEN: "${METRICS_TOKEN:?set in infra/selfhost.env}"
+      MCP_SERVICE_TOKEN: "${MCP_SERVICE_TOKEN:?set in infra/selfhost.env}"
+      API_INTERNAL_URL: http://api:8790
+      MAILER: "${MAILER:-log}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+      POSTMARK_TOKEN: "${POSTMARK_TOKEN:-}"
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      SIGNUP_EMAILS: "${SIGNUP_EMAILS:?set in infra/selfhost.env}"
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 5s, timeout: 3s, retries: 60 }
+
+  worker:
+    <<: *node
+    mem_limit: 640m # a history step holds up to 200,000 rows
+    working_dir: /app/apps/worker
+    command: ["node_modules/.bin/tsx", "src/main.ts"]
+    environment:
+      NODE_ENV: production
+      SELF_HOSTED: "on"
+      REGIONS: eu
+      # the short emails link to the project here
+      APP_URL: "${APP_ORIGIN:?set in infra/selfhost.env}"
+      TAG_HOST: "${TAG_HOST:?set in infra/selfhost.env}"
+      PG_GLOBAL_URL: "postgres://scheduler:${PG_PASSWORD_SCHEDULER:?set in infra/selfhost.env}@postgres:5432/na_global"
+      PG_EU_URL: "postgres://scheduler:${PG_PASSWORD_SCHEDULER:?set in infra/selfhost.env}@postgres:5432/na_eu"
+      PG_EU_RETENTION_URL: "postgres://retention:${PG_PASSWORD_RETENTION:?set in infra/selfhost.env}@postgres:5432/na_eu"
+      PG_EU_SYNC_URL: "postgres://sync:${PG_PASSWORD_SYNC:?set in infra/selfhost.env}@postgres:5432/na_eu"
+      CLICKHOUSE_EU_URL: "http://na_worker:${CH_PASSWORD_NA_WORKER:?set in infra/selfhost.env}@clickhouse:8123/nextanalytica"
+      SECRETS_KEY: "${SECRETS_KEY:?set in infra/selfhost.env}"
+      METRICS_TOKEN: "${METRICS_TOKEN:?set in infra/selfhost.env}"
+      MAILER: "${MAILER:-log}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+      POSTMARK_TOKEN: "${POSTMARK_TOKEN:-}"
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      # the exchange rates, from the European Central Bank
+      FX: "on"
+      # the hourly sync refreshes each Google source's sign-in with the same app; each Meta Ads call is signed with its app's secret
+      GOOGLE_OAUTH_CLIENT_ID: "${GOOGLE_OAUTH_CLIENT_ID:-}"
+      GOOGLE_OAUTH_CLIENT_SECRET: "${GOOGLE_OAUTH_CLIENT_SECRET:-}"
+      META_APP_ID: "${META_APP_ID:-}"
+      META_APP_SECRET: "${META_APP_SECRET:-}"
+      # the watchdog (apps/worker/src/watchdog.ts) reads the other services' /metrics and the dead-letter topic's size;
+      # with no error tracker set, its alerts are lines in this service's log
+      WATCHDOG_SCRAPE: "http://api:8790/metrics,http://mcp:8787/metrics"
+      KAFKA_BROKERS: redpanda:9092
+    networks: [internal, kafka]
+
+  # Capture: the edge Worker's own code under Node (apps/edge/src/node-main.ts), on t. through the front door. Its key
+  # list lives in the global Postgres (as the capture role); its batches go to Redpanda's REST proxy; the services push
+  # keys to its admin door at capture:8080. Its port is never published.
+  capture:
+    <<: *node
+    mem_limit: 192m
+    stop_grace_period: 45s # a stop waits up to 30 s for deliveries in flight
+    working_dir: /app/apps/edge
+    command: ["node_modules/.bin/tsx", "src/node-main.ts"]
+    environment:
+      PORT: "8080"
+      PG_GLOBAL_URL: "postgres://capture:${PG_PASSWORD_CAPTURE:?set in infra/selfhost.env}@postgres:5432/na_global"
+      KAFKA_REST_URL: http://redpanda:8082
+      TOPIC: events
+      VERIFY_URL: http://api:8790/api/edge/verify
+      VERIFY_TOKEN: "${EDGE_VERIFY_TOKEN:?set in infra/selfhost.env}"
+      ADMIN_TOKEN: "${EDGE_ADMIN_TOKEN:?set in infra/selfhost.env}"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redpanda-init: { condition: service_completed_successfully }
+    networks: [internal, kafka]
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/t.js').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 5s, timeout: 3s, retries: 60 }
+
+  # The front door (infra/docker/Caddyfile.selfhost): the web app and /api on NA_DOMAIN, mcp. and t.
+  caddy:
+    build: { context: .., dockerfile: infra/docker/caddy.Dockerfile, args: { CADDYFILE: infra/docker/Caddyfile.selfhost, WITHOUT_EE: "1" } }
+    image: "${NA_IMAGE_PREFIX:-nextanalytica-selfhost}-caddy:${NA_VERSION:-local}"
+    restart: unless-stopped
+    mem_limit: 128m
+    logging: *logging
+    # 443/udp: HTTP/3
+    ports: ["${NA_HTTP_PORT:-80}:80", "${NA_HTTPS_PORT:-443}:443", "${NA_HTTPS_PORT:-443}:443/udp"]
+    environment:
+      NA_DOMAIN: "${NA_DOMAIN:?set in infra/selfhost.env}"
+      NA_EMAIL: "${NA_EMAIL:?set in infra/selfhost.env}"
+    volumes: ["./docker/Caddyfile.selfhost:/etc/caddy/Caddyfile:ro", caddy_data:/data, caddy_config:/config]
+    depends_on:
+      api: { condition: service_healthy }
+      mcp: { condition: service_healthy }
+      capture: { condition: service_healthy }
+    networks: [internal]
+
+# Redpanda is unauthenticated inside (Kafka on 9092, the REST proxy on 8082, the admin API on 9644), so it sits on its
+# own network with only the services that speak to it: the ingest, the worker (the dead-letter watchdog), capture (the
+# REST proxy) and redpanda-init. Postgres, ClickHouse, the API, the MCP server and Caddy can't reach it. That network
+# has no way out (internal): Redpanda and redpanda-init, on it alone, reach nothing outside; the others keep their way
+# out through the internal network.
+networks:
+  internal:
+  kafka:
+    internal: true
+
+volumes: { postgres: {}, clickhouse: {}, redpanda: {}, caddy_data: {}, caddy_config: {} }

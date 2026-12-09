@@ -1,0 +1,53 @@
+---
+title: AhrefsBot
+seoTitle: What Is AhrefsBot? Ahrefs' Crawler and How to Control It
+description: AhrefsBot crawls for Ahrefs' link index and Yep search, and AhrefsSiteAudit runs site audits. Their user agents, robots.txt, crawl delay and verification.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+AhrefsBot is Ahrefs' crawler: it builds the database behind Ahrefs' SEO tools and behind Yep, Ahrefs' search engine. Its sibling, AhrefsSiteAudit, crawls a site when someone runs an Ahrefs Site Audit on it. Ahrefs says both render pages, JavaScript included, so they can run your analytics tag.
+
+We checked Ahrefs' [robot page](https://ahrefs.com/robot) on November 30, 2026.
+
+## What does AhrefsBot's user agent look like?
+
+```text
+Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)
+Mozilla/5.0 (compatible; AhrefsSiteAudit/6.1; +http://ahrefs.com/robot/site-audit)
+```
+
+AhrefsSiteAudit also sends a mobile Chrome string ending in `(compatible; AhrefsSiteAudit/6.1; +http://ahrefs.com/robot/site-audit)`.
+
+Both name `ahrefs.com/robot` in the user agent: that's the page to read when you see `http://ahrefs.com/robot/` in your logs.
+
+## Does AhrefsBot follow robots.txt?
+
+Yes, and `Crawl-delay` too, in seconds. Ahrefs notes it can't keep the delay while rendering JavaScript, when a page's files may be fetched at once. AhrefsSiteAudit follows both by default and fetches at most 30 pages a minute; only a verified owner of the site can make it ignore that site's robots.txt or go faster.
+
+## How do you block or slow down AhrefsBot?
+
+In robots.txt, name each bot. This slows AhrefsBot to one page every 10 seconds and shuts out AhrefsSiteAudit:
+
+```text
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: AhrefsSiteAudit
+Disallow: /
+```
+
+To shut out AhrefsBot entirely, give it `Disallow: /` too. That keeps your pages out of Ahrefs' index and Yep's results. Answering with a 4xx or 5xx error also makes the bots back off for a while.
+
+## How do you know it's really Ahrefs?
+
+The address of a real Ahrefs bot always resolves to a name ending in `ahrefs.com` or `ahrefs.net`. Ahrefs also publishes its ranges at `https://api.ahrefs.com/v3/public/crawler-ip-ranges` and single addresses at `https://api.ahrefs.com/v3/public/crawler-ips`.
+
+<SeeCrawler />
+
+## Next steps
+
+- [SemrushBot](/docs/tracking/bots/semrushbot)
+- [MJ12bot](/docs/tracking/bots/mj12bot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

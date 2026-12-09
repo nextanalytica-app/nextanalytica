@@ -1,0 +1,95 @@
+---
+title: Google Analytics alternatives
+seoTitle: Google Analytics Alternatives for Developers (2026)
+description: nextanalytica, Plausible, Umami, Fathom, Matomo and PostHog compared for developers: cookies, self-hosting, MCP access and what each is best for.
+showTitle: true
+---
+The main Google Analytics alternatives for developers are [nextanalytica](/), Plausible, Umami, Fathom, Matomo and PostHog. Pick by who reads the numbers and where they live:
+
+- **nextanalytica** if your agent (Claude, Cursor, Codex) should read your analytics, check it on a schedule and tell you what to fix.
+- **Plausible** or **Fathom** for one simple, cookieless dashboard for people.
+- **Umami** or **Matomo** to host analytics on your own servers, under an open-source license.
+- **PostHog** when you build a product and need session replay, feature flags and experiments next to analytics.
+
+We checked each tool on its own pages on November 29, 2026.
+
+## What do developers want instead of GA4?
+
+- **No cookie banner for analytics.** GA4's `_ga` cookie needs consent in the EU, so visitors who decline go uncounted. See [Next.js](/docs/tracking/nextjs-cookie-consent) and [React](/docs/tracking/react-cookie-consent) for consent done right.
+- **Setup in minutes.** One script line, not a data stream, a tag manager and a property to configure.
+- **Data they own, in a region they choose.**
+- **Numbers their agent can read.** Developers already ask Claude or Cursor about their code; an MCP server lets them ask about their site the same way.
+
+## How do they compare?
+
+| Tool | Best for | Cookies | Self-hosting | MCP server |
+| --- | --- | --- | --- | --- |
+| nextanalytica | Teams that work with an agent | None until a visitor agrees | No | Remote, OAuth, the main way in |
+| Plausible | A simple dashboard for people | None | Community Edition | Remote, OAuth, read-only |
+| Umami | Open source with a full dashboard | None | Yes, MIT license | Remote or local, API key, read-only |
+| Fathom | A simple hosted dashboard | None | No | Not found on its site |
+| Matomo | A full suite you own | Configurable, can run without consent | Yes, GPL v3 core | Not found on its site |
+| PostHog | Product teams | A cookie by default; cookieless is a setting | A hobby setup, not supported | Remote, reads and writes |
+
+## nextanalytica
+
+Web analytics your agent reads. There's no dashboard to learn: you add one MCP address, sign in, and ask Claude, Cursor or Codex about your site.
+
+- **It counts before consent.** The tag counts without cookies until a visitor agrees, so people who never answer your banner still count. A no stops it, as it should.
+- **It sees AI traffic end to end.** ChatGPT, Claude, Perplexity and other assistants are their own channel, AI crawlers are counted from your server, and each assistant visit is joined to the page the assistant fetched before it and the conversions and orders after. See [Traffic from ChatGPT](/docs/tracking/chatgpt-traffic).
+- **It watches for you.** Skills check the numbers on a schedule and tell your team what changed and what to fix.
+- **It keeps your GA4 history.** Connect GA4 as a source and your agent reads it back to the day the property was created, next to Search Console, Bing Webmaster Tools, ChatGPT Ads and Odoo. See [Google Analytics 4](/docs/sources/ga4).
+- **It's built for a team.** Each person signs in as themselves, with owner, admin and member roles, and data is kept in the EU (Nuremberg).
+
+Not for you if you want a dashboard to look at or need to host analytics yourself.
+
+## Plausible
+
+Simple, privacy-friendly analytics: one clean dashboard, no cookies, and a Community Edition you can host yourself. Its MCP server is remote and read-only, with two tools: list your sites and query your stats. Weekly or monthly email reports and traffic spike alerts. See [nextanalytica vs Plausible](/docs/compare/plausible).
+
+## Umami
+
+Open-source web and product analytics under the MIT license, with a dashboard for events, funnels, retention, revenue, session replay and heatmaps, and no cookies. Its official MCP server is read-only and signs in with an API key: on Umami Cloud, on your own instance once you turn it on, or locally from npm. See [nextanalytica vs Umami](/docs/compare/umami).
+
+## Fathom
+
+A hosted, privacy-first alternative to Google Analytics. It never sets a cookie and says its analytics need no consent banner. It keeps EU visitors' personal data in the EU, connects Search Console, imports your GA4 history and sends scheduled email reports. It has an API, but we found no MCP server on its site, and it can't be self-hosted. See [nextanalytica vs Fathom](/docs/compare/fathom).
+
+## Matomo
+
+The closest to a full Google Analytics replacement you own: self-host it under the GPL v3 (premium plugins are closed source), or use Matomo Cloud, with data in Frankfurt. It can be set up to count without consent, imports your Google Analytics history, has funnels, heatmaps and session recordings (an add-on when you self-host), and reports on visits from AI chatbots and agents. It has an HTTP API; we found no MCP server on its site. See [nextanalytica vs Matomo](/docs/compare/matomo).
+
+## PostHog
+
+A product platform: product and web analytics, session replay, feature flags, experiments, surveys, error tracking and more, with its own AI built in. Its MCP server reads and writes by default. It sets a cookie unless you turn on cookieless mode. See [nextanalytica vs PostHog](/docs/compare/posthog).
+
+## Which one should you pick?
+
+- You ask your agent about your site more than you open dashboards: **nextanalytica**.
+- You want to know what ChatGPT and other assistants send you, and what it leads to: **nextanalytica**.
+- One page of numbers for people, nothing to host: **Plausible** or **Fathom**.
+- Analytics on your own servers: **Umami**, **Matomo** or **Plausible Community Edition**.
+- Heatmaps or session recordings: **Matomo**, **Umami** or **PostHog**.
+- Feature flags, experiments and surveys: **PostHog**.
+
+## Can you switch without losing your history?
+
+With nextanalytica, yes. Add the tag next to GA4, then connect GA4 as a source: nextanalytica imports the property's daily sessions, key events, pages, countries and devices back to the day it was created (never before August 2020). Your agent reads that history next to the visits nextanalytica counts from then on, so a year-over-year question works on day one. Fathom and Matomo import GA history too.
+
+This command adds nextanalytica to Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+## Next steps
+
+- [Quickstart](/docs/getting-started/quickstart)
+- [Connect Google Analytics 4](/docs/sources/ga4)
+- [nextanalytica vs Google Analytics](/docs/compare/google-analytics)
+- [Compare all](/docs/compare)
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)
+- [PostHog alternatives](/docs/compare/posthog-alternatives)
+- [Web analytics tools](/docs/compare/web-analytics-tools)
+
+We checked the other tools on their own pages: [Plausible's MCP](https://plausible.io/docs/mcp), [Umami's docs](https://docs.umami.is/docs/mcp), [Fathom's features](https://usefathom.com/features), [Matomo's features](https://matomo.org/product-features/) and [PostHog's docs](https://posthog.com/docs).

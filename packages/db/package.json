@@ -1,0 +1,32 @@
+{
+  "name": "@nextanalytica/db",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Postgres migrations for the global layer and each data region (DATA-ARCHITECTURE §7.12), and the runner that applies them.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:integration": "vitest run -c vitest.integration.config.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "ch-replicate": "tsx scripts/ch-replicate.ts",
+    "rotate-secrets-key": "tsx scripts/rotate-secrets-key.ts"
+  },
+  "dependencies": {
+    "@nextanalytica/core": "workspace:*",
+    "@nextanalytica/platform": "workspace:*",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.15.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "tsx": "^4.21.0"
+  }
+}

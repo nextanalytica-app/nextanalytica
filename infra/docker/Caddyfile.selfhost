@@ -1,0 +1,110 @@
+# The self-host's front door (infra/compose.selfhost.yaml mounts it over the caddy image's own Caddyfile): three hosts
+# on the install's domain, each with a certificate Caddy gets itself (for a domain ending in .localhost, from its own
+# local authority). The web app's shell and its /api on NA_DOMAIN, the MCP server on mcp., capture on t.
+# No proxy stands in front: the address Caddy sees is the client's, and every proxy below overwrites the headers the
+# services read it from, so no client can write its own address into a rate limit. Nothing here names a host of ours
+# but the /docs links, which go to the public docs.
+{
+	admin off
+	email {$NA_EMAIL}
+}
+
+(common) {
+	header {
+		X-Content-Type-Options nosniff
+		# the install's own hosts only: its owner may serve other subdomains over plain http
+		Strict-Transport-Security "max-age=31536000"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		-Server
+	}
+	# the services' metrics stay inside (the worker's watchdog reads them on the internal network)
+	@metrics path /metrics
+	handle @metrics {
+		respond 404
+	}
+}
+
+# The web app and its API, same origin (the session cookie stays first-party). The app's shell answers every address
+# but its own files: none of our site's pages, documents or crawler files, though the build carries them.
+{$NA_DOMAIN} {
+	import common
+	encode zstd gzip
+	header X-Frame-Options DENY
+	# same-origin here, each host its own (not in common: its header block is deferred by its -Server, so it would win at
+	# the response): a link out (the /docs ones) doesn't carry this install's address; same-origin requests keep their
+	# Referer and Origin (the API checks Origin on every write)
+	header Referrer-Policy "same-origin"
+	# Scripts only from here and the shell's inline ones by their sha256 (App Bridge's loader, our tag's snippet and
+	# GTM's, which load nothing off our hosts; apps/web/test/selfhost-infra.test.ts fails when one changes without its
+	# hash), connections and form posts only to this origin, no framing, no plugins. Images may be any https (the
+	# vendors' logos). Styles keep 'unsafe-inline': React's style attributes.
+	header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-JZ421dMW48fRkX5ZUXwwyd05TDNHOcJmVxSav/MMzoM=' 'sha256-3kJMoPzlIaET8GdEM0SnGZtYEwLCJLOTRzXJlCk4/9k=' 'sha256-sVgq3cYxRiLo/o7HBTKj8uh+PsXwiuA/ICnR5hlwkcw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	# the docs are ours and public: the app's links to them go there
+	redir /docs https://nextanalytica.app/docs 302
+	redir /docs/* https://nextanalytica.app{uri} 302
+	handle /api/* {
+		# the MCP server's routes (/api/internal) are for the network inside only: never through the front door
+		respond /api/internal* 404
+		reverse_proxy api:8790 {
+			header_up Cf-Connecting-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	# a self-host's app is not for search engines or crawlers
+	handle /robots.txt {
+		header Content-Type "text/plain; charset=utf-8"
+		respond <<TXT
+			User-agent: *
+			Disallow: /
+			TXT 200
+	}
+	# The app's own files: its built scripts and styles, and what the shell and its manifest link to. An address here
+	# that is no file (an old asset) is a real 404, not the shell with a 200.
+	@static path /assets/* /favicon.ico /favicon.svg /apple-touch-icon.png /site.webmanifest /icon-192.png /icon-512.png
+	handle @static {
+		root * /srv/web
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		@missing not file
+		respond @missing 404
+		file_server
+	}
+	# every other address, a file of our site's included, is the app (it routes /, /signin, /projects/:id and the rest)
+	handle {
+		root * /srv/web
+		rewrite * /app-shell.html
+		file_server
+	}
+}
+
+# The MCP server: agents' OAuth, the MCP endpoint, the skills plugin's git address.
+mcp.{$NA_DOMAIN} {
+	import common
+	encode zstd gzip
+	header Referrer-Policy strict-origin-when-cross-origin
+	# the OAuth consent page (Allow …?) must never be framed by another site
+	header X-Frame-Options DENY
+	header Content-Security-Policy "frame-ancestors 'none'"
+	# the OAuth endpoints' per-address limits key on these: only the address Caddy saw goes up
+	reverse_proxy mcp:8787 {
+		flush_interval -1
+		header_up Cf-Connecting-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+	}
+}
+
+# Capture: the tag's files, the collect paths and the AI crawler senders' posts. No encode: capture sends the build's
+# own compressed copies. Its admin doors are for the services inside, which reach capture:8080 directly.
+t.{$NA_DOMAIN} {
+	import common
+	header Referrer-Policy strict-origin-when-cross-origin
+	respond /_admin/* 404
+	request_body {
+		max_size 5MB
+	}
+	# capture takes the client's address from X-Na-Client-Ip alone (apps/edge/src/node.ts), set here to the address
+	# Caddy saw; a Cf-Connecting-IP the client wrote is dropped
+	reverse_proxy capture:8080 {
+		header_up X-Na-Client-Ip {remote_host}
+		header_up -Cf-Connecting-IP
+	}
+}

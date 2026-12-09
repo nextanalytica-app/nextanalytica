@@ -1,0 +1,46 @@
+---
+title: PerplexityBot
+seoTitle: What Is PerplexityBot? Perplexity's Crawlers Explained
+description: PerplexityBot indexes your site for Perplexity's answers; Perplexity-User opens pages people ask about. User agents, robots.txt and how to see them.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+PerplexityBot is Perplexity's crawler for search: it reads your pages so Perplexity can show and link them in its answers. It isn't used to train AI models. Perplexity's second bot, `Perplexity-User`, opens a page when a person asks Perplexity about it, and generally ignores robots.txt because a person asked.
+
+We checked Perplexity's [bots page](https://docs.perplexity.ai/guides/bots) on November 29, 2026.
+
+## What do their user agents look like?
+
+Perplexity gives these examples:
+
+```text
+Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)
+Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)
+```
+
+Their addresses are published at `https://www.perplexity.ai/perplexitybot.json` and `https://www.perplexity.ai/perplexity-user.json`. nextanalytica checks hits from both against those lists and marks fakes as `unverified`.
+
+## How do PerplexityBot and Perplexity-User differ?
+
+| Bot | What it's for | robots.txt |
+| --- | --- | --- |
+| `PerplexityBot` | Showing and linking your site in Perplexity's answers; not for training | Use it to opt out of Perplexity search |
+| `Perplexity-User` | A page a person asks Perplexity about; not for training | Generally ignored |
+
+A change to robots.txt can take up to **24 hours** to show, Perplexity says.
+
+## Should you block PerplexityBot?
+
+Blocking it takes you out of Perplexity's answers, and it doesn't train models, so there's little to gain if you want visitors from AI answers. When a person clicks through from Perplexity, nextanalytica counts the visit in the AI assistants channel, named Perplexity, and joins it to a Perplexity-User fetch of the same page in the 30 minutes before. See [Did a fetch lead to a visit?](/docs/tracking/ai-crawlers#did-a-fetch-lead-to-a-visit).
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [ClaudeBot](/docs/tracking/bots/claudebot)
+- [ChatGPT-User](/docs/tracking/bots/chatgpt-user)
+- [AI traffic analytics](/docs/tracking/ai-traffic)
+- [GEO and AI search](/docs/learn/geo)

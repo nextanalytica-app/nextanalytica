@@ -1,0 +1,47 @@
+---
+title: Bounce rate
+seoTitle: What Is Bounce Rate? Formula, GA4 and What to Fix
+description: What bounce rate means, how it's calculated in nextanalytica and in GA4, why the two differ, and how to find the pages people leave.
+showTitle: true
+---
+Bounce rate is the share of visits that saw only one page. In nextanalytica it's single-page visits divided by visits that started on that page: a page where 60 of 100 entering visits leave without a second page has a 60% bounce rate. Google Analytics 4 counts differently: its bounce rate is the share of sessions that weren't **engaged**, so a long read on one page isn't a bounce there.
+
+## How is bounce rate calculated?
+
+```text
+bounce rate = visits that saw only one page / visits that started on the page
+```
+
+For the whole site, it's single-page visits divided by all visits. For a channel or campaign, the same, counting only the visits from it.
+
+## How does GA4 calculate it?
+
+GA4's bounce rate is the opposite of its engagement rate: the share of sessions that weren't engaged. A session is engaged when it does any of these:
+
+- lasts longer than **10 seconds**,
+- has a key event,
+- has **2** or more page or screen views.
+
+So a visitor who reads one article for two minutes and leaves is a bounce in nextanalytica and an engaged session in GA4. Neither is wrong; they answer different questions. We checked Google's [engagement rate and bounce rate](https://support.google.com/analytics/answer/12195621) page on November 29, 2026.
+
+## Is a high bounce rate bad?
+
+It depends on the page. A blog post that answers the question in one page bounces a lot and does its job. A pricing page or a landing page for an ad that bounces a lot is losing people. Compare a page with itself over time, and with pages of the same kind, rather than with a number from elsewhere: Google publishes no benchmark for a good bounce rate.
+
+To see whether a one-page visit was useful, look at **engaged time per visit** next to it: the time the page was visible and in use.
+
+## How do you find the pages people leave?
+
+Ask your agent:
+
+- "Which landing pages have the highest bounce rate on phones this month?"
+- "Did the bounce rate on /pricing change after last week's release?"
+- "Which channel brings visitors who leave after one page?"
+
+The **Landing page fixes** skill does this every day: it finds pages where phone visitors leave without scrolling, reads the page and gives the exact text to change. See [Built-in skills](/docs/skills/built-in).
+
+## Next steps
+
+- [How to check your website traffic](/docs/learn/check-website-traffic)
+- [Metrics and dimensions](/docs/reference/metrics)
+- [Why did my website traffic drop?](/docs/troubleshooting/traffic-drop)

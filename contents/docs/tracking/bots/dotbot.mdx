@@ -1,0 +1,37 @@
+---
+title: DotBot
+seoTitle: What Is DotBot? Moz's Link Index Crawler
+description: DotBot is Moz's crawler for the Moz Link Index. How it reads robots.txt and Crawl-delay, why changes take a while and how it differs from rogerbot.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+DotBot is Moz's web crawler. It gathers the data for the Moz Link Index, which powers Link Explorer, the Links section of Moz Pro campaigns and the Moz Links API. It's a different crawler from [rogerbot](/docs/tracking/bots/rogerbot), which runs Moz Pro's site audits.
+
+We checked Moz's [DotBot page](https://moz.com/help/moz-procedures/crawlers/dotbot) on November 30, 2026.
+
+## What does DotBot's user agent look like?
+
+Moz names the user agent `Dotbot` but doesn't print the full string. Match `DotBot` in the user agent.
+
+## Does DotBot follow robots.txt?
+
+Yes, Moz says it always does, and it keeps a `Crawl-delay`. It reads your robots.txt only the first time it meets your site in a new crawl of the index, so a change shows only the next time Moz finds links to your site.
+
+```text
+User-agent: dotbot
+Crawl-delay: 10
+```
+
+## How do you know it's really Moz?
+
+Moz publishes no address list and no host name for DotBot, so the user agent is all you have to go on.
+
+<SeeCrawler />
+
+## Next steps
+
+- [rogerbot](/docs/tracking/bots/rogerbot)
+- [AhrefsBot](/docs/tracking/bots/ahrefsbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

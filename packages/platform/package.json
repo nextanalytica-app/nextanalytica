@@ -1,0 +1,30 @@
+{
+  "name": "@nextanalytica/platform",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:integration": "vitest run -c vitest.integration.config.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@nextanalytica/core": "workspace:*",
+    "undici": "8.14.0",
+    "zod": "4.6.7",
+    "@clickhouse/client": "1.25.0",
+    "aws4fetch": "1.0.20",
+    "kafkajs": "2.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

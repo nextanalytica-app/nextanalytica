@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nextanalytica</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!-- Inside Shopify admin (/shopify): App Bridge from Shopify's CDN as the first script, blocking, with the app's Client ID
+     read from the session token Shopify loads the page with (two apps open this page). No tags there. -->
+<script>
+if (location.pathname === "/shopify") {
+  try {
+    var aud = JSON.parse(atob(new URLSearchParams(location.search).get("id_token").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).aud;
+    if (/^[0-9a-f]{32}$/.test(aud)) document.write('<meta name="shopify-api-key" content="' + aud + '"><script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"><\/script>');
+  } catch (e) {}
+}
+</script>
+<!-- Our own tag (project nextanalytica.app): the site and the dashboard, never localhost, a preview or the Shopify app's page. -->
+<script>
+if (/(^|\.)nextanalytica\.app$/.test(location.hostname) && location.pathname !== "/shopify") {
+  var na = document.createElement("script");
+  na.async = true;
+  na.src = "https://t.nextanalytica.app/t.js";
+  na.dataset.project = "na_sxA7J8FxczuT2Qpn1EzGRIEvVTqP";
+  document.head.appendChild(na);
+}
+</script>
+<!-- Google Tag Manager, container GTM-5DCBWKD8 (it loads Google Analytics 4, G-CR3RYJ98V7), on the same hosts as our tag.
+     Google's own snippet, behind the same host check. The site asks no consent, so it loads on every page view. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (/(^|\.)nextanalytica\.app$/.test(location.hostname) && location.pathname !== "/shopify") {
+  gtag("js", new Date());
+  var gt = document.createElement("script");
+  gt.async = true;
+  gt.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5DCBWKD8";
+  document.head.appendChild(gt);
+}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

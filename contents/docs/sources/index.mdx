@@ -1,0 +1,45 @@
+---
+title: Sources overview
+seoTitle: Connect Search Console, GA4, ads and Odoo | nextanalytica
+description: How nextanalytica copies data from the tools you already use, keeps it 13 months or longer, and puts it next to your visits.
+showTitle: true
+---
+A source is another tool's data that nextanalytica copies for your project, so your agent reads it next to the visits the tag counts: Google's searches, your ad spend, your orders and leads. Visits tell your agent what happened; sources help it tell you why.
+
+## How does syncing work?
+
+- We sync each connected source **every hour**.
+- Each sync reads the last **30 days** again, because vendors fill in or restate recent days.
+- We keep a copy for **13 months**, like your visits. The exception is [Google Analytics 4](/docs/sources/ga4) and [Google Search Console](/docs/sources/gsc): their daily numbers, and their past, which we import when you connect, are kept while the project exists. We only read: we never change anything in the vendor's tool.
+- A tool's page in **Connections** shows its last sync. A source that fails says **Needs sign-in**, with the reason.
+- Revenue sources are free up to **100** orders a month, and ad sources up to **1** connected ad account at a time. Past that, with no card and no trial left, they stay connected but pause; see [Plans](/docs/getting-started/plans).
+
+## How do I connect a source?
+
+There are four ways, and the source decides which:
+
+| Way | Sources | What you do |
+| --- | --- | --- |
+| Google sign-in | [Google Search Console](/docs/sources/gsc), [Google Analytics 4](/docs/sources/ga4), [Google Ads](/docs/sources/gads) (in review) | Click **Connect** on the tool's page in **Connections** and allow read-only access. |
+| Meta sign-in | [Meta Ads](/docs/sources/meta) (in review) | Click **Connect**, sign in with Facebook and choose the ad accounts to share. |
+| An API key | [Bing Webmaster Tools](/docs/sources/bing-webmaster), [ChatGPT Ads](/docs/sources/chatgpt-ads), [Stripe](/docs/sources/stripe) (a restricted key) | Paste a key from the vendor's settings. |
+| An address and a key | [Odoo](/docs/sources/odoo), [Shopify](/docs/sources/shopify) (without the app) | Give your server's address or shop, then the key. |
+
+A source in review opens the day its vendor approves our access. Until then, **Connections** shows it as **Not open yet**.
+
+Some sources are marked **Available in nextanalytica Cloud**: each source's page and the [sources reference](/docs/reference/sources) say which.
+
+Sign-ins and keys are yours to give: your agent never asks for them in the chat. Each is checked with the vendor at once, kept encrypted for this project, and never shown again.
+
+## Which site does a source read?
+
+A Google account or a key can often see more than one site. When exactly one of them is your project's domain, we read it on our own. When there are several, or none matches, the source's page lists them, best matches first, and asks you to choose. Added your site in the vendor's tool after connecting? Click **Check again**.
+
+## What happens when I disconnect?
+
+**Disconnect** stops the copy at once. A background job then deletes the sign-in or key and every row we copied from that source, and a daily check runs it again if it failed. Other sources keep their data.
+
+## Next steps
+
+- [Sources reference](/docs/reference/sources): every source in one table.
+- [What your agent can ask](/docs/model-context-protocol/use-cases): questions that use sources.

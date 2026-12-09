@@ -1,0 +1,37 @@
+---
+title: Discordbot
+seoTitle: What Is Discordbot? Discord's Link Preview Fetcher
+description: Discordbot fetches a link posted in Discord to build its embed, runs no JavaScript and reads og and twitter tags first. Its user agents, limits and debug tool.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Discordbot fetches a link someone posts in Discord to build its preview, which Discord calls an embed. It runs no JavaScript, so the preview comes from your HTML alone: it reads the `og:` and `twitter:` tags first, then oEmbed, and falls back to the page's `<title>` and meta description only when both are there.
+
+We checked Discord's [link previews guide](https://docs.discord.com/developers/link-previews/overview) on November 30, 2026.
+
+## What does Discordbot's user agent look like?
+
+Pages get the first string; linked JSON gets the second:
+
+```text
+Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)
+Discordbot/2.0
+```
+
+## What are Discordbot's limits?
+
+Discord waits up to **10** seconds, reads up to **50 MB** and follows up to **5** redirects. Previews are kept for about 30 minutes, so a fix may take that long to show. Discord's [Embed Debugger](https://discord.com/developers/embeds) shows what it reads from a page.
+
+## Does Discordbot follow robots.txt?
+
+Discord's guide doesn't say, and it names no addresses or host names to check it by.
+
+<SeeCrawler />
+
+## Next steps
+
+- [Slackbot](/docs/tracking/bots/slackbot)
+- [Twitterbot](/docs/tracking/bots/twitterbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

@@ -1,0 +1,10 @@
+# The AI crawler sender for nextanalytica.app itself, the Worker every customer can run (/docs/tracking/ai-crawlers):
+# it passes the requests of AI crawlers to t.nextanalytica.app/b and returns the site's own answer unchanged.
+# Only the apex: dash., eu., mcp. and the tag's own t. and l. are not for crawlers. The route fails open (set in the
+# dashboard: Workers & Pages, nextanalytica-site-crawlers, Settings, Domains & Routes), so a Workers limit never takes
+# the site down. The server key is a secret: `pnpm wrangler secret put NEXTANALYTICA_SERVER_KEY`, never in this file.
+name = "nextanalytica-site-crawlers"
+main = "src/worker.ts"
+compatibility_date = "2026-11-26"
+workers_dev = false
+routes = [{ pattern = "nextanalytica.app/*", zone_name = "nextanalytica.app" }]

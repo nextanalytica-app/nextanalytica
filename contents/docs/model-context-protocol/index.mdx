@@ -1,0 +1,57 @@
+---
+title: Your agent
+seoTitle: Web analytics MCP server for Claude, Cursor and Codex
+description: Connect your own agent to nextanalytica's MCP server and ask about your site in plain words, instead of reading a dashboard.
+showTitle: true
+---
+nextanalytica has no dashboard to read, and that's the point. Your own agent connects to our MCP server, reads your project's visits, sources and team context, and answers in plain words. It works with Claude Code, the Claude app, Codex, Cursor, VS Code, Windsurf, Zed and any client that speaks remote MCP.
+
+## How do I connect my agent?
+
+The server's address is the same for every client:
+
+```text
+https://mcp.nextanalytica.app/mcp
+```
+
+It's listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=app.nextanalytica) as `app.nextanalytica/mcp`.
+
+We recommend the fastest way: click **Install with your agent** in **Site** and paste the message into your agent. An agent that runs commands (Claude Code, Codex, Cursor) connects itself and tells you what it sees; in the Claude app, it tells you the clicks to add the connector. Or pick your client:
+
+| Client | How |
+| --- | --- |
+| [Claude Code](/docs/model-context-protocol/claude-code) | One command in the terminal |
+| [Claude app](/docs/model-context-protocol/claude-desktop) | A custom connector in Settings |
+| [Codex](/docs/model-context-protocol/codex) | One command |
+| [Cursor](/docs/model-context-protocol/cursor) | `.cursor/mcp.json` |
+| [VS Code](/docs/model-context-protocol/vscode) | `.vscode/mcp.json` |
+| [Windsurf](/docs/model-context-protocol/windsurf) | `mcp_config.json` |
+| [Zed](/docs/model-context-protocol/zed) | Zed's settings |
+| [Any MCP client](/docs/model-context-protocol/other-clients) | The address, with OAuth or a key |
+
+Each person signs in as themselves, in the browser or with an [agent key](/docs/model-context-protocol/agent-keys). One connection covers every project you can see, not one per site.
+
+## What can I ask it?
+
+**"How did shop.example do this week?"**: the week against the week before, with the three biggest changes and where they came from.
+
+**"Why did visits drop on Tuesday?"**: the channel, page or campaign behind the drop, with the numbers.
+
+**"Add nextanalytica to my Next.js site."**: your agent takes the project's tag line, puts it in your layout, and asks before committing.
+
+There's a lot more in [Use cases](/docs/model-context-protocol/use-cases).
+
+## What will it never do?
+
+- Invent a number. When the data can't answer, it says so.
+- Change your website through nextanalytica. Our tools never change a site: your agent changes code only in your repository with your approval, or through a connector your team added.
+- See more than you can see.
+
+We run no AI model on your data. The thinking happens in your agent, on your plan.
+
+## Go deeper
+
+- **[Use cases](/docs/model-context-protocol/use-cases):** questions that work, by task, and multi-step recipes.
+- **[MCP tools](/docs/model-context-protocol/tools):** every tool, its arguments and example prompts.
+- **[FAQ](/docs/model-context-protocol/faq):** cost, clients, keys, data, safety.
+- **[Team access](/docs/model-context-protocol/team-access):** who can connect, and how access ends.

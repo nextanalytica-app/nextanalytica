@@ -1,0 +1,36 @@
+---
+title: ChatGPT Ads
+seoTitle: ChatGPT Ads data for your agent | nextanalytica
+description: Read your ChatGPT Ads spend, impressions, clicks and conversions, by campaign and day. Read-only, never changes your ads.
+showTitle: true
+---
+## Requirements
+
+- A ChatGPT Ads account in OpenAI's Ads Manager.
+- An Ads API key: in Ads Manager, **Settings** > **API keys**. One key reads one ad account.
+
+## What does it sync, and how often?
+
+Spend, impressions, clicks and conversions by campaign and day, in the ad account's currency and days. We sync **every hour** and read the last **30 days** again each time, since ad platforms restate recent days. We keep the copy for **13 months**. We only read reports with the key; we never change your ads.
+
+## Tag your ads' links
+
+So visits from your ads count by campaign, set the account's tracking template to:
+
+```text
+utm_source=chatgpt&utm_medium=cpc&utm_campaign={campaign_id}
+```
+
+OpenAI also adds its click id, `oppref`, to every ad click. The tag reads it, so these visits count as **Paid search** from ChatGPT even without the template.
+
+How ChatGPT Ads counts conversions, and how to read them next to yours: [ChatGPT Ads conversion tracking](/docs/tracking/chatgpt-ads-conversion-tracking).
+
+## Troubleshooting
+
+### "ChatGPT Ads didn't accept this key"
+
+The key was mistyped, deleted, or belongs to another account. Make a new one in **Settings** > **API keys** and paste it.
+
+### "ChatGPT Ads refused our access: connect it again"
+
+The key stopped working after it was connected. Paste a new key in the source's page.

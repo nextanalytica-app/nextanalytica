@@ -1,0 +1,47 @@
+---
+title: Amazonbot
+seoTitle: What Is Amazonbot? Amazon's Crawlers Explained
+description: Amazonbot, Amzn-SearchBot and Amzn-User: what each of Amazon's crawlers is for, which ones train models, robots.txt and how to verify them.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Amazonbot is Amazon's crawler for improving its products and services, and what it reads may be used to train Amazon's AI models. Amazon runs two more: **Amzn-SearchBot** for search in Amazon's products, not used for training, and **Amzn-User** for a person's request, such as a question to Alexa. Amazonbot and Amzn-SearchBot follow robots.txt; Amzn-User may not follow every rule.
+
+We checked Amazon's [Amazonbot page](https://developer.amazon.com/amazonbot) on November 29, 2026.
+
+## What does each one do?
+
+| robots.txt name | What it's for | Trains models | robots.txt |
+| --- | --- | --- | --- |
+| `Amazonbot` | Improving Amazon's products and services | May | Follows it |
+| `Amzn-SearchBot` | Search in Amazon's products | No | Follows it |
+| `Amzn-User` | A person's request, such as an Alexa question | No | May not follow all of it |
+
+None of them supports `Crawl-delay`.
+
+## How do you block Amazonbot?
+
+```text
+User-agent: Amazonbot
+Disallow: /
+```
+
+That leaves Amzn-SearchBot, so your pages can still show in Amazon's search features.
+
+## How do you know it's really Amazon?
+
+Amazon publishes the addresses of each crawler on its Amazonbot pages. nextanalytica checks each Amazon hit against them and marks fakes as `unverified`.
+
+## Does nextanalytica count them?
+
+Yes: Amazonbot, and Amzn-SearchBot and Amzn-User from senders released after November 29, 2026.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [GPTBot](/docs/tracking/bots/gptbot)
+- [CCBot](/docs/tracking/bots/ccbot)

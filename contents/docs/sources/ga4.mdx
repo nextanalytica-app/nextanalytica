@@ -1,0 +1,52 @@
+---
+title: Google Analytics 4
+seoTitle: Google Analytics 4 data, read by your agent | nextanalytica
+description: Read Google Analytics 4's sessions, key events, pages and countries, by day, back to your property's start, next to the tag's visits.
+showTitle: true
+---
+## Requirements
+
+- A Google Analytics 4 property with a web data stream for your site.
+- The Google account you sign in with can see that property (Viewer is enough).
+
+We ask Google for one permission, and it's read-only: **See your Google Analytics data**.
+
+## What does it sync, and how often?
+
+Three things, all by day:
+
+- Sessions and key events by source / medium and campaign.
+- Page views and entries (sessions that started on the page) by page path. Hostnames are not kept, so a property with several hosts sums them by path.
+- Sessions and key events by country and device. Countries are two-letter ISO codes (`US`, `DE`), as GA4 gives them; Search Console's have three letters (`USA`).
+
+We sync **every hour** and read the last **30 days** again each time. These are Google Analytics' own counts, in its property's days. Expect them to differ from the tag's: GA4 counts by its own rules, and that's not a bug on either side.
+
+## How far back does it go?
+
+When you connect a property, we also import its past, newest first: back to the day the property was created, and never before August 2020. **Connections** > **Google Analytics 4** shows, under **Reads**, how far it has got ("Importing, back to Mar 2023", then "From 2021-03-14"), and your agent sees the same in `get_context` and `describe_data`. A long history can take a few hours, because we stay inside Google's quota for your property and wait when it runs low, so your own GA4 reports and our hourly sync keep working. A month too big to read at once is read a week or a day at a time. If it stops after repeated errors, the same line says so and we try again a day later.
+
+These daily numbers are kept while the project exists. They are totals, with no personal data. Your agent can ask for them over the whole range, compare a period with the same one last year (`same_period_last_year`) and ask for sessions by month since the start. Your own visits and events stay 13 months, so ask for those separately when the period is older.
+
+If you choose another property, the numbers of the one before are deleted and the new one's history is imported, so two properties never blend. If the project has two Google Analytics 4 connections (two Google accounts), only the first one connected imports the history.
+
+## Which property does it read?
+
+When exactly one property has a web stream on your project's domain, we read it on our own. Otherwise **Connections** > **Google Analytics 4** lists the properties, best matches first, and asks you to choose. Change it later: click the **Reads** row under **Account**.
+
+## Troubleshooting
+
+### "Choose which one this project reads, in Sources"
+
+Several properties match, or none has a web stream on your domain. Choose the one for this site.
+
+### "The chosen property isn't readable with this sign-in any more: choose one in Sources"
+
+The property was deleted, or the account lost access to it. Choose another one, or sign in with an account that can see it.
+
+### "Google Analytics refused our access: connect it again"
+
+The sign-in expired, or its permission was removed. Sign in again from the source's page.
+
+## Can my agent read GA4 another way?
+
+Google has its own open-source MCP server for GA4, which you run yourself. See [Google Analytics MCP server](/docs/compare/google-analytics-mcp), and, if you're leaving GA4, [Google Analytics alternatives](/docs/compare/google-analytics-alternatives).

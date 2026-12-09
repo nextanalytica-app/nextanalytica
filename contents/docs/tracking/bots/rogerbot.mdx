@@ -1,0 +1,37 @@
+---
+title: rogerbot
+seoTitle: What Is rogerbot? Moz Pro's Site Audit Crawler
+description: rogerbot crawls a site when someone sets up a Moz Pro campaign for it. How it reads robots.txt and Crawl-delay, the delay Moz advises and why addresses vary.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+rogerbot is the crawler for Moz Pro campaigns' site audits: it feeds Site Crawl, On-Demand Crawl, the Page Optimization report and On-Page Grader. It crawls your site only when someone has set up a Moz Pro campaign for it. Moz's link index comes from a different crawler, [DotBot](/docs/tracking/bots/dotbot).
+
+We checked Moz's [rogerbot page](https://moz.com/help/moz-procedures/crawlers/rogerbot) on November 30, 2026.
+
+## What does rogerbot's user agent look like?
+
+Moz doesn't print the full string. Match `rogerbot` in the user agent.
+
+## Does rogerbot follow robots.txt?
+
+Yes, it's built to, and it reads `Allow` and `Crawl-delay` too. Moz advises a delay of no more than 30 seconds, or the crawl might not finish. If your robots.txt is missing or answers with an error, Moz may have trouble crawling your site.
+
+```text
+User-agent: rogerbot
+Crawl-delay: 10
+```
+
+## How do you know it's really Moz?
+
+You can't by address: Moz says rogerbot uses thousands of addresses that change with every crawl, and advises identifying it by its user agent.
+
+<SeeCrawler />
+
+## Next steps
+
+- [DotBot](/docs/tracking/bots/dotbot)
+- [SemrushBot](/docs/tracking/bots/semrushbot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

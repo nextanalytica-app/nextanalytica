@@ -1,0 +1,37 @@
+---
+title: Twitterbot
+seoTitle: What Is Twitterbot? X's Link Card Crawler
+description: Twitterbot fetches a link shared on X to build its card, reading twitter tags, then Open Graph. Its user agent, robots.txt, addresses and how long cards stay.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Twitterbot is the crawler X sends when someone shares a link, to build the link's card. It reads the `twitter:` tags first (`twitter:card`, `twitter:title` and so on) and falls back to the Open Graph ones. X keeps a card for about 7 days.
+
+X has removed its developer pages on cards. What follows is from the last copies of X's own [getting started](https://web.archive.org/web/20260206065645/https://developer.x.com/en/docs/x-for-websites/cards/guides/getting-started) and [troubleshooting](https://web.archive.org/web/20260124210156/https://developer.x.com/en/docs/x-for-websites/cards/guides/troubleshooting-cards) pages, saved by the Internet Archive in early 2026. We checked them on November 30, 2026.
+
+## What does Twitterbot's user agent look like?
+
+X's pages name it `Twitterbot/1.0`. Match `Twitterbot` in the user agent.
+
+## Does Twitterbot follow robots.txt?
+
+Yes: X said Twitterbot follows robots.txt the way Google's specification reads it. A page Twitterbot isn't allowed to fetch gets no card.
+
+```text
+User-agent: Twitterbot
+Allow: /
+```
+
+## How do you know it's really X?
+
+X listed Twitterbot's networks as `199.16.156.0/22`, `199.59.148.0/22` and `192.133.76.0/22`, on AS13414. Or look the address up: the name should end in `twitter.com` or `twttr.com` and resolve back to the same address.
+
+<SeeCrawler />
+
+## Next steps
+
+- [Discordbot](/docs/tracking/bots/discordbot)
+- [facebookexternalhit](/docs/tracking/bots/facebookexternalhit)
+- [Web crawlers list](/docs/tracking/crawlers-list)

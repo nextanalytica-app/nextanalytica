@@ -1,0 +1,44 @@
+---
+title: Mistral's crawlers
+seoTitle: MistralAI-User, MistralAI-Index and MistralAI-Training
+description: Mistral runs three bots: one for people's questions, one for indexing and one for training. What each reads, how to block training and how to verify them.
+showTitle: true
+---
+
+import SeeBots from "./_snippets/see-bots.mdx"
+
+Mistral runs three bots. **MistralAI-User** opens a page for a person's action in Mistral's products, and doesn't crawl on its own. **MistralAI-Index** crawls to index pages, and what it reads isn't used for training. **MistralAI-Training** collects pages for training Mistral's models, and you can disallow it in robots.txt.
+
+We checked Mistral's [robots page](https://docs.mistral.ai/robots) on November 29, 2026.
+
+## What does each one do?
+
+| robots.txt name | What it's for | Trains models |
+| --- | --- | --- |
+| `MistralAI-User` | A person's action in Mistral's products | No |
+| `MistralAI-Index` | Indexing | No |
+| `MistralAI-Training` | Datasets for training Mistral's models | Yes |
+
+## How do you block Mistral's training?
+
+```text
+User-agent: MistralAI-Training
+Disallow: /
+```
+
+## How do you know it's really Mistral?
+
+Mistral publishes addresses for MistralAI-User and MistralAI-Index at `mistral.ai/mistralai-user-ips.json` and `mistral.ai/mistralai-index-ips.json`, but none for MistralAI-Training. nextanalytica checks the first two and marks MistralAI-Training's hits as `unknown`.
+
+## Does nextanalytica count them?
+
+Yes: MistralAI-User, and MistralAI-Index and MistralAI-Training from senders released after November 29, 2026. A visit from Mistral's assistant counts in the AI assistants channel, named Mistral, and is joined to a MistralAI-User fetch of the same page in the 30 minutes before.
+
+<SeeBots />
+
+## Next steps
+
+- [AI crawlers list](/docs/tracking/ai-crawlers-list)
+- [ChatGPT-User](/docs/tracking/bots/chatgpt-user)
+- [ClaudeBot](/docs/tracking/bots/claudebot)
+- [AI traffic analytics](/docs/tracking/ai-traffic)

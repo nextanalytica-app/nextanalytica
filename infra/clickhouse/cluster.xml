@@ -1,0 +1,53 @@
+<!--
+  ClickHouse as a one-node cluster (2026-12-05, docs/superpowers/specs/2026-12-05-cluster-ready-architecture-design.md).
+  Keeper runs inside the server, the cluster `na` has one shard and one replica, and a table declared with a bare
+  Replicated* engine keeps its replica under its own uuid.
+  So step 2 of docs/ARCHITECTURE.md ("Growth steps") adds a replica by configuration: a second server with its own
+  `replica` macro in this cluster, Keeper on three nodes, and no change to the schema or the code.
+-->
+<clickhouse>
+  <keeper_server>
+    <tcp_port>9181</tcp_port>
+    <server_id>1</server_id>
+    <log_storage_path>/var/lib/clickhouse/coordination/log</log_storage_path>
+    <snapshot_storage_path>/var/lib/clickhouse/coordination/snapshots</snapshot_storage_path>
+    <coordination_settings>
+      <operation_timeout_ms>10000</operation_timeout_ms>
+      <session_timeout_ms>30000</session_timeout_ms>
+      <raft_logs_level>warning</raft_logs_level>
+    </coordination_settings>
+    <raft_configuration>
+      <server><id>1</id><hostname>localhost</hostname><port>9234</port></server>
+    </raft_configuration>
+  </keeper_server>
+
+  <!-- Keeper listens to the whole internal network (listen_host), so what ClickHouse writes there carries a digest ACL:
+       a container without CLICKHOUSE_KEEPER_IDENTITY ("na:" and the owner's password) can't wipe replication metadata
+       or queue DDL that runs as anyone. -->
+  <zookeeper>
+    <node><host>localhost</host><port>9181</port></node>
+    <identity from_env="CLICKHOUSE_KEEPER_IDENTITY"/>
+  </zookeeper>
+
+  <macros>
+    <shard>01</shard>
+    <replica>ch1</replica>
+  </macros>
+
+  <remote_servers>
+    <na>
+      <shard>
+        <replica><host>localhost</host><port>9000</port></replica>
+      </shard>
+    </na>
+  </remote_servers>
+
+  <!-- {uuid}, not {database}/{table}: a table restored under another name (the weekly restore check) gets its own path,
+       where {database}/{table} is stored expanded and collides (REPLICA_ALREADY_EXISTS). {uuid} needs ON CLUSTER or an
+       explicit uuid, so services/ingest/schema.sql creates every table ON CLUSTER na. -->
+  <default_replica_path>/clickhouse/tables/{uuid}/{shard}</default_replica_path>
+  <default_replica_name>{replica}</default_replica_name>
+
+  <!-- Users, roles and row policies stay in local storage until step 2: moving them to Keeper (the `replicated` user
+       directory) hung writes on 25.8 in a test on 2026-12-05. Step 2 moves them, after its own dry run. -->
+</clickhouse>

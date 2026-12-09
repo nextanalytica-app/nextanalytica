@@ -1,0 +1,43 @@
+---
+title: Bingbot
+seoTitle: What Is Bingbot? Bing's Crawler, robots.txt and Verification
+description: Bingbot is Bing's main crawler. Its user agents, how it reads robots.txt and Crawl-delay, how to set its crawl rate by the hour and how to verify it's Bing.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Bingbot is Bing's standard crawler and does most of its crawling each day. Bing renders pages with a recent stable version of Microsoft Edge. BingPreview, which builds page previews, sends the same user agents.
+
+We checked Bing's [crawlers page](https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0) on November 30, 2026.
+
+## What does Bingbot's user agent look like?
+
+`W.X.Y.Z` stands for the version of Edge Bing uses:
+
+```text
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/W.X.Y.Z Safari/537.36
+Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)
+Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)
+```
+
+## Does Bingbot follow robots.txt?
+
+Yes, and unlike Google, Bing reads `Crawl-delay`. A crawl delay in robots.txt always wins over Crawl Control in Bing Webmaster Tools, where you can otherwise set Bingbot's rate for each hour of the day, to slow it at your busy times.
+
+```text
+User-agent: Bingbot
+Crawl-delay: 1
+```
+
+## How do you know it's really Bing?
+
+Look up the address: the name must end in `search.msn.com`, and looking that name up again must return the same address. Bing also lists its addresses at `https://www.bing.com/toolbox/bingbot.json`, which it asks you to refresh daily, and has a [verify tool](https://www.bing.com/toolbox/verify-bingbot). See Bing's [verification page](https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26).
+
+<SeeCrawler />
+
+## Next steps
+
+- [Googlebot](/docs/tracking/bots/googlebot)
+- [Bing Webmaster Tools](/docs/sources/bing-webmaster)
+- [Web crawlers list](/docs/tracking/crawlers-list)

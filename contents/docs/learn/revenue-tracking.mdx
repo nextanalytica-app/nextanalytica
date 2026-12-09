@@ -1,0 +1,55 @@
+---
+title: Revenue tracking
+seoTitle: Revenue Tracking for Websites: Tie Every Order to Its Source
+description: Track revenue on your website so every order ties to the visit, channel and campaign it came from, from the browser, your server or WooCommerce.
+showTitle: true
+---
+Revenue tracking ties each order on your site to the visit it came from, so you can see which channels and campaigns make money, not only traffic. With [nextanalytica](/), you record an order with one call, `order({ ref, value, currency })`, from the page, from your server or from the WordPress plugin for WooCommerce. Your agent then reads revenue by channel, campaign and landing page, in your project's currency, and next to ad spend.
+
+## How do you record an order?
+
+From the page where the order is confirmed:
+
+```js
+window.nextanalytica.order({ ref: "A-10492", value: 129.9, currency: "EUR" });
+```
+
+`ref` is your order's reference. Send each order once: a visit counts one conversion however many orders it sends, but their values add up (unless the conversion has a fixed value). The currency is three capitals, such as `EUR` or `USD`.
+
+## What about orders the browser never sees?
+
+Some payments are confirmed later or elsewhere: a bank transfer, a subscription renewal, a payment page on another domain. Send those from your server with a server key, as an `order` event with your own user id:
+
+```bash
+curl -X POST https://t.nextanalytica.app/s \
+  -H "Authorization: Bearer nask_…" -H "Content-Type: application/json" \
+  -d '{"events":[{"type":"order","user_id":"u_42","value":49,"currency":"EUR","ref":"A-1001","ts":1764000000000}]}'
+```
+
+If a request from your server fails or times out, send it again with the same body, the same events in the same order. Give each event its own `ts`, the time it happened in milliseconds since 1970 (the time of the payment, taken from your own record of it, not the time of the call): an event sent twice with the same `ts` and the same content is stored once. Without `ts` the event takes the time it arrives, so a request sent again is stored twice. A `ts` more than a day from now is replaced by the time the request arrives, and a copy that arrives much later may be stored again.
+
+An order from your server belongs to no visit, so it counts under the channel "Server". Keep the key on your servers, never in a page. See [Segment and RudderStack](/docs/tracking/segment-and-rudderstack#what-do-you-need) for how to make one.
+
+On WordPress, the nextanalytica plugin counts WooCommerce orders as purchases on its own. See [WordPress and WooCommerce](/docs/tracking/wordpress).
+
+## How do you read revenue?
+
+Revenue is kept in each order's own currency, and turned into your project's currency where you compare across them. Ask your agent:
+
+- "Revenue by channel this month, against last month."
+- "Which campaigns brought orders, and which only brought visits?"
+- "Which landing pages lead to the most revenue per visit?"
+- "What's our return on ad spend by platform?"
+
+Return on ad spend is revenue divided by ad spend, both in your project's currency: 2 means 2 back for each 1 spent. It needs an ad account connected as a source, such as ChatGPT Ads. See [Sources](/docs/sources).
+
+## What about revenue from AI assistants?
+
+Orders in visits from ChatGPT, Claude or Perplexity count in the AI assistants channel, and your agent can see the orders in visits that followed an assistant's fetch of the same page. See [AI traffic analytics](/docs/tracking/ai-traffic).
+
+## Next steps
+
+- [Custom events](/docs/tracking/custom-events)
+- [UTM tags](/docs/learn/utm-tags)
+- [Tag JavaScript API](/docs/reference/tag-api)
+- [ChatGPT Ads conversion tracking](/docs/tracking/chatgpt-ads-conversion-tracking)

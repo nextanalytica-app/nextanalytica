@@ -1,0 +1,38 @@
+---
+title: Baiduspider
+seoTitle: What Is Baiduspider? Baidu's Crawler and robots.txt
+description: Baiduspider crawls the web for Baidu Search. Its PC and mobile user agents, the product tokens it answers to in robots.txt and how to verify it by reverse DNS.
+showTitle: true
+---
+
+import SeeCrawler from "./_snippets/see-crawler.mdx"
+
+Baiduspider is the crawler of Baidu, the Chinese search engine: it visits pages and builds the index that lets people find them in Baidu Search.
+
+We checked Baidu's [Baiduspider help](https://help.baidu.com/question?prod_id=99&class=476&id=2996) and its [article on identifying Baiduspider](https://ziyuan.baidu.com/college/articleinfo?id=1002) on November 30, 2026.
+
+## What does Baiduspider's user agent look like?
+
+```text
+Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)
+Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)
+Mozilla/5.0 (Linux;u;Android 4.2.2;zh-cn;) AppleWebKit/534.46 (KHTML,like Gecko) Version/5.1 Mobile Safari/10600.6.3 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)
+```
+
+Baidu's rule of thumb: `Baiduspider/2.0` alone is the PC crawler; with `Android` and `Mobile`, it's the mobile one.
+
+## Does Baiduspider follow robots.txt?
+
+Yes, and meta robots too. `Baiduspider` covers all of Baidu's products; each also has its own token, such as `Baiduspider-image`, `Baiduspider-video` and `Baiduspider-news`. Two don't follow robots.txt: `Baiduspider-cpro` and `Baiduspider-ads`, which don't index pages. Baidu's robots.txt help describes only `User-agent`, `Disallow` and `Allow`, not `Crawl-delay`. A page blocked by robots.txt can take months to leave Baidu's index.
+
+## How do you know it's really Baidu?
+
+Look up the address: the name must end in `baidu.com` or `baidu.jp`, for example `baiduspider-123-125-66-120.crawl.baidu.com`, and looking that name up again must return the same address. Baidu publishes no address list, since its ranges change.
+
+<SeeCrawler />
+
+## Next steps
+
+- [YandexBot](/docs/tracking/bots/yandexbot)
+- [Googlebot](/docs/tracking/bots/googlebot)
+- [Web crawlers list](/docs/tracking/crawlers-list)

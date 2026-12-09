@@ -1,0 +1,72 @@
+---
+title: PostHog alternatives
+seoTitle: PostHog Alternatives When You Only Need Web Analytics
+description: If you use PostHog only for web analytics, these fit better: nextanalytica for your agent, Plausible or Fathom for a dashboard, Umami to self-host.
+showTitle: true
+---
+PostHog is a product platform: analytics, session replay, feature flags, experiments, surveys, error tracking and more. If you use it only to see where visitors come from and what they do on your site, a web analytics tool fits better. [nextanalytica](/) is the alternative when your agent (Claude, Cursor, Codex) should read your analytics and tell you what changed; Plausible and Fathom give people one simple dashboard; Umami and Matomo run on your own servers.
+
+We checked each tool on its own pages in November 2026.
+
+## When is PostHog more than you need?
+
+- You open web analytics and nothing else.
+- You'd rather not set a cookie and show a banner for analytics.
+- You want answers about your website, not about product usage.
+- You want your agent to read the numbers, without a large tool set it can write to.
+
+If you use flags, experiments, replay or surveys, stay with PostHog: none of the tools below replace those.
+
+## How do the alternatives compare?
+
+| Tool | Best for | Cookies | Self-hosting | MCP server |
+| --- | --- | --- | --- | --- |
+| nextanalytica | Teams that work with an agent | None until a visitor agrees | No | Remote, OAuth, the main way in |
+| Plausible | A simple dashboard for people | None | Community Edition | Remote, OAuth, read-only |
+| Fathom | A simple hosted dashboard | None | No | Not found on its site |
+| Umami | Open source with a full dashboard | None | Yes, MIT license | Remote or local, API key, read-only |
+| Matomo | A full suite you own | Configurable, can run without consent | Yes, GPL v3 core | Not found on its site |
+| PostHog | Product teams | A cookie by default; cookieless is a setting | A hobby setup, not supported | Remote, reads and writes |
+
+## nextanalytica
+
+Web analytics built for your agent. You add one MCP address, sign in, and ask about your site.
+
+- **The web part of PostHog, for your agent:** visits, pages, channels, conversions, funnels and people.
+- **No cookie until a visitor agrees,** so people who never answer your banner still count.
+- **AI traffic:** ChatGPT, Claude and Perplexity as their own channel, AI crawlers from your server, and which visits followed an assistant's fetch.
+- **Your other sources:** Search Console, GA4, Bing Webmaster Tools, ChatGPT Ads and Odoo.
+- **Checks on a schedule:** skills tell your team what changed and what to fix.
+- **We run no AI model on your data;** your own agent reads it.
+
+See [nextanalytica vs PostHog](/docs/compare/posthog).
+
+## Plausible and Fathom
+
+Both are simple, cookieless dashboards for people. Plausible has a Community Edition to host yourself and a read-only MCP server; Fathom is hosted only, keeps EU visitors' personal data in the EU and imports your GA4 history. See [nextanalytica vs Plausible](/docs/compare/plausible) and [nextanalytica vs Fathom](/docs/compare/fathom).
+
+## Umami and Matomo
+
+Both run on your own servers. Umami is open source under MIT, with events, funnels, retention, session replay and heatmaps, and a read-only MCP server. Matomo is the fuller suite under the GPL v3, with heatmaps and session recordings as an add-on when you host it. See [nextanalytica vs Umami](/docs/compare/umami) and [nextanalytica vs Matomo](/docs/compare/matomo).
+
+## Which one should you pick?
+
+- You ask your agent about your site more than you open dashboards: **nextanalytica**.
+- One page of numbers for people: **Plausible** or **Fathom**.
+- Analytics on your own servers: **Umami** or **Matomo**.
+- You still need flags, experiments or replay: stay with **PostHog**, and add nextanalytica for your website if your agent should watch it.
+
+This command adds nextanalytica to Claude Code:
+
+```bash
+claude mcp add --transport http nextanalytica https://mcp.nextanalytica.app/mcp
+```
+
+## Next steps
+
+- [nextanalytica vs PostHog](/docs/compare/posthog)
+- [Quickstart](/docs/getting-started/quickstart)
+- [Compare all](/docs/compare)
+- [PostHog MCP server](/docs/compare/posthog-mcp)
+- [PostHog vs Plausible](/docs/compare/posthog-vs-plausible)
+- [Product analytics platforms](/docs/compare/product-analytics-platforms)

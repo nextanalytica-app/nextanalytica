@@ -1,0 +1,77 @@
+---
+title: Vercel Analytics alternatives
+seoTitle: Vercel Analytics Alternatives for Next.js Apps
+description: What Vercel Web Analytics measures and where it stops, and the alternatives for a Next.js app: nextanalytica, Plausible, Umami and PostHog.
+showTitle: true
+---
+Vercel Web Analytics counts page views and visitors for a project on Vercel, without cookies, and your agent can read it through Vercel's MCP server. It stops short in three places: custom events only on some plans, no conversions or funnels, and history from one month to two years depending on the plan. The alternatives for a Next.js app are [nextanalytica](/) when your agent should read your analytics and check it on a schedule, Plausible for a simple dashboard, Umami to host it yourself, and PostHog for product analytics.
+
+We checked Vercel's [Web Analytics docs](https://vercel.com/docs/analytics) on November 29, 2026.
+
+## What does Vercel Web Analytics measure?
+
+- **Page views and visitors**, with referrers, countries, operating systems, browsers and devices.
+- **No cookies:** a visitor is a hash of the request that resets every day.
+- **Custom events** on the Pro and Enterprise plans; UTM filters with Web Analytics Plus and Enterprise.
+- **History:** 1 month on Hobby, 12 months on Pro, 24 months on Enterprise and with Plus.
+- **Bots** are left out by their user agent.
+- **Your agent** can query visitors, page views and custom events through Vercel's MCP server.
+
+There are no conversions, funnels or revenue, and no analytics API besides the MCP server.
+
+## When should you look for an alternative?
+
+- You want **conversions and funnels**: which channel brings sign-ups, where people drop between pricing and checkout.
+- You want **history** longer than your plan keeps.
+- You want **AI traffic**: visits from ChatGPT and other assistants, and which AI crawlers read your pages.
+- You want **search data** from Search Console next to your visits.
+- Your site **isn't only on Vercel**, or you're moving off it.
+
+## How do the alternatives compare?
+
+| | Vercel Web Analytics | nextanalytica | Plausible | Umami | PostHog |
+| --- | --- | --- | --- | --- | --- |
+| Cookies | None | None until a visitor agrees | None | None | A cookie by default |
+| Custom events and conversions | Events on some plans; no conversions | Yes, with funnels | Goals and funnels | Events and funnels | Yes, with funnels |
+| Agent access | Vercel's MCP server | Its own MCP server, the main way in | Read-only MCP server | Read-only MCP server | MCP server that reads and writes |
+| Checks on a schedule | No | Skills and daily rules | Email reports, spike alerts | Emailed summaries on Cloud | Alerts you create |
+
+## How do you add nextanalytica to a Next.js app?
+
+Put the tag in your root layout with `next/script`. Copy the line with your project's key from **Site**, or ask your agent "Add nextanalytica to my site":
+
+```tsx title="app/layout.tsx"
+import Script from "next/script";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Script src="https://t.nextanalytica.app/t.js" data-project="na_…" strategy="afterInteractive" />
+      </body>
+    </html>
+  );
+}
+```
+
+To see AI crawlers too, add the sender to your Next.js middleware: it passes AI crawler hits after your site has answered, and nothing about people. See [AI crawlers](/docs/tracking/ai-crawlers) and [Add the tag](/docs/tracking/installation).
+
+You can keep Vercel Web Analytics running next to it while you compare.
+
+nextanalytica also counts visits from ChatGPT, Claude and Perplexity as their own channel, sees AI crawlers from your server and keeps 16 months of Search Console next to your visits. See [AI crawlers](/docs/tracking/ai-crawlers) and [Google Search Console](/docs/sources/gsc).
+
+## Which one should you pick?
+
+- **nextanalytica** if you'd rather ask your agent than open a dashboard, want conversions, AI traffic and Search Console in one place, and want to be told what changed.
+- **Plausible** for one clean dashboard for people.
+- **Umami** to host analytics yourself.
+- **PostHog** when you need session replay, feature flags and experiments too.
+
+## Next steps
+
+- [Add the tag](/docs/tracking/installation)
+- [Compare all](/docs/compare)
+- [Google Analytics alternatives](/docs/compare/google-analytics-alternatives)
+- [Best analytics MCP servers](/docs/compare/best-analytics-mcp-servers)
+- [Next.js cookies and analytics](/docs/tracking/nextjs-cookie-consent)

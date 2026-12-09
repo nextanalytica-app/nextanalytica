@@ -1,0 +1,34 @@
+{
+  "name": "@nextanalytica/worker",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "The region's worker (DATA-ARCHITECTURE \u00a74 Scheduler, BACKLOG E2.7): the leader queues scheduled jobs, every worker runs them.",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "weekly:preview": "tsx scripts/weekly-preview.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:integration": "vitest run -c vitest.integration.config.ts"
+  },
+  "dependencies": {
+    "@clickhouse/client": "1.25.0",
+    "@nextanalytica/auth": "workspace:*",
+    "@nextanalytica/core": "workspace:*",
+    "@nextanalytica/data": "workspace:*",
+    "@nextanalytica/db": "workspace:*",
+    "@nextanalytica/platform": "workspace:*",
+    "@nextanalytica/tracker": "workspace:*",
+    "kafkajs": "2.2.4",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.15.6",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

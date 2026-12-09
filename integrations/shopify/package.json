@@ -1,0 +1,15 @@
+{
+  "name": "@nextanalytica/shopify-app",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "The nextanalytica Shopify app: its configs (public and per-shop custom), the tag's app embed and the checkout pixel. Deployed with the Shopify CLI.",
+  "scripts": {
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@nextanalytica/tracker": "workspace:*",
+    "vitest": "^5.1.2"
+  }
+}
